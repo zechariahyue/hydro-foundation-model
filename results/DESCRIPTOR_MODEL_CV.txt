@@ -1,0 +1,17 @@
+Basins with >=5 of the nine descriptors and a pre-window rho1: 3588 ({'CAMELS-BR': 893, 'LamaH-CE': 858, 'CAMELS-US': 669, 'CAMELS-AUS': 556, 'CAMELS-CL': 393, 'CAMELS-IND': 219})
+
+=== 5-fold random CV ===
+predictor set                               OOF Spearman w/ NSE   OOF AUC (TFM>pers)
+nine static descriptors (GBT)                            +0.651                0.682
+static descriptors + prospective rho1 (GBT)               +0.750                0.698
+static descriptors + whole-window rho1 (GBT)               +0.811                0.715
+prospective rho1 alone (no fitting)                      +0.713                0.667
+whole-window rho1 alone (no fitting)                     +0.805                0.694
+
+=== leave-one-archive-out ===
+predictor set                               OOF Spearman w/ NSE   OOF AUC (TFM>pers)
+nine static descriptors (GBT)                            +0.077                0.525
+static descriptors + prospective rho1 (GBT)               +0.613                0.593
+static descriptors + whole-window rho1 (GBT)               +0.749                0.610
+prospective rho1 alone (no fitting)                      +0.713                0.667
+whole-window rho1 alone (no fitting)                     +0.805                0.694

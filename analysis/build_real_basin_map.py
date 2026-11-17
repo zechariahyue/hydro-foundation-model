@@ -9,7 +9,7 @@ cartopy/geopandas are not installed, so this draws a clean lon/lat scatter
 (global extent, graticule) -- still a genuine per-basin distribution.
 """
 import os
-import io, re, zipfile
+import io, json, re, zipfile
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -55,10 +55,26 @@ def coords_aus():
     return {norm(r.station_id): (r.lat_outlet, r.long_outlet) for r in df.itertuples()}
 
 
+def laea_europe_to_lonlat(x, y):
+    """Inverse of ETRS89-LAEA Europe (EPSG:3035) on the authalic sphere.
+    ponytail: spherical, not ellipsoidal -- a few km off at most, invisible on a world map;
+    use pyproj if these coordinates are ever needed for anything but plotting."""
+    R, lat0, lon0 = 6371007.18, np.radians(52.0), np.radians(10.0)
+    xp, yp = np.asarray(x, float) - 4321000.0, np.asarray(y, float) - 3210000.0
+    rho = np.hypot(xp, yp)
+    c = 2 * np.arcsin(rho / (2 * R))
+    lat = np.arcsin(np.cos(c) * np.sin(lat0) + yp * np.sin(c) * np.cos(lat0) / rho)
+    lon = lon0 + np.arctan2(xp * np.sin(c), rho * np.cos(lat0) * np.cos(c) - yp * np.sin(lat0) * np.sin(c))
+    return np.degrees(lon), np.degrees(lat)
+
+
 def coords_lamah():
+    # LamaH-CE's "lon"/"lat" columns are EPSG:3035 metres, not degrees. Read as degrees they put
+    # all 880 gauges millions of units off the map, so earlier versions silently plotted none.
     df = pd.read_csv(str(Path(os.environ.get("CAMELS_RAW_DIR", "data/raw")) / "LamaH-CE/extracted/D_gauges/1_attributes/Gauge_attributes.csv"),
                      sep=";")
-    return {norm(r.ID): (r.lat, r.lon) for r in df.itertuples()}
+    lon, lat = laea_europe_to_lonlat(df.lon, df.lat)
+    return {norm(i): (la, lo) for i, la, lo in zip(df.ID, lat, lon)}
 
 
 def coords_ind():
@@ -104,15 +120,24 @@ def base_ax(ax, title):
     ax.set_ylabel("Latitude ($^\\circ$N)")
     ax.set_title(title)
     ax.set_facecolor("#f7fbff")
+    # Natural Earth 110m coastline (public domain), drawn directly: no cartopy needed
+    coast = json.loads((Path(__file__).parent / "ne_110m_coastline.geojson").read_text())
+    for f in coast["features"]:
+        g = f["geometry"]
+        for line in ([g["coordinates"]] if g["type"] == "LineString" else g["coordinates"]):
+            xy = np.asarray(line)
+            ax.plot(xy[:, 0], xy[:, 1], color="0.45", lw=0.5, zorder=1)
 
 
 def plot_distribution(df):
     fig, ax = plt.subplots(figsize=(12, 5.6))
-    base_ax(ax, f"Geographic distribution of evaluated basins ({len(df):,} basins)")
+    base_ax(ax, f"Evaluated basins with gauge coordinates ({len(df):,} of 6,569; counts are basins plotted)")
     for ds, g in df.groupby("dataset"):
         ax.scatter(g.lon, g.lat, s=5, c=COLORS[ds], label=f"{ds} ({len(g):,})",
                    alpha=0.6, edgecolors="none", zorder=3)
-    ax.legend(loc="lower left", fontsize=8, framealpha=0.9, markerscale=2, ncol=2)
+    # anchored south of Africa, where there are no gauges to hide
+    ax.legend(loc="lower center", bbox_to_anchor=(0.62, 0.02), fontsize=10.5, framealpha=0.9,
+              markerscale=3, ncol=2)
     fig.tight_layout()
     for ext in ("png", "pdf"):
         fig.savefig(FIG / f"figure_7_geographic_distribution.{ext}",
@@ -123,7 +148,7 @@ def plot_distribution(df):
 
 def plot_skill(df):
     fig, ax = plt.subplots(figsize=(12, 5.6))
-    base_ax(ax, "Zero-shot skill by basin (TimesFM median NSE)")
+    base_ax(ax, "Zero-shot skill by basin (TimesFM NSE)")
     d = df.copy()
     d["nse_c"] = d["nse"].clip(-0.2, 1.0)
     d = d.sort_values("nse_c")  # plot low first so high-skill points sit on top
@@ -139,7 +164,11 @@ def plot_skill(df):
 
 
 if __name__ == "__main__":
+    # gauge 1 (Bangs, Rhine, Vorarlberg) must land near 9.5 E, 47.3 N
+    _lo, _la = laea_europe_to_lonlat(4285776, 2684573)
+    assert abs(_lo - 9.53) < 0.1 and abs(_la - 47.27) < 0.1, (_lo, _la)
     df = assemble()
+    assert df.lat.between(-60, 78).all() and df.lon.between(-180, 180).all(), "point off the map"
     print(f"TOTAL mapped basins: {len(df)}")
     plot_distribution(df)
     plot_skill(df)

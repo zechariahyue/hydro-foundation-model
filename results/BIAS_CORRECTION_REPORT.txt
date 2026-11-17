@@ -1,0 +1,10 @@
+Basins: 6236
+Sanity vs benchmark: median |NSE_TFM diff| = 0.0000
+
+SECOND-HALF sign test: % basins beating persistence (correction estimated on the first half)
+bin               n  PBIAS%  bias share of MSE |    raw  x volume  + shift | median NSE pers / raw / x volume
+Q1 flashiest   1559   -18.5              0.028 |   65.4      61.8     65.7 | 0.238 / 0.410 / 0.369
+Q2             1559   -11.3              0.031 |   50.3      51.6     52.6 | 0.638 / 0.656 / 0.651
+Q3             1559    -6.5              0.030 |   39.8      40.4     39.8 | 0.832 / 0.818 / 0.815
+Q4 damped      1559    -1.8              0.017 |   23.5      20.8     22.2 | 0.966 / 0.959 / 0.957
+ALL            6236    -8.3              0.027 |   44.7      43.6     45.1 | 0.770 / 0.769 / 0.759

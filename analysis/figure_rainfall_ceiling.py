@@ -78,7 +78,7 @@ say("  => it overfits; the linear oracle is the more trustworthy instrument.")
 (RES / "RAINFALL_CEILING_FINAL.txt").write_text("\n".join(out), encoding="utf-8")
 
 # ----------------------------------------------------------------- figure
-fig, axes = plt.subplots(1, 3, figsize=(16, 5.2))
+fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.9))  # smaller canvas = larger type at page width
 
 # (a) wet vs dry error by memory quartile
 ax = axes[0]
@@ -86,7 +86,7 @@ x = np.arange(4)
 wet = [d.loc[d.q == q, "err_wet"].median() for q in ["Q1", "Q2", "Q3", "Q4"]]
 dry = [d.loc[d.q == q, "err_dry"].median() for q in ["Q1", "Q2", "Q3", "Q4"]]
 ax.bar(x - 0.2, wet, 0.38, color=C_WET, label="rain days ($P>1$ mm)", edgecolor="white")
-ax.bar(x + 0.2, dry, 0.38, color=C_DRY, label="dry days ($P\\leq0.1$ mm)", edgecolor="white")
+ax.bar(x + 0.2, dry, 0.38, color=C_DRY, label="dry days ($P\\leq0.1$ mm)", edgecolor="white", hatch="//")
 # label with the median of the per-basin ratio (matches the table), not the ratio of medians
 for i, q in enumerate(["Q1", "Q2", "Q3", "Q4"]):
     ax.text(i, wet[i] + 0.03, f"{d.loc[d.q == q, 'wet_dry'].median():.1f}$\\times$",
@@ -94,7 +94,7 @@ for i, q in enumerate(["Q1", "Q2", "Q3", "Q4"]):
 ax.set_xticks(x); ax.set_xticklabels(QL)
 ax.set_xlabel("Flow-memory quartile ($\\rho_1$)")
 ax.set_ylabel("Median $|$error$|$ (per unit mean flow)")
-ax.set_title("(a) TimesFM's error is a rain-day error", loc="left", fontweight="bold")
+ax.set_title("(a) Error concentrates on rain days", loc="left", fontweight="bold")
 ax.legend(framealpha=0.9)
 
 # (b) wet/dry ratio vs rho1
@@ -109,29 +109,29 @@ for i in range(len(bins) - 1):
     s = d[(d.ac1 >= bins[i]) & (d.ac1 < bins[i + 1])]
     if len(s) >= 15:
         ctr.append(0.5 * (bins[i] + bins[i + 1])); med.append(s.wet_dry.median())
-ax.plot(ctr, med, color="black", lw=3, label="median")
+ax.plot(ctr, med, color="black", lw=3, label=f"median (Spearman $\\rho$ = {r[0]:+.2f})")
 ax.axhline(1, color="0.4", ls=":", lw=1.5)
-ax.text(0.03, 0.28, f"Spearman $\\rho$ = {r[0]:+.3f}\n$p$ = {r[1]:.0e}",
-        transform=ax.transAxes, va="top", fontsize=12.5,
-        bbox=dict(fc="white", ec="0.7", alpha=0.9))
 ax.set_xlabel("Lag-1 flow autocorrelation $\\rho_1$")
 ax.set_ylabel("Rain-day / dry-day error ratio")
 ax.set_ylim(0, 40)
-ax.set_title("(b) Worse where memory is weak", loc="left", fontweight="bold")
-ax.legend(loc="upper right", framealpha=0.95, markerscale=1.6)
+ax.set_title("(b) More so where memory is weak", loc="left", fontweight="bold")
+ax.legend(loc="upper left", framealpha=0.95, markerscale=1.6)   # the sparse corner
 
 # (c) oracle gain
 ax = axes[2]
 gl = [d.loc[d.q == q, "gain_lin"].median() * 100 for q in ["Q1", "Q2", "Q3", "Q4"]]
 gs = [d.loc[d.q == q, "gain_lin_shuf"].median() * 100 for q in ["Q1", "Q2", "Q3", "Q4"]]
-ax.bar(x - 0.2, gl, 0.38, color=C_TFM, label="observed rainfall", edgecolor="white")
-ax.bar(x + 0.2, gs, 0.38, color=C_NULL, label="shuffled rainfall (null)", edgecolor="white")
+b1 = ax.bar(x - 0.2, gl, 0.38, color=C_TFM, label="observed rainfall", edgecolor="white")
+b2 = ax.bar(x + 0.2, gs, 0.38, color=C_NULL, label="shuffled rainfall (null)", edgecolor="white", hatch="xx")
+ax.bar_label(b1, fmt="%.1f", fontsize=10.5, fontweight="bold", padding=2)
+ax.bar_label(b2, fmt="%.1f", fontsize=10, padding=2, color="0.3")   # the null bars are too small to read otherwise
 ax.axhline(0, color="k", lw=1.2)
 ax.set_xticks(x); ax.set_xticklabels(QL)
 ax.set_xlabel("Flow-memory quartile ($\\rho_1$)")
-ax.set_ylabel("% of held-out residual variance removed")
-ax.set_title("(c) But rainfall alone does not close it", loc="left", fontweight="bold")
-ax.legend(framealpha=0.9)
+ax.set_ylabel("% of held-out residual\nvariance removed")
+ax.set_title("(c) Rainfall alone does not close it", loc="left", fontweight="bold")
+ax.set_ylim(top=38)
+ax.legend(loc="upper right", framealpha=0.9)
 
 fig.tight_layout(pad=1.5)
 for ext in ("png", "pdf"):

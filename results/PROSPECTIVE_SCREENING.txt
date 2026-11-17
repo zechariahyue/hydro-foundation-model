@@ -1,0 +1,23 @@
+Basins with a pre-window rho_1: 6547 of 6582
+Spearman(pre-window rho_1, whole-window rho_1) = +0.917
+Spearman(pre-window rho_1, TimesFM NSE on later targets) = +0.765  (whole-window: +0.847)
+
+Quartiles of PRE-WINDOW rho_1: % basins beating persistence on the later targets
+  Q1 flashiest  n= 1637 rho1_pre=0.59  TimesFM  64.6%   Chronos  63.4%
+  Q2            n= 1637 rho1_pre=0.80  TimesFM  52.9%   Chronos  54.8%
+  Q3            n= 1636 rho1_pre=0.91  TimesFM  37.5%   Chronos  55.9%
+  Q4 damped     n= 1637 rho1_pre=0.98  TimesFM  24.1%   Chronos  73.8%
+
+AUC of (low pre-window rho_1) for 'TimesFM beats persistence' = 0.689
+Pooled best threshold tau = 0.833: accuracy 64.7% (always-TimesFM 44.8%, always-persistence 55.2%)
+
+Leave-one-archive-out (tau chosen on the other five archives):
+  CAMELS-US   n=  671 tau=0.799 accuracy= 67.4%  (best constant choice  65.1%)  TimesFM used in  55.1%
+  CAMELS-BR   n= 3828 tau=0.833 accuracy= 66.4%  (best constant choice  58.5%)  TimesFM used in  37.7%
+  CAMELS-CL   n=  393 tau=0.831 accuracy= 57.0%  (best constant choice  58.3%)  TimesFM used in  23.2%
+  CAMELS-AUS  n=  556 tau=0.832 accuracy= 64.4%  (best constant choice  54.5%)  TimesFM used in  63.5%
+  LamaH-CE    n=  880 tau=0.835 accuracy= 56.6%  (best constant choice  61.5%)  TimesFM used in  46.7%
+  CAMELS-IND  n=  219 tau=0.829 accuracy= 59.4%  (best constant choice  53.4%)  TimesFM used in  53.4%
+  pooled out-of-archive accuracy = 64.2%
+  median NSE: rule 0.773 | always TimesFM 0.767 | always persistence 0.770
+  basins where the rule's choice is worse than persistence: 16.8% (always TimesFM: 55.2%)

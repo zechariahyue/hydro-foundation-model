@@ -195,12 +195,15 @@ def _run_timesfm_transformers(basins: dict, context_length: int = 512, horizon: 
 # ── Chronos ──────────────────────────────────────────────────────────────────
 
 def run_chronos_zero_shot(basins: dict, context_length: int = 512,
-                          horizon: int = 1, num_samples: int = 1, batch_size: int = 32):
-    """Run Chronos zero-shot probabilistic inference."""
+                          horizon: int = 1, num_samples: int = 1, batch_size: int = 32,
+                          pipeline=None):
+    """Run Chronos zero-shot probabilistic inference.
+    `pipeline` lets a caller pass an already-loaded (e.g. LoRA-adapted) ChronosPipeline so that
+    it is scored on exactly the benchmark's target points."""
     print("Loading Chronos model...")
     try:
         from chronos import ChronosPipeline
-        pipeline = ChronosPipeline.from_pretrained(
+        pipeline = pipeline or ChronosPipeline.from_pretrained(
             "amazon/chronos-t5-large",
             device_map=DEVICE,
             torch_dtype=torch.float32,

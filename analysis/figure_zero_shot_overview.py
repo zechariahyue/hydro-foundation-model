@@ -19,7 +19,8 @@ RES = Path(__file__).resolve().parents[1] / "results"
 FIG = Path(os.environ.get("FIGURES_DIR", "figures"))
 DATASETS = ["CAMELS-US", "CAMELS-BR", "CAMELS-CL", "CAMELS-AUS", "LamaH-CE", "CAMELS-IND"]
 SHORT = {"CAMELS-US": "US", "CAMELS-BR": "BR", "CAMELS-CL": "CL", "CAMELS-AUS": "AUS", "LamaH-CE": "LamaH", "CAMELS-IND": "IND"}
-MODELS = [("chronos", "Chronos", "#4c8fb5"), ("timesfm", "TimesFM", "#b5679c"), ("patchtst", "PatchTST", "#f2a93b"), ("persistence", "Persistence", "#d9694d")]
+# one model palette across Letter and SI: TimesFM blue, Chronos orange, PatchTST grey, persistence vermilion
+MODELS = [("chronos", "Chronos", "#E69F00"), ("timesfm", "TimesFM", "#0072B2"), ("patchtst", "PatchTST", "#999999"), ("persistence", "Persistence", "#D55E00")]
 plt.rcParams.update({"font.size": 13, "axes.labelsize": 14, "axes.titlesize": 15, "figure.dpi": 300})
 
 data = {}
@@ -48,8 +49,8 @@ ax.set_ylabel("Nash-Sutcliffe Efficiency (NSE)", fontweight="bold"); ax.set_xlab
 ax.set_title("Zero-Shot Performance Comparison Across Datasets", fontweight="bold")
 ax.grid(axis="y", alpha=0.3, ls="--"); ax.legend(loc="lower right")
 pooled = {lab: np.median(np.concatenate([data[ds][m] for ds in DATASETS])) for m, lab, _ in MODELS}
-ax.text(0.01, 0.98, "Median NSE by Model (pooled):\n" + "\n".join(f"{k}: {v:.3f}" for k, v in pooled.items()),
-        transform=ax.transAxes, va="top", fontsize=12, bbox=dict(boxstyle="round", fc="#fff5dc", alpha=0.8))
+ax.set_title("Zero-shot NSE by dataset (pooled medians: " + ", ".join(f"{k} {v:.2f}" for k, v in pooled.items()) + ")",
+             fontweight="bold", fontsize=12)   # was an unreadably small inset box
 fig.tight_layout(); fig.savefig(FIG / "figure_1_performance_comparison_ACTUAL.png"); plt.close(fig)
 
 # ---- figure 2: median bars
@@ -61,7 +62,8 @@ for j, (m, lab, col) in enumerate(MODELS):
 a1.set_xticks(x); a1.set_xticklabels(DATASETS, rotation=45, ha="right"); a1.set_ylim(-0.1, 1.0)
 a1.axhline(0, color="grey", ls="--", lw=1); a1.set_ylabel("Median NSE", fontweight="bold"); a1.set_xlabel("Dataset", fontweight="bold")
 a1.set_title("Zero-Shot Performance by Dataset", fontweight="bold"); a1.grid(axis="y", alpha=0.3, ls="--"); a1.legend(loc="lower right")
-dcols = ["#3b74b6", "#4faf4f", "#a97fd0", "#f39ac0", "#c9c840", "#39c8d0"]
+# archive colours as in the Letter's Fig. 1 (build_real_basin_map.COLORS), same DATASETS order
+dcols = ["#1f77b4", "#2ca02c", "#ff7f0e", "#d62728", "#9467bd", "#8c564b"]
 x2 = np.arange(len(MODELS)); w2 = 0.13
 for i, ds in enumerate(DATASETS):
     a2.bar(x2 + (i - 2.5) * w2, [med.loc[ds, lab] for _, lab, _ in MODELS], w2, color=dcols[i], edgecolor="black", lw=0.6, label=ds)

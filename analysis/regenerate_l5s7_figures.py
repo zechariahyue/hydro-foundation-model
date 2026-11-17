@@ -34,14 +34,19 @@ FIGURES_DIR = Path(os.environ.get("FIGURES_DIR", "figures"))
 FIGURES_DIR.mkdir(exist_ok=True, parents=True)
 
 COLORS = {
-    'chronos': '#2E86AB',
-    'timesfm': '#A23B72',
-    'patchtst': '#F18F01',
-    'persistence': '#C73E1D',
-    'lstm': '#6A994E'
+    # one model palette across Letter and SI (Letter Fig. 2): TimesFM blue, Chronos orange,
+    # PatchTST grey, persistence vermilion, LSTM green
+    'chronos': '#E69F00',
+    'timesfm': '#0072B2',
+    'patchtst': '#999999',
+    'persistence': '#D55E00',
+    'lstm': '#009E73'
 }
 
-DATASETS = ['CAMELS-US', 'CAMELS-BR', 'CAMELS-CL', 'CAMELS-AUS', 'CAMELS-IND', 'LamaH-CE']
+DATASETS = ['CAMELS-US', 'CAMELS-BR', 'CAMELS-CL', 'CAMELS-AUS', 'LamaH-CE', 'CAMELS-IND']   # table order
+# archive colours as in the Letter's Fig. 1 (build_real_basin_map.COLORS)
+ARCHIVE_COLORS = {'CAMELS-US': '#1f77b4', 'CAMELS-BR': '#2ca02c', 'CAMELS-CL': '#ff7f0e',
+                  'CAMELS-AUS': '#d62728', 'LamaH-CE': '#9467bd', 'CAMELS-IND': '#8c564b'}
 MODELS = ['chronos', 'timesfm', 'patchtst', 'persistence']
 
 # Evaluated basin counts on the consistent five-year window (match Table 4 / Data section).
@@ -126,7 +131,8 @@ def plot_model_comparison():
     fig, ax = plt.subplots(figsize=(7, 7))
     for dataset in [d for d in DATASETS if d in merged['dataset'].unique()]:
         subset = merged[merged['dataset'] == dataset]
-        ax.scatter(subset['chronos_nse'], subset['timesfm_nse'], alpha=0.5, s=20, label=dataset)
+        ax.scatter(subset['chronos_nse'], subset['timesfm_nse'], alpha=0.5, s=20, label=dataset,
+                   color=ARCHIVE_COLORS[dataset])
     ax.plot([-1, 1], [-1, 1], 'k--', alpha=0.3, linewidth=1)
     ax.set_xlabel('Chronos NSE')
     ax.set_ylabel('TimesFM NSE')
@@ -174,67 +180,9 @@ def plot_extreme_events():
     plt.close()
 
 
-def plot_geographic_distribution():
-    dataset_info = {
-        'CAMELS-US': {'lat': 39, 'lon': -98, 'color': '#2E86AB'},
-        'CAMELS-BR': {'lat': -15, 'lon': -55, 'color': '#A23B72'},
-        'CAMELS-CL': {'lat': -35, 'lon': -71, 'color': '#F18F01'},
-        'CAMELS-AUS': {'lat': -25, 'lon': 135, 'color': '#C73E1D'},
-        'CAMELS-IND': {'lat': 20, 'lon': 78, 'color': '#6A994E'},
-        'LamaH-CE': {'lat': 48, 'lon': 13, 'color': '#9B59B6'},
-    }
-    fig, ax = plt.subplots(figsize=(12, 6))
-    ax.set_xlim(-180, 180)
-    ax.set_ylim(-60, 75)
-    ax.set_xlabel('Longitude')
-    ax.set_ylabel('Latitude')
-    ax.set_title(f'Geographic Distribution of CAMELS Datasets ({TOTAL_BASINS:,} basins)')
-    ax.grid(True, alpha=0.3)
-    for name, info in dataset_info.items():
-        basins = EVAL_COUNTS[name]
-        size = np.sqrt(basins) * 3
-        ax.scatter(info['lon'], info['lat'], s=size**2, alpha=0.6,
-                   color=info['color'], edgecolors='black', linewidth=1.5)
-        ax.text(info['lon'], info['lat'] - 8, f"{name}\n({basins:,} basins)",
-                ha='center', fontsize=8, weight='bold')
-    plt.tight_layout()
-    plt.savefig(FIGURES_DIR / 'figure_7_geographic_distribution.png', dpi=300, bbox_inches='tight')
-    plt.savefig(FIGURES_DIR / 'figure_7_geographic_distribution.pdf', bbox_inches='tight')
-    print("[OK] figure_7_geographic_distribution")
-    plt.close()
-
-
-def plot_spatial_skill_map():
-    """P1: centroid map coloured by best-foundation-model median NSE per dataset."""
-    import matplotlib.cm as cm
-    from matplotlib.colors import Normalize
-    centroids = {
-        'CAMELS-US': (39, -98), 'CAMELS-BR': (-15, -55), 'CAMELS-CL': (-35, -71),
-        'CAMELS-AUS': (-25, 135), 'CAMELS-IND': (20, 78), 'LamaH-CE': (48, 13),
-    }
-    fig, ax = plt.subplots(figsize=(12, 6))
-    ax.set_xlim(-180, 180); ax.set_ylim(-60, 80)
-    ax.set_xlabel('Longitude'); ax.set_ylabel('Latitude')
-    ax.set_title('Foundation Model Skill Across Global Basins (best FM, last-5yr protocol)')
-    ax.grid(True, alpha=0.3)
-    cmap = cm.get_cmap('RdYlBu'); norm = Normalize(vmin=0.3, vmax=0.9)
-    for ds, (lat, lon) in centroids.items():
-        sub = zero_shot_df[zero_shot_df['dataset'] == ds]
-        chro = sub[sub['model'] == 'chronos']['NSE'].median()
-        tfm = sub[sub['model'] == 'timesfm']['NSE'].median()
-        best = max(chro, tfm)
-        n = EVAL_COUNTS[ds]
-        size = np.sqrt(n) * 3
-        ax.scatter(lon, lat, s=size**2, alpha=0.75,
-                   color=cmap(norm(max(0.3, min(0.9, best)))), edgecolors='black', linewidth=1.5)
-        ax.text(lon, lat, f"{ds}\nNSE={best:.3f}\nn={n:,}", ha='center', va='center', fontsize=8, weight='bold')
-    sm = cm.ScalarMappable(cmap=cmap, norm=norm); sm.set_array([])
-    fig.colorbar(sm, ax=ax, label='Best foundation-model median NSE')
-    plt.tight_layout()
-    plt.savefig(FIGURES_DIR / 'P1_spatial_skill_map.png', dpi=300, bbox_inches='tight')
-    plt.savefig(FIGURES_DIR / 'P1_spatial_skill_map.pdf', bbox_inches='tight')
-    print("[OK] P1_spatial_skill_map")
-    plt.close()
+# The two maps (figure_7_geographic_distribution, P1_spatial_skill_map) are drawn from real
+# per-gauge coordinates by build_real_basin_map.py. The centroid-bubble versions that used
+# to live here overwrote them on every re-run and contradicted their captions; removed.
 
 
 def plot_tail_error():
@@ -270,7 +218,7 @@ def plot_incremental_ablation():
     """P3: pooled median NSE, persistence -> patchtst -> chronos -> timesfm."""
     order = ['persistence', 'patchtst', 'chronos', 'timesfm']
     medians = [zero_shot_df[zero_shot_df['model'] == m]['NSE'].median() for m in order]
-    colors = ['#8d6e63', COLORS['patchtst'], COLORS['chronos'], COLORS['timesfm']]
+    colors = [COLORS['persistence'], COLORS['patchtst'], COLORS['chronos'], COLORS['timesfm']]
     fig, ax = plt.subplots(figsize=(10, 6))
     bars = ax.bar(range(len(order)), medians, color=colors, alpha=0.85, edgecolor='black')
     ax.set_xticks(range(len(order))); ax.set_xticklabels(order, rotation=20, ha='right')
@@ -292,8 +240,6 @@ if __name__ == "__main__":
     plot_physical_diagnostics()
     plot_model_comparison()
     plot_extreme_events()
-    plot_geographic_distribution()
-    plot_spatial_skill_map()
     plot_tail_error()
     plot_incremental_ablation()
     # quick provenance print

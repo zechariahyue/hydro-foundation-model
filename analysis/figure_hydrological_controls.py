@@ -52,7 +52,7 @@ df["mem_q"] = pd.cut(df["ac1"], [-np.inf, *qs, np.inf], labels=["Q1", "Q2", "Q3"
 rq = df["rbi"].quantile([0.25, 0.5, 0.75]).values
 df["rbi_q"] = pd.cut(df["rbi"], [-np.inf, *rq, np.inf], labels=["Q1", "Q2", "Q3", "Q4"])
 
-fig, axes = plt.subplots(2, 2, figsize=(14, 10.5))
+fig, axes = plt.subplots(2, 2, figsize=(12, 9.6))  # smaller canvas = larger type at page width
 
 # ---- (a) skill vs memory -------------------------------------------------
 ax = axes[0, 0]
@@ -91,36 +91,39 @@ for i, (m, c, nm) in enumerate([("timesfm", C_TFM, "TimesFM"),
                                 ("chronos", C_CHR, "Chronos"),
                                 ("patchtst", C_PTS, "PatchTST")]):
     v = [100 * df.loc[df.mem_q == q, f"win_{m}"].mean() for q in ["Q1", "Q2", "Q3", "Q4"]]
-    b = ax.bar(x + (i - 1) * w, v, w, color=c, label=nm, edgecolor="white", lw=0.5)
-    if m == "timesfm":
-        ax.bar_label(b, fmt="%.0f%%", fontsize=11, fontweight="bold", padding=2)
+    # hatching so the three models stay distinguishable in grayscale
+    b = ax.bar(x + (i - 1) * w, v, w, color=c, label=nm, edgecolor="white", lw=0.5,
+               hatch={"timesfm": None, "chronos": "//", "patchtst": ".."}[m])
+    if m != "patchtst":
+        ax.bar_label(b, fmt="%.0f", fontsize=10.5, fontweight="bold", padding=2)
 ax.axhline(50, color="k", ls="--", lw=1.8)
-ax.text(3.42, 52, "50%\n(coin flip)", fontsize=10.5, ha="center", va="bottom")
 ax.set_xticks(x)
 ax.set_xticklabels(labs)
 ax.set_xlabel("Flow-memory quartile ($\\rho_1$)")
 ax.set_ylabel("% of basins beating lag-1 persistence")
-ax.set_title("(b) TimesFM adds value only where memory is weak", loc="left", fontweight="bold")
-ax.set_ylim(0, 85)
-ax.legend(loc="upper right", framealpha=0.9)
+ax.set_title("(b) Where each model beats persistence", loc="left", fontweight="bold")
+ax.set_ylim(0, 100)
+ax.legend(loc="upper center", ncol=3, framealpha=0.9)
 
-# ---- (c) persistence skill score by flashiness ---------------------------
+# ---- (c) persistence skill score, same memory bins and order as (b) -------
 ax = axes[1, 0]
-med = [df.loc[df.rbi_q == q, "pss_timesfm"].median() for q in ["Q1", "Q2", "Q3", "Q4"]]
-lo = [df.loc[df.rbi_q == q, "pss_timesfm"].quantile(0.25) for q in ["Q1", "Q2", "Q3", "Q4"]]
-hi = [df.loc[df.rbi_q == q, "pss_timesfm"].quantile(0.75) for q in ["Q1", "Q2", "Q3", "Q4"]]
-cols = [C_TFM if v > 0 else C_PERS for v in med]
-ax.bar(range(4), med, 0.62, color=cols, edgecolor="white",
+med = [df.loc[df.mem_q == q, "pss_timesfm"].median() for q in ["Q1", "Q2", "Q3", "Q4"]]
+lo = [df.loc[df.mem_q == q, "pss_timesfm"].quantile(0.25) for q in ["Q1", "Q2", "Q3", "Q4"]]
+hi = [df.loc[df.mem_q == q, "pss_timesfm"].quantile(0.75) for q in ["Q1", "Q2", "Q3", "Q4"]]
+# TimesFM blue throughout; negative PSS is shown as an open (white, blue-edged) bar so that
+# grey keeps its single meaning in this figure (static descriptor, panel d)
+ax.bar(range(4), med, 0.62, color=[C_TFM if v > 0 else "white" for v in med],
+       edgecolor=[("white" if v > 0 else C_TFM) for v in med], lw=1.8,
        yerr=[np.array(med) - np.array(lo), np.array(hi) - np.array(med)],
        error_kw=dict(lw=1.4, capsize=5, ecolor="0.35"))
 ax.axhline(0, color="k", lw=1.5)
 ax.set_xticks(range(4))
-ax.set_xticklabels(["Q1\nleast flashy", "Q2", "Q3", "Q4\nmost flashy"])
-ax.set_xlabel("Richards--Baker flashiness quartile")
+ax.set_xticklabels(labs)
+ax.set_xlabel("Flow-memory quartile ($\\rho_1$)")
 ax.set_ylabel("TimesFM persistence skill score\n(median, IQR)")
 ax.set_title("(c) Error removed beyond lag-1, ceiling-free", loc="left", fontweight="bold")
-ax.text(0.03, 0.95, "PSS > 0: FM removes error\nthat persistence could not",
-        transform=ax.transAxes, va="top", fontsize=11.5,
+ax.text(0.97, 0.95, "PSS > 0: TimesFM removes error\nthat persistence could not",
+        transform=ax.transAxes, va="top", ha="right", fontsize=11.5,
         bbox=dict(fc="white", ec="0.7", alpha=0.9))
 
 # ---- (d) dynamics vs descriptors ----------------------------------------
@@ -130,21 +133,32 @@ DYN = [("ac1", "Lag-1 autocorr."), ("rbi", "Flashiness"), ("q_skew", "Flow skewn
 STAT = [("area", "Catchment area"), ("elev_mean", "Mean elevation"),
         ("slope_mean", "Mean slope"), ("frac_snow", "Snow fraction"),
         ("aridity", "Aridity"), ("regulation", "Regulation")]
-names, vals, cols = [], [], []
+names, vals, cols, pvs = [], [], [], []
 for k, lab in DYN + STAT:
     d = df[[k, "nse_timesfm"]].dropna()
     if len(d) < 100:
         continue
     names.append(lab)
-    vals.append(abs(stats.spearmanr(d[k], d["nse_timesfm"])[0]))
+    r, pv = stats.spearmanr(d[k], d["nse_timesfm"])
+    vals.append(abs(r))
+    pvs.append(pv)
     cols.append(C_TFM if (k, lab) in DYN else "#BBBBBB")
 order = np.argsort(vals)
 ax.barh([names[i] for i in order], [vals[i] for i in order],
-        color=[cols[i] for i in order], edgecolor="white")
+        color=[cols[i] for i in order], edgecolor="white",
+        hatch=[None if cols[i] == C_TFM else "xx" for i in order])
+# mark the associations that are not significant (Benjamini-Hochberg at 5 %, 12 tests)
+m = len(pvs)
+bh = sorted(range(m), key=lambda i: pvs[i])
+crit = {i: pvs[i] > 0.05 * (rank + 1) / m for rank, i in enumerate(bh)}
+for i in order:
+    if crit[i]:
+        ax.text(vals[i] + 0.01, names[i], "n.s.", va="center", fontsize=10.5, color="0.3")
 ax.set_xlabel("|Spearman $\\rho$| with TimesFM zero-shot NSE")
-ax.set_title("(d) Flow dynamics dominate; catchment\n      descriptors barely matter",
+ax.set_title("(d) Univariate rank associations:\n      flow signatures vs static descriptors",
              loc="left", fontweight="bold")
-h = [plt.Rectangle((0, 0), 1, 1, color=C_TFM), plt.Rectangle((0, 0), 1, 1, color="#BBBBBB")]
+h = [plt.Rectangle((0, 0), 1, 1, color=C_TFM),
+     plt.Rectangle((0, 0), 1, 1, facecolor="#BBBBBB", edgecolor="white", hatch="xx")]
 ax.legend(h, ["Flow signature (dynamic)", "Catchment attribute (static)"],
           loc="lower right", framealpha=0.95)
 ax.set_xlim(0, 0.92)

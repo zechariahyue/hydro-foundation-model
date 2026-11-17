@@ -1,0 +1,97 @@
+Basins with all six forecasters on identical days: 1230 ({'CAMELS-AUS': 560, 'CAMELS-US': 670})
+
+MEDIAN NSE (stride 1, last five years)
+bin           n |      tfm     pers      ar2      uni   lagged  sameday
+Q1 flashy   308 |    0.209   -0.031    0.014    0.227    0.271    0.521
+Q2          307 |    0.406    0.342    0.353    0.488    0.518    0.694
+Q3          307 |    0.596    0.606    0.593    0.672    0.704    0.771
+Q4 damped   308 |    0.890    0.907    0.907    0.922    0.899    0.879
+ALL        1230 |    0.495    0.486    0.443    0.580    0.617    0.727
+
+RAIN-DAY / DRY-DAY |error| RATIO, per unit mean flow (median of per-basin ratios)
+bin           n |      tfm     pers      ar2      uni   lagged  sameday
+Q1 flashy   308 |   10.550    6.263    3.660    4.771    5.203    6.673
+Q2          307 |    7.696    4.991    3.196    4.279    4.729    6.002
+Q3          307 |    6.051    4.344    2.906    3.946    4.250    5.326
+Q4 damped   308 |    2.527    2.483    2.203    2.044    2.430    3.853
+ALL        1230 |    6.452    4.615    3.036    3.905    4.195    5.528
+
+RAIN-DAY / DRY-DAY RATIO of LOG-SPACE error (flow-of-the-day normalisation)
+bin           n |      tfm     pers      ar2      uni   lagged  sameday
+Q1 flashy   308 |    2.134    3.130    0.921    0.943    1.474    1.790
+Q2          307 |    2.010    2.770    0.914    1.057    1.475    1.950
+Q3          307 |    1.714    2.607    0.869    1.096    1.341    1.791
+Q4 damped   308 |    1.300    2.004    1.006    1.047    1.244    2.034
+ALL        1230 |    1.823    2.658    0.922    1.026    1.413    1.897
+
+RAIN-DAY |error| per unit mean flow (median)
+bin           n |      tfm     pers      ar2      uni   lagged  sameday
+Q1 flashy   308 |    1.713    1.761    2.010    1.713    1.738    1.694
+Q2          307 |    0.934    0.931    1.012    0.876    0.903    0.838
+Q3          307 |    0.659    0.616    0.660    0.588    0.576    0.607
+Q4 damped   308 |    0.283    0.250    0.244    0.249    0.315    0.341
+ALL        1230 |    0.752    0.726    0.797    0.701    0.734    0.723
+
+DRY-DAY |error| per unit mean flow (median)
+bin           n |      tfm     pers      ar2      uni   lagged  sameday
+Q1 flashy   308 |    0.144    0.240    0.470    0.310    0.283    0.217
+Q2          307 |    0.121    0.175    0.308    0.188    0.161    0.120
+Q3          307 |    0.098    0.124    0.214    0.136    0.118    0.098
+Q4 damped   308 |    0.096    0.090    0.097    0.105    0.111    0.102
+ALL        1230 |    0.117    0.146    0.248    0.168    0.151    0.120
+
+RAIN-DAY MEAN SQUARED error / mean flow^2 (median)
+bin           n |      tfm     pers      ar2      uni   lagged  sameday
+Q1 flashy   308 |   57.570   59.764   74.743   50.269   44.999   34.312
+Q2          307 |   12.510   11.210   12.218    9.266    9.048    7.080
+Q3          307 |    4.608    3.736    3.856    3.160    2.923    2.450
+Q4 damped   308 |    0.551    0.451    0.409    0.385    0.514    0.670
+ALL        1230 |    6.312    6.020    6.353    5.173    5.323    4.361
+
+DRY-DAY MEAN SQUARED error / mean flow^2 (median)
+bin           n |      tfm     pers      ar2      uni   lagged  sameday
+Q1 flashy   308 |    0.435    3.142    1.624    1.461    1.302    0.891
+Q2          307 |    0.142    0.596    0.417    0.312    0.238    0.175
+Q3          307 |    0.094    0.303    0.183    0.155    0.108    0.079
+Q4 damped   308 |    0.073    0.073    0.058    0.057    0.069    0.059
+ALL        1230 |    0.139    0.424    0.288    0.224    0.197    0.146
+
+SHARE OF EACH MODEL'S TOTAL SQUARED ERROR THAT FALLS ON RAIN DAYS (median)
+bin           n |      tfm     pers      ar2      uni   lagged  sameday
+Q1 flashy   308 |    0.970    0.812    0.890    0.898    0.897    0.921
+Q2          307 |    0.958    0.813    0.887    0.894    0.901    0.902
+Q3          307 |    0.939    0.812    0.866    0.899    0.900    0.899
+Q4 damped   308 |    0.642    0.639    0.660    0.656    0.640    0.776
+ALL        1230 |    0.938    0.773    0.846    0.865    0.861    0.889
+
+Share of TimesFM's rain-day SQUARED error removed (median of per-basin 1 - wmse_m/wmse_tfm)
+bin        |     pers      ar2      uni   lagged  sameday
+Q1 flashy  |    -6.9%    -2.4%     8.6%    13.2%    45.6%
+Q2         |     1.9%     1.4%    15.3%    20.9%    49.1%
+Q3         |     9.8%     8.3%    20.4%    26.6%    44.9%
+Q4 damped  |    18.6%    21.0%    27.9%    13.7%   -23.0%
+ALL        |     7.3%     4.0%    18.3%    19.9%    39.3%
+
+Share of TimesFM's rain-day error removed by each model (median of per-basin 1 - wet_m/wet_tfm)
+bin        |     pers      ar2      uni   lagged  sameday
+Q1 flashy  |    -7.0%   -12.4%    -1.5%    -3.2%     6.1%
+Q2         |    -0.9%    -8.9%     5.9%     5.8%    16.9%
+Q3         |     4.0%    -0.4%     9.5%     9.6%    14.4%
+Q4 damped  |    12.5%    14.1%    13.7%    -8.4%   -34.8%
+ALL        |     2.6%    -3.5%     6.8%     2.4%     6.3%
+
+Share of TimesFM's dry-day error removed (median of per-basin 1 - dry_m/dry_tfm)
+Q1 flashy  |   -67.4%  -212.7%   -96.9%   -77.9%   -39.6%
+Q2         |   -42.1%  -143.8%   -54.4%   -37.4%    -1.7%
+Q3         |   -21.0%  -100.8%   -32.4%   -24.2%     5.0%
+Q4 damped  |    10.7%     3.8%    -3.5%   -13.9%     0.9%
+ALL        |   -23.6%  -115.4%   -44.0%   -33.7%    -3.7%
+
+Paired NSE comparisons (median difference; % basins where first is higher)
+  sameday  - tfm : +0.156; higher in 76.2% (Wilcoxon p=9.9e-63)
+  lagged   - tfm : +0.063; higher in 74.5% (Wilcoxon p=2.7e-47)
+  uni      - tfm : +0.048; higher in 79.3% (Wilcoxon p=1.2e-67)
+  sameday  - uni : +0.100; higher in 67.4% (Wilcoxon p=3.3e-43)
+  lagged   - uni : +0.011; higher in 62.1% (Wilcoxon p=6.3e-14)
+
+Spearman(rho_1, rain/dry ratio): tfm -0.64, pers -0.53, ar2 -0.37, uni -0.48, lagged -0.47, sameday -0.39

@@ -1,7 +1,7 @@
-# Hydrograph memory decides where a foundation model improves streamflow forecasts
+# Yesterday's flow is hard to beat: where a foundation model improves streamflow forecasts
 
-Code, per-basin diagnostics and figures for **"Hydrograph memory decides where a foundation model
-improves streamflow forecasts, and rainfall sets its ceiling"** (Yue Zhu, Qingyang Liu) — submitted
+Code, per-basin diagnostics and figures for **"Yesterday's flow is hard to beat: a foundation model improves streamflow forecasts
+only where rivers forget quickly, and rainfall sets its ceiling"** (Yue Zhu, Qingyang Liu) — submitted
 to *Environmental Research Letters*, 2026.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -24,21 +24,40 @@ whether a pre-trained model adds skill?**
 
 ## Findings
 
-1. **Hydrograph memory predicts zero-shot skill; catchment descriptors do not.** Spearman ρ between
-   zero-shot NSE and lag-1 flow autocorrelation is +0.85 (TimesFM) and +0.86 (Chronos), n = 6,569;
-   aridity and flow regulation are not significant. Static attributes supplied as covariates change
-   skill by ΔNSE = +9×10⁻⁹.
-2. **Where the models add value differs.** TimesFM beats persistence in 67.9 % of the flashiest
-   memory quartile but only 21.2 % of the most damped, where it degrades a forecast that already
-   attains NSE 0.97. Chronos improves on persistence modestly in every quartile
-   (66.5 / 51.2 / 54.8 / 74.9 %), about as much as a fitted AR(2) does.
+1. **Hydrograph memory tracks zero-shot skill far more closely than any catchment descriptor.**
+   Spearman ρ between zero-shot NSE and lag-1 flow autocorrelation is +0.85 (TimesFM) and +0.86
+   (Chronos), n = 6,569; aridity and flow regulation are not significant. The gradient survives when
+   memory is measured on the 512 days *before* any scored forecast (TimesFM win rates
+   64.6 / 52.9 / 37.5 / 24.1 %), but as a yes/no screen it is modest (64 % accurate in a held-out
+   archive vs 55 % for always choosing persistence; it raises the pooled median NSE by only 0.003 but
+   cuts the share of basins where the chosen forecast is worse than persistence from 55 % to 17 %).
+   The association is shared by every forecaster (persistence +0.87, AR(2) +0.88), so memory indexes
+   how predictable a hydrograph is; the models differ in what they do with the remainder. The nine
+   static descriptors together predict held-out NSE at Spearman +0.65 under random cross-validation
+   and +0.08 when the held-out unit is an archive (`DESCRIPTOR_MODEL_CV.txt`).
+2. **Where the models add value differs, and depends on lead time.** At one-day lead TimesFM beats
+   persistence in 67.9 % of the flashiest memory quartile but only 21.2 % of the most damped, where it
+   degrades a forecast that already attains NSE 0.97; that loss is not a volume bias (correcting it
+   leaves the win rates unchanged). Chronos improves on persistence modestly in every quartile
+   (66.5 / 51.2 / 54.8 / 74.9 %), about as much as a fitted AR(2) does. At three- and seven-day leads
+   the memory gradient remains while TimesFM's advantage widens (96 / 94 / 86 / 50 % at seven days).
+   Scoring every day instead of every seventh (TimesFM, persistence and AR(2) only;
+   `STRIDE1_CHECK.txt`) lowers every forecaster's absolute median NSE (a per-basin NSE on ≈185 days
+   omits most of the window's largest floods) but sharpens the partition to 92 / 62 / 28 / 10 %; the
+   one archive whose TimesFM-vs-persistence ordering depends on the days sampled is LamaH-CE. A
+   spatial block bootstrap (whole 2–10° cells resampled; `SPATIAL_BLOCK_BOOTSTRAP.txt`) widens the
+   intervals on these statistics by up to three times without moving any conclusion.
 3. **The two large models are near-equal.** TimesFM has the higher median in five archives and
    Chronos in CAMELS-BR; the paired difference is significant only in CAMELS-US (TimesFM) and
    CAMELS-BR (Chronos). PatchTST has no skill anywhere.
-4. **Rainfall sets the ceiling.** On the 1,230 basins with daily precipitation, TimesFM's residual is
-   6.5× larger on rain days than dry days (Chronos 7.5×), in 97 % of basins, and the concentration
-   strengthens as memory weakens. An oracle given the observed precipitation recovers only 8–28 % of
-   the residual; LoRA fine-tuning and locally fitted forcings recover none of it.
+4. **Rainfall sets the ceiling, and we measured it.** On the 1,230 basins with daily precipitation,
+   94 % of TimesFM's squared error falls on rain days. Its gain over persistence and AR(2) is a dry-day
+   gain (−40 % dry-day error in the flashiest quartile, −7 % on rain days). An LSTM trained on the
+   pre-test history with discharge only reaches median NSE 0.58 on the same days (TimesFM 0.50); given
+   forcings up to the day before, 0.62; given the forecast day's rainfall, 0.73 (flashiest quartile
+   0.21 → 0.52), removing 45–49 % of TimesFM's rain-day squared error. A linear rainfall oracle recovers
+   only 8–28 %; a corrected LoRA pilot (proper tokenisation, 20-sample scoring, 90 basins) and
+   locally fitted forcings on a few years do not help.
 5. A fairly trained global LSTM is the most accurate model where a multi-year local record exists;
    zero-shot TimesFM lands within 0.01–0.06 NSE of it with no target-basin training.
 
@@ -64,7 +83,9 @@ models/
   run_foundation_models.py   zero-shot TimesFM / Chronos / PatchTST / persistence (--num_samples, --batch_size)
   run_ar_baseline.py         fitted AR(p) on each 512-day context, identical target points
   run_global_lstm.py         fair per-dataset global LSTM (per-basin z-score, matched targets)
-  run_few_shot_lora.py       Chronos LoRA few-shot (--lora_rank)
+  run_few_shot_lora_v2.py    Chronos LoRA few-shot pilot (tokeniser-correct; 20-sample scoring on benchmark points)
+  run_few_shot_lora.py       SUPERSEDED: its training step passed raw discharge values as token ids; results not used
+  run_lstm_rainfall_reference.py  LSTMs with/without forcings on the rainfall-test days (the measured ceiling)
   run_few_shot_multivariate.py, run_attribute_ablation.py, train_baselines.py, baselines.py
 analysis/
   build_basin_attributes.py  flow signatures (scale-invariant) + archive attributes -> results/basin_attributes.csv
@@ -137,7 +158,12 @@ python analysis/rainfall_ceiling_chronos.py --stride 3 --num_samples 20
 python analysis/figure_rainfall_ceiling.py
 
 # 5. few-shot, ablation, diagnostics, tables and figures
-python models/run_few_shot_lora.py --model chronos --fraction 0.10 --dataset CAMELS-IND --last_years 5
+python models/run_few_shot_lora_v2.py --datasets CAMELS-IND CAMELS-AUS CAMELS-BR --fractions 0.25 --n_basins 30
+python models/run_lstm_rainfall_reference.py --device cpu && python analysis/rainfall_ceiling_v3.py
+python analysis/prospective_screening.py && python analysis/rainfall_ceiling_references.py
+python analysis/lead_time_test.py && python analysis/bias_correction_test.py && python analysis/table1_extras.py
+python analysis/spatial_block_bootstrap.py && python analysis/descriptor_model_and_policy.py
+python models/run_timesfm_stride1.py && python analysis/stride1_check.py     # every-day re-score (GPU, ~11 min)
 python models/run_attribute_ablation.py
 python analysis/physical_diagnostics.py && python analysis/normalise_tail_rmse.py
 python evaluation/assemble_table4_l5s7.py
@@ -156,14 +182,15 @@ Every number in the manuscript traces to a file listed in `results/MANIFEST_LIVE
 | Chronos | `amazon/chronos-t5-large`, 20 sampled trajectories per forecast (50 for reliability diagrams) |
 | PatchTST | `ibm/patchtst-etth1-forecast` |
 | AR(p) | intercept + p lags, OLS on each 512-day context, p ∈ {1, 2, 5} |
-| LoRA | rank 8, α 16, q/v; fractions 0.01–0.25 (both few-shot arms scored on a single Chronos draw) |
+| LoRA (pilot) | rank 8, α 16, dropout 0.05, q/v; AdamW 1e-4, 5 epochs; first 25 % of the pre-test record; 30 basins per archive; 20-sample scoring |
+| Rainfall-reference LSTMs | 365-day lookback, 128 hidden, per-basin z-score; discharge only / + forcings to t−1 / + forcings to t |
 
 ## Citation
 
 ```bibtex
 @article{zhu2026hydrograph_memory,
-  title   = {Hydrograph memory decides where a foundation model improves streamflow forecasts,
-             and rainfall sets its ceiling},
+  title   = {Yesterday's flow is hard to beat: a foundation model improves streamflow forecasts
+             only where rivers forget quickly, and rainfall sets its ceiling},
   author  = {Zhu, Yue and Liu, Qingyang},
   journal = {Environmental Research Letters},
   year    = {2026},

@@ -221,9 +221,9 @@ def main() -> None:
         r" archives. Lower is better.}",
         r"\label{tab:tail_rmse_norm}",
         r"\begin{tabular}{l" + "r" * len(MODELS) + r"}",
-        r"\hline",
+        r"\toprule",
         "Dataset & " + " & ".join(PRETTY.get(m, m.capitalize()) for m in MODELS) + r" \\",
-        r"\hline",
+        r"\midrule",
     ]
     for ds in DATASETS:
         if ds not in piv:
@@ -233,7 +233,7 @@ def main() -> None:
             v = piv[ds][m]
             cells.append(f"{v:.3f}" if np.isfinite(v) else "--")
         tex.append(ds.replace("_", r"\_") + " & " + " & ".join(cells) + r" \\")
-    tex += [r"\hline", r"\end{tabular}", r"\end{table}", ""]
+    tex += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
     with open(os.path.join(RESULTS, "table_tail_rmse_normalised.tex"), "w", encoding="utf-8") as f:
         f.write("\n".join(tex))
 

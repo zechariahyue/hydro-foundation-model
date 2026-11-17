@@ -45,11 +45,11 @@ box(1, 33, 20, 15,
     "Six CAMELS-family archives\n\nCAMELS-US / BR / CL / AUS\nLamaH-CE / CAMELS-IND\n\n"
     "6,569 basins, 5 continents", C_DATA, fs=11.5)
 box(1, 20.5, 20, 8.5,
-    "THE ONLY MODEL INPUT\n\nDaily discharge $Q_{t-511..t}$", "#003f5c", fs=12)
+    "THE ONLY MODEL INPUT\n\nPast daily discharge\n(512 days; LSTM 365)", "#003f5c", fs=12)
 ax.text(11, 15.6,
         "No climate forcing and no static\nattribute enters any forecast.\n"
-        "ERA5-Land / CHIRPS / HydroATLAS\nare used ONLY in the covariate\n"
-        "ablation and the controls analysis.",
+        "Daymet forcings and the archives'\nown attributes are used ONLY in the\n"
+        "covariate ablation and controls analysis.",
         ha="center", va="top", fontsize=10.5, color="0.25", linespacing=1.5,
         bbox=dict(fc="#f2f2f2", ec="0.75", boxstyle="round,pad=0.5"))
 
@@ -63,14 +63,14 @@ ax.text(45, 49.2, "Zero-shot: no target-basin discharge updates any weight",
         ha="center", fontsize=11, color=C_ZS, fontweight="bold")
 box(30, 41.5, 30, 6.6, "TimesFM        Chronos        PatchTST", C_ZS, fs=12)
 
-ax.text(45, 37.6, "Few-shot: LoRA adapters on Chronos  ($f$ = 1 to 25% of record)",
+ax.text(45, 37.6, "Few-shot pilot: LoRA adapters on Chronos  (first 25% of pre-test record)",
         ha="center", fontsize=11, color="#7a5195", fontweight="bold")
 box(30, 30.2, 30, 6.4, "Chronos + LoRA", "#7a5195", fs=12)
 
-ax.text(45, 26.3, "Trained baselines", ha="center", fontsize=11,
+ax.text(45, 26.3, "Trained baseline and untrained references", ha="center", fontsize=11,
         color=C_TRAIN, fontweight="bold")
 box(30, 18.8, 30, 6.6, "Global LSTM  (input size = 1)", C_TRAIN, fs=12)
-box(30, 10.4, 30, 6.6, "Lag-1 persistence  $\\hat{Q}_{t+1}=Q_t$", C_PERS, fs=12)
+box(30, 10.4, 30, 6.6, "Lag-1 persistence  $\\hat{Q}_{t+1}=Q_t$\nAR(2) fitted to the context", C_PERS, fs=11.5)
 
 arrow(60.5, 25, 69, 25)
 

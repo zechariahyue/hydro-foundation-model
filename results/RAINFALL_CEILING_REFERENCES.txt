@@ -1,0 +1,18 @@
+Basins: 1230 (TimesFM v2 file 1230, references 1230)
+
+Median per-basin rain-day / dry-day |error| ratio (same basins, same days)
+  TimesFM       6.45x   wet>dry in 97.1% of basins   Spearman(rho_1, ratio) = -0.637
+  persistence   4.62x   wet>dry in 97.2% of basins   Spearman(rho_1, ratio) = -0.525
+  AR(2)         3.04x   wet>dry in 96.3% of basins   Spearman(rho_1, ratio) = -0.368
+
+By rho_1 quartile: ratio, and TimesFM's error relative to each reference on rain / dry days
+bin           n | ratio TFM  pers   AR2 | TFM/pers wet  dry | TFM/AR2 wet  dry
+Q1 flashy   308 |    10.54  6.26  3.66 |       0.934 0.598 |      0.890 0.320
+Q2          307 |     7.69  4.99  3.20 |       0.991 0.703 |      0.918 0.410
+Q3          307 |     6.06  4.34  2.91 |       1.042 0.827 |      0.996 0.498
+Q4 damped   308 |     2.53  2.48  2.20 |       1.142 1.119 |      1.165 1.040
+ALL        1230 |     6.45  4.62  3.04 |       1.027 0.809 |      0.966 0.465
+
+Paired TimesFM ratio vs persistence ratio: median difference +1.20, TimesFM ratio larger in 73.7% of basins, Wilcoxon p=1.3e-66
+
+Paired TimesFM ratio vs AR(2) ratio: median difference +3.16, TimesFM ratio larger in 87.6% of basins, Wilcoxon p=1.6e-173

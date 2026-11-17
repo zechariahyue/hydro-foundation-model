@@ -1,0 +1,9 @@
+archive     basins  targets  target gap>1d  context has gap  basins w/ any gap
+CAMELS-US      671   120010          0.00%             0.5%               2.8%
+CAMELS-CL      396    53568          0.36%            56.8%              89.4%
+CAMELS-AUS     561   103880          0.06%            11.0%              32.6%
+LamaH-CE       880   164964          0.02%             5.6%              12.0%
+CAMELS-IND     228    34115          0.27%            28.2%              75.0%
+CAMELS-BR       --   not auditable: stored date index is degenerate (positional window)
+
+All auditable archives: 369 of 476537 targets (0.08%) have a predecessor that is not the previous calendar day.
