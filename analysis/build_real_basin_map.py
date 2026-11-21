@@ -88,8 +88,8 @@ LOADERS = {
     "CAMELS-AUS": coords_aus, "LamaH-CE": coords_lamah, "CAMELS-IND": coords_ind,
 }
 COLORS = {
-    "CAMELS-US": "#1f77b4", "CAMELS-BR": "#2ca02c", "CAMELS-CL": "#ff7f0e",
-    "CAMELS-AUS": "#d62728", "LamaH-CE": "#9467bd", "CAMELS-IND": "#8c564b",
+    "CAMELS-US": "#4477AA", "CAMELS-BR": "#228833", "CAMELS-CL": "#CCBB44",
+    "CAMELS-AUS": "#EE6677", "LamaH-CE": "#AA3377", "CAMELS-IND": "#66CCEE",
 }
 
 
@@ -111,14 +111,16 @@ def assemble():
 
 
 def base_ax(ax, title):
-    ax.set_xlim(-180, 180)
-    ax.set_ylim(-60, 78)
-    ax.set_xticks(range(-180, 181, 60))
-    ax.set_yticks(range(-60, 79, 30))
+    # cropped to the gauged span (no gauge lies outside 130W-160E, 57S-62N): larger points, less ocean
+    ax.set_xlim(-130, 160)
+    ax.set_ylim(-57, 62)
+    ax.set_xticks(range(-120, 161, 40))
+    ax.set_yticks(range(-40, 61, 20))
     ax.grid(True, ls=":", lw=0.5, color="0.7", zorder=0)
     ax.set_xlabel("Longitude ($^\\circ$E)")
     ax.set_ylabel("Latitude ($^\\circ$N)")
-    ax.set_title(title)
+    if title:
+        ax.set_title(title)
     ax.set_facecolor("#f7fbff")
     # Natural Earth 110m coastline (public domain), drawn directly: no cartopy needed
     coast = json.loads((Path(__file__).parent / "ne_110m_coastline.geojson").read_text())
@@ -131,13 +133,16 @@ def base_ax(ax, title):
 
 def plot_distribution(df):
     fig, ax = plt.subplots(figsize=(12, 5.6))
-    base_ax(ax, f"Evaluated basins with gauge coordinates ({len(df):,} of 6,569; counts are basins plotted)")
-    for ds, g in df.groupby("dataset"):
-        ax.scatter(g.lon, g.lat, s=5, c=COLORS[ds], label=f"{ds} ({len(g):,})",
-                   alpha=0.6, edgecolors="none", zorder=3)
+    base_ax(ax, "")                      # the caption carries the counts; no in-figure title
+    assert df.lon.between(-130, 160).all() and df.lat.between(-57, 62).all(), "gauge outside the cropped map"
+    for ds in ["CAMELS-US", "CAMELS-BR", "CAMELS-CL", "CAMELS-AUS", "CAMELS-IND", "LamaH-CE"]:   # caption order
+        g = df[df.dataset == ds]
+        # BR has 3,836 gauges: smaller, more transparent markers so they do not fuse into a block
+        ax.scatter(g.lon, g.lat, s=4 if ds == "CAMELS-BR" else 7, c=COLORS[ds], label=ds,
+                   alpha=0.35 if ds == "CAMELS-BR" else 0.7, edgecolors="none", zorder=3)
     # anchored south of Africa, where there are no gauges to hide
-    ax.legend(loc="lower center", bbox_to_anchor=(0.62, 0.02), fontsize=10.5, framealpha=0.9,
-              markerscale=3, ncol=2)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.50, 0.02), fontsize=11, framealpha=0.9,
+              markerscale=3.5, ncol=3)
     fig.tight_layout()
     for ext in ("png", "pdf"):
         fig.savefig(FIG / f"figure_7_geographic_distribution.{ext}",

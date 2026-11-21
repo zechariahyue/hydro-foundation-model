@@ -4,9 +4,9 @@ AR(2) median NSE [95% bootstrap CI], and the LSTM - TimesFM gap on common basins
   CAMELS-US   AR2 n= 671 0.646 [0.603, 0.701] | common n= 671: LSTM 0.729  TimesFM 0.707  gap +0.023
   CAMELS-BR   AR2 n=3836 0.825 [0.814, 0.836] | common n=3268: LSTM 0.839  TimesFM 0.816  gap +0.023
   CAMELS-CL   AR2 n= 394 0.871 [0.849, 0.888] | common n= 382: LSTM 0.878  TimesFM 0.865  gap +0.013
-  CAMELS-AUS  AR2 n= 559 0.503 [0.423, 0.546] | common n= 560: LSTM 0.651  TimesFM 0.607  gap +0.044
-  LamaH-CE    AR2 n= 880 0.703 [0.678, 0.738] | common n= 875: LSTM 0.732  TimesFM 0.677  gap +0.055
-  CAMELS-IND  AR2 n= 228 0.615 [0.541, 0.662] | common n= 222: LSTM 0.660  TimesFM 0.650  gap +0.010
+  CAMELS-AUS  AR2 n= 560 0.499 [0.422, 0.545] | common n= 560: LSTM 0.651  TimesFM 0.607  gap +0.044
+  LamaH-CE    AR2 n= 880 0.703 [0.678, 0.740] | common n= 875: LSTM 0.732  TimesFM 0.677  gap +0.055
+  CAMELS-IND  AR2 n= 228 0.615 [0.541, 0.663] | common n= 222: LSTM 0.660  TimesFM 0.650  gap +0.010
 
 Chronos win rates by rho_1 quartile
   Q1 n=1643: Chronos>TimesFM 43.5%   Chronos>AR(2) 54.0%

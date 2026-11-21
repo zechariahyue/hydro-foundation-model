@@ -2,11 +2,20 @@
 """
 Figure + final statistics for the rainfall-ceiling test.
 
-Uses the stride-1 per-basin table (rainfall_ceiling_v2_per_basin.csv), which is better
-powered than the stride-7 version. The LINEAR oracle is reported as primary: the
+Statistics and the Letter's Table 3 use the stride-1 per-basin table
+(rainfall_ceiling_v2_per_basin.csv). The LINEAR oracle is reported as primary: the
 gradient-boosted oracle generalises WORSE on held-out data (10.1% vs 15.7% in Q1), i.e. it
-overfits, so the simpler instrument is the more trustworthy one. Reporting the weaker-
-generalising model as if it were the stronger test would overstate the result.
+overfits, so the simpler instrument is the more trustworthy one.
+
+The figure shows the DIAGNOSTIC evidence rather than the raw rain/dry ratio (which every
+forecaster shares):
+  (a) TimesFM's error relative to persistence and to the context-fitted AR(2), on rain days and
+      on dry days, by memory quartile (rainfall_ceiling_references_per_basin.csv): its gain is a
+      dry-day gain.
+  (b) the rain/dry ratio against rho_1 for TimesFM and persistence (log axis, nothing clipped).
+  (c) the measured ceiling: median NSE by quartile for TimesFM and three LSTMs of the benchmark
+      design trained on the pre-test history with discharge only, + forcings to t-1, + forcings
+      including the forecast day's rainfall (rainfall_ceiling_v3_per_basin.csv).
 """
 import os
 import numpy as np
@@ -22,16 +31,17 @@ FIG = Path(os.environ.get("FIGURES_DIR", "figures"))
 
 plt.rcParams.update({
     "font.size": 13, "axes.labelsize": 14, "axes.titlesize": 14.5,
-    "xtick.labelsize": 12, "ytick.labelsize": 12, "legend.fontsize": 11.5,
+    "xtick.labelsize": 12, "ytick.labelsize": 12, "legend.fontsize": 11,
     "axes.spines.top": False, "axes.spines.right": False,
 })
-C_WET, C_DRY, C_TFM, C_NULL = "#0072B2", "#E69F00", "#0072B2", "#BBBBBB"
+C_TFM, C_PERS, C_LSTM, C_NULL = "#0072B2", "#D55E00", "#009E73", "#BBBBBB"
+Q4 = ["Q1", "Q2", "Q3", "Q4"]
+QL = ["Q1\nflashy", "Q2", "Q3", "Q4\ndamped"]
 
 d = pd.read_csv(RES / "rainfall_ceiling_v2_per_basin.csv").dropna(subset=["ac1", "err_wet"])
 d["wet_dry"] = d.err_wet / d.err_dry
 qs = d.ac1.quantile([0.25, 0.5, 0.75]).values
-d["q"] = pd.cut(d.ac1, [-np.inf, *qs, np.inf], labels=["Q1", "Q2", "Q3", "Q4"])
-QL = ["Q1\nflashy", "Q2", "Q3", "Q4\ndamped"]
+d["q"] = pd.cut(d.ac1, [-np.inf, *qs, np.inf], labels=Q4)
 
 out = []
 
@@ -63,7 +73,7 @@ for ds, g in d.groupby("dataset"):
 say()
 say("H-b: how much of the residual can OBSERVED rainfall remove? (held-out)")
 say(f"  {'bin':6s} {'linear':>8s} {'shuffled null':>14s}")
-for q in ["Q1", "Q2", "Q3", "Q4"]:
+for q in Q4:
     g = d[d.q == q]
     say(f"  {q:6s} {g.gain_lin.median():7.1%} {g.gain_lin_shuf.median():13.1%}")
 rl = stats.spearmanr(d.ac1, d.gain_lin, nan_policy="omit")
@@ -77,61 +87,80 @@ say(f"  (median held-out gain: linear {d.gain_lin.median():.1%} vs GBT {d.gain_g
 say("  => it overfits; the linear oracle is the more trustworthy instrument.")
 (RES / "RAINFALL_CEILING_FINAL.txt").write_text("\n".join(out), encoding="utf-8")
 
-# ----------------------------------------------------------------- figure
-fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.9))  # smaller canvas = larger type at page width
+# ----------------------------------------------------------------- data for the figure
+ref = pd.read_csv(RES / "rainfall_ceiling_references_per_basin.csv").dropna(subset=["ac1", "err_wet", "err_wet_pers", "err_wet_ar2"])
+rq = ref.ac1.quantile([0.25, 0.5, 0.75]).values
+ref["q"] = pd.cut(ref.ac1, [-np.inf, *rq, np.inf], labels=Q4)
+v3 = pd.read_csv(RES / "rainfall_ceiling_v3_per_basin.csv").dropna(subset=["ac1", "nse_tfm", "nse_uni", "nse_lagged", "nse_sameday"])
+vq = v3.ac1.quantile([0.25, 0.5, 0.75]).values
+v3["q"] = pd.cut(v3.ac1, [-np.inf, *vq, np.inf], labels=Q4)
 
-# (a) wet vs dry error by memory quartile
-ax = axes[0]
+fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.9))
 x = np.arange(4)
-wet = [d.loc[d.q == q, "err_wet"].median() for q in ["Q1", "Q2", "Q3", "Q4"]]
-dry = [d.loc[d.q == q, "err_dry"].median() for q in ["Q1", "Q2", "Q3", "Q4"]]
-ax.bar(x - 0.2, wet, 0.38, color=C_WET, label="rain days ($P>1$ mm)", edgecolor="white")
-ax.bar(x + 0.2, dry, 0.38, color=C_DRY, label="dry days ($P\\leq0.1$ mm)", edgecolor="white", hatch="//")
-# label with the median of the per-basin ratio (matches the table), not the ratio of medians
-for i, q in enumerate(["Q1", "Q2", "Q3", "Q4"]):
-    ax.text(i, wet[i] + 0.03, f"{d.loc[d.q == q, 'wet_dry'].median():.1f}$\\times$",
-            ha="center", fontsize=12, fontweight="bold")
+
+# (a) TimesFM error relative to the two linear references, rain vs dry days
+ax = axes[0]
+series = [("err_wet", "err_wet_pers", "vs persistence, rain days", C_PERS, None),
+          ("err_dry", "err_dry_pers", "vs persistence, dry days", C_PERS, "//"),
+          ("err_wet", "err_wet_ar2", "vs AR(2), rain days", "0.35", None),
+          ("err_dry", "err_dry_ar2", "vs AR(2), dry days", "0.35", "//")]
+wd = 0.2
+for i, (a, b, lab, c, h) in enumerate(series):
+    vals = [(ref.loc[ref.q == q, a] / ref.loc[ref.q == q, b]).median() for q in Q4]
+    bars = ax.bar(x + (i - 1.5) * wd, vals, wd, color=c, edgecolor="white", lw=0.5, hatch=h, label=lab)
+    ax.bar_label(bars, fmt="%.2f", fontsize=7.5, padding=1.5, rotation=90)
+ax.axhline(1, color="k", ls="--", lw=1.6)
 ax.set_xticks(x); ax.set_xticklabels(QL)
 ax.set_xlabel("Flow-memory quartile ($\\rho_1$)")
-ax.set_ylabel("Median $|$error$|$ (per unit mean flow)")
-ax.set_title("(a) Error concentrates on rain days", loc="left", fontweight="bold")
-ax.legend(framealpha=0.9)
+ax.set_ylabel("TimesFM error / reference error\n(median of per-basin ratios)")
+ax.set_ylim(0, 1.6)
+ax.set_title("(a) TimesFM's gain is a dry-day gain", loc="left", fontweight="bold")
+ax.legend(loc="upper left", ncol=2, framealpha=0.95, fontsize=9.5, columnspacing=0.8, handlelength=1.4)
 
-# (b) wet/dry ratio vs rho1
+# (b) rain/dry ratio vs rho1, TimesFM and persistence, log axis (nothing clipped)
 ax = axes[1]
-for ds, c, mk in [("CAMELS-US", "#0072B2", "o"), ("CAMELS-AUS", "#D55E00", "^")]:
-    g = d[d.dataset == ds]
-    ax.scatter(g.ac1, g.wet_dry.clip(0, 40), s=13, c=c, alpha=0.45,
-               marker=mk, edgecolors="none", label=f"{ds} ($n$={len(g)})")
-bins = np.linspace(d.ac1.min(), 1.0, 16)
-ctr, med = [], []
-for i in range(len(bins) - 1):
-    s = d[(d.ac1 >= bins[i]) & (d.ac1 < bins[i + 1])]
-    if len(s) >= 15:
-        ctr.append(0.5 * (bins[i] + bins[i + 1])); med.append(s.wet_dry.median())
-ax.plot(ctr, med, color="black", lw=3, label=f"median (Spearman $\\rho$ = {r[0]:+.2f})")
+ref["ratio_tfm"] = ref.err_wet / ref.err_dry
+ref["ratio_pers"] = ref.err_wet_pers / ref.err_dry_pers
+ax.scatter(ref.ac1, ref.ratio_tfm, s=11, c=C_TFM, alpha=0.35, edgecolors="none", label="TimesFM")
+ax.scatter(ref.ac1, ref.ratio_pers, s=11, c=C_PERS, alpha=0.35, marker="^", edgecolors="none", label="persistence")
+bins = np.linspace(ref.ac1.min(), 1.0, 16)
+for col, c, lab in [("ratio_tfm", C_TFM, "TimesFM"), ("ratio_pers", C_PERS, "persistence")]:
+    ctr, med = [], []
+    for i in range(len(bins) - 1):
+        s = ref[(ref.ac1 >= bins[i]) & (ref.ac1 < bins[i + 1])]
+        if len(s) >= 15:
+            ctr.append(0.5 * (bins[i] + bins[i + 1])); med.append(s[col].median())
+    rho = stats.spearmanr(ref.ac1, ref[col]).statistic
+    ax.plot(ctr, med, color=c, lw=3, path_effects=None, label=f"{lab} median ($\\rho$ = {rho:+.2f})")
 ax.axhline(1, color="0.4", ls=":", lw=1.5)
+ax.set_yscale("log")
+ax.set_ylim(0.3, 200)   # 5 of 2,460 points above 200 are off-scale (stated in the caption)
 ax.set_xlabel("Lag-1 flow autocorrelation $\\rho_1$")
 ax.set_ylabel("Rain-day / dry-day error ratio")
-ax.set_ylim(0, 40)
-ax.set_title("(b) More so where memory is weak", loc="left", fontweight="bold")
-ax.legend(loc="upper left", framealpha=0.95, markerscale=1.6)   # the sparse corner
+ax.set_title("(b) Every forecaster errs on rain days", loc="left", fontweight="bold")
+ax.legend(loc="lower left", framealpha=0.95, markerscale=1.6, fontsize=9.5)
 
-# (c) oracle gain
+# (c) the measured ceiling: TimesFM vs the LSTM ladder, median NSE by quartile
 ax = axes[2]
-gl = [d.loc[d.q == q, "gain_lin"].median() * 100 for q in ["Q1", "Q2", "Q3", "Q4"]]
-gs = [d.loc[d.q == q, "gain_lin_shuf"].median() * 100 for q in ["Q1", "Q2", "Q3", "Q4"]]
-b1 = ax.bar(x - 0.2, gl, 0.38, color=C_TFM, label="observed rainfall", edgecolor="white")
-b2 = ax.bar(x + 0.2, gs, 0.38, color=C_NULL, label="shuffled rainfall (null)", edgecolor="white", hatch="xx")
-ax.bar_label(b1, fmt="%.1f", fontsize=10.5, fontweight="bold", padding=2)
-ax.bar_label(b2, fmt="%.1f", fontsize=10, padding=2, color="0.3")   # the null bars are too small to read otherwise
-ax.axhline(0, color="k", lw=1.2)
+ladder = [("nse_tfm", "TimesFM (zero-shot)", C_TFM, None),
+          ("nse_uni", "LSTM, discharge only", C_LSTM, ".."),
+          ("nse_lagged", "LSTM + forcings to $t-1$", C_LSTM, "//"),
+          ("nse_sameday", "LSTM + forecast-day rainfall", C_LSTM, None)]
+for i, (col, lab, c, h) in enumerate(ladder):
+    vals = [v3.loc[v3.q == q, col].median() for q in Q4]
+    bars = ax.bar(x + (i - 1.5) * wd, vals, wd, color=c, edgecolor="white", lw=0.5, hatch=h, label=lab,
+                  alpha=1.0 if i != 1 else 0.75)
+    if i in (0, 3):
+        ax.bar_label(bars, fmt="%.2f", fontsize=9, padding=1.5, rotation=90, fontweight="bold")
+pers = [v3.loc[v3.q == q, "nse_pers"].median() for q in Q4]
+ax.plot(x, pers, "D", color=C_PERS, ms=6, label="persistence", zorder=5)
+ax.axhline(0, color="k", lw=1.0)
 ax.set_xticks(x); ax.set_xticklabels(QL)
 ax.set_xlabel("Flow-memory quartile ($\\rho_1$)")
-ax.set_ylabel("% of held-out residual\nvariance removed")
-ax.set_title("(c) Rainfall alone does not close it", loc="left", fontweight="bold")
-ax.set_ylim(top=38)
-ax.legend(loc="upper right", framealpha=0.9)
+ax.set_ylabel("Median NSE (every day scored)")
+ax.set_ylim(-0.1, 1.3)
+ax.set_title("(c) The perfect-rainfall bound", loc="left", fontweight="bold")
+ax.legend(loc="upper left", ncol=2, framealpha=0.95, fontsize=8.5, handlelength=1.2, borderpad=0.4, labelspacing=0.3, columnspacing=0.8)
 
 fig.tight_layout(pad=1.5)
 for ext in ("png", "pdf"):
@@ -140,8 +169,7 @@ print(f"\n[OK] wrote {FIG/'figure_rainfall_ceiling.png'}")
 
 # ----------------------------------------------------------------- LaTeX table
 rows = []
-for q, lab in zip(["Q1", "Q2", "Q3", "Q4"],
-                  ["Q1 (flashiest)", "Q2", "Q3", "Q4 (most damped)"]):
+for q, lab in zip(Q4, ["Q1 (flashiest)", "Q2", "Q3", "Q4 (most damped)"]):
     g = d[d.q == q]
     rows.append((lab, len(g), g.ac1.median(), g.err_wet.median(), g.err_dry.median(),
                  g.wet_dry.median(), g.gain_lin.median() * 100,

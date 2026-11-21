@@ -63,7 +63,7 @@ a1.set_xticks(x); a1.set_xticklabels(DATASETS, rotation=45, ha="right"); a1.set_
 a1.axhline(0, color="grey", ls="--", lw=1); a1.set_ylabel("Median NSE", fontweight="bold"); a1.set_xlabel("Dataset", fontweight="bold")
 a1.set_title("Zero-Shot Performance by Dataset", fontweight="bold"); a1.grid(axis="y", alpha=0.3, ls="--"); a1.legend(loc="lower right")
 # archive colours as in the Letter's Fig. 1 (build_real_basin_map.COLORS), same DATASETS order
-dcols = ["#1f77b4", "#2ca02c", "#ff7f0e", "#d62728", "#9467bd", "#8c564b"]
+dcols = ["#4477AA", "#228833", "#CCBB44", "#EE6677", "#AA3377", "#66CCEE"]
 x2 = np.arange(len(MODELS)); w2 = 0.13
 for i, ds in enumerate(DATASETS):
     a2.bar(x2 + (i - 2.5) * w2, [med.loc[ds, lab] for _, lab, _ in MODELS], w2, color=dcols[i], edgecolor="black", lw=0.6, label=ds)

@@ -1,0 +1,55 @@
+
+=== CAMELS-US: 670 basins; weekday of the benchmark's first target (offset 0): Sat 633, Sun 12, Mon 8, Fri 6, Tue 5, Wed 4, Thu 3
+weekday  TFM>pers %  TFM>AR2 % median |dq|/mean q
+Mon            52.5       46.7             0.0253
+Tue            47.0       45.1             0.0254
+Wed            41.6       41.0             0.0267
+Thu            47.5       44.2             0.0259
+Fri            54.2       49.1             0.0255
+Sat            66.6       52.7             0.0253
+Sun            50.3       42.5             0.0255
+  spread of TFM>pers across weekdays: 41.6-66.6 %; max/min of median relative change: 1.06
+
+=== CAMELS-CL: 381 basins; weekday of the benchmark's first target (offset 0): Mon 192, Tue 51, Thu 39, Wed 34, Sun 29, Sat 28, Fri 21
+weekday  TFM>pers %  TFM>AR2 % median |dq|/mean q
+Mon            45.4       39.9             0.0244
+Tue            46.2       39.9             0.0236
+Wed            43.8       42.5             0.0229
+Thu            37.3       37.8             0.0233
+Fri            26.8       32.1             0.0231
+Sat            31.8       34.6             0.0233
+Sun            41.2       45.1             0.0236
+  spread of TFM>pers across weekdays: 26.8-46.2 %; max/min of median relative change: 1.07
+
+=== CAMELS-AUS: 560 basins; weekday of the benchmark's first target (offset 0): Thu 424, Mon 47, Sat 35, Sun 19, Fri 19, Tue 8, Wed 8
+weekday  TFM>pers %  TFM>AR2 % median |dq|/mean q
+Mon            48.9       48.2             0.0105
+Tue            58.2       57.0             0.0106
+Wed            47.0       51.8             0.0103
+Thu            55.2       57.3             0.0103
+Fri            47.0       47.7             0.0107
+Sat            45.4       46.8             0.0106
+Sun            47.1       49.1             0.0103
+  spread of TFM>pers across weekdays: 45.4-58.2 %; max/min of median relative change: 1.04
+
+=== LamaH-CE: 880 basins; weekday of the benchmark's first target (offset 0): Wed 870, Sun 5, Sat 3, Thu 2
+weekday  TFM>pers %  TFM>AR2 % median |dq|/mean q
+Mon            71.0       58.6             0.0439
+Tue            70.6       57.4             0.0447
+Wed            36.4       25.8             0.0443
+Thu            44.0       33.5             0.0422
+Fri            66.8       59.7             0.0435
+Sat            56.8       49.4             0.0404
+Sun            35.9       27.4             0.0417
+  spread of TFM>pers across weekdays: 35.9-71.0 %; max/min of median relative change: 1.11
+
+=== CAMELS-IND: 219 basins; weekday of the benchmark's first target (offset 0): Wed 126, Sat 22, Sun 19, Fri 18, Tue 16, Mon 15, Thu 12
+weekday  TFM>pers %  TFM>AR2 % median |dq|/mean q
+Mon            47.5       52.5             0.0088
+Tue            41.1       43.4             0.0065
+Wed            41.1       40.6             0.0072
+Thu            56.2       54.3             0.0058
+Fri            49.5       59.6             0.0062
+Sat            49.3       50.7             0.0054
+Sun            44.7       50.7             0.0000
+  spread of TFM>pers across weekdays: 41.1-56.2 %; max/min of median relative change: 8803739962.45

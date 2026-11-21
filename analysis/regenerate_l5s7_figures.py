@@ -45,8 +45,8 @@ COLORS = {
 
 DATASETS = ['CAMELS-US', 'CAMELS-BR', 'CAMELS-CL', 'CAMELS-AUS', 'LamaH-CE', 'CAMELS-IND']   # table order
 # archive colours as in the Letter's Fig. 1 (build_real_basin_map.COLORS)
-ARCHIVE_COLORS = {'CAMELS-US': '#1f77b4', 'CAMELS-BR': '#2ca02c', 'CAMELS-CL': '#ff7f0e',
-                  'CAMELS-AUS': '#d62728', 'LamaH-CE': '#9467bd', 'CAMELS-IND': '#8c564b'}
+ARCHIVE_COLORS = {'CAMELS-US': '#4477AA', 'CAMELS-BR': '#228833', 'CAMELS-CL': '#CCBB44',
+                  'CAMELS-AUS': '#EE6677', 'LamaH-CE': '#AA3377', 'CAMELS-IND': '#66CCEE'}
 MODELS = ['chronos', 'timesfm', 'patchtst', 'persistence']
 
 # Evaluated basin counts on the consistent five-year window (match Table 4 / Data section).

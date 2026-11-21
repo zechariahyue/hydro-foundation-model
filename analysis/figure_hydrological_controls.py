@@ -33,6 +33,8 @@ plt.rcParams.update({
 C_TFM, C_CHR, C_PTS, C_PERS = "#0072B2", "#E69F00", "#999999", "#D55E00"
 
 df = pd.read_csv(RES / "basin_attributes.csv")
+BB = pd.read_csv(RES / "spatial_block_bootstrap.csv")
+PRO = pd.read_csv(RES / "prospective_screening.csv", dtype={"bid": str})
 df = df[df["nse_timesfm"].notna() & df["nse_persistence"].notna()].copy()
 
 
@@ -94,8 +96,15 @@ for i, (m, c, nm) in enumerate([("timesfm", C_TFM, "TimesFM"),
     # hatching so the three models stay distinguishable in grayscale
     b = ax.bar(x + (i - 1) * w, v, w, color=c, label=nm, edgecolor="white", lw=0.5,
                hatch={"timesfm": None, "chronos": "//", "patchtst": ".."}[m])
-    if m != "patchtst":
-        ax.bar_label(b, fmt="%.0f", fontsize=10.5, fontweight="bold", padding=2)
+    # 95% spatial block-bootstrap intervals (10-degree cells, SI Table S blockboot); none computed for PatchTST
+    key = {"timesfm": "pct_TFM>pers", "chronos": "pct_CHR>pers"}.get(m)
+    if key is not None:
+        bb = BB[(BB.scheme == "10-deg cells") & (BB.stat == key)].set_index("bin")
+        bins = ["Q1 flashiest", "Q2", "Q3", "Q4 damped"]
+        err = np.array([[v[j] - bb.loc[q, "lo"], bb.loc[q, "hi"] - v[j]] for j, q in enumerate(bins)]).T
+        ax.errorbar(x + (i - 1) * w, v, yerr=err, fmt="none", ecolor="k", elinewidth=1.1, capsize=2.5, zorder=4)
+        for j, q in enumerate(bins):   # value label just above the upper error-bar cap
+            ax.text(x[j] + (i - 1) * w, bb.loc[q, "hi"] + 1.5, f"{v[j]:.0f}", ha="center", va="bottom", fontsize=9.5, fontweight="bold")
 ax.axhline(50, color="k", ls="--", lw=1.8)
 ax.set_xticks(x)
 ax.set_xticklabels(labs)
@@ -134,6 +143,11 @@ STAT = [("area", "Catchment area"), ("elev_mean", "Mean elevation"),
         ("slope_mean", "Mean slope"), ("frac_snow", "Snow fraction"),
         ("aridity", "Aridity"), ("regulation", "Regulation")]
 names, vals, cols, pvs = [], [], [], []
+# pre-window rho_1 (first 512 days, no scored target inside) so the signature-vs-descriptor
+# comparison includes a predictor that is not concurrent with the scored window
+_p = PRO.dropna(subset=["ac1_pre", "nse_timesfm"])
+_r, _pv = stats.spearmanr(_p.ac1_pre, _p.nse_timesfm)
+names.append("Lag-1 autocorr. (pre-window)"); vals.append(abs(_r)); pvs.append(_pv); cols.append(C_TFM)
 for k, lab in DYN + STAT:
     d = df[[k, "nse_timesfm"]].dropna()
     if len(d) < 100:
@@ -147,7 +161,7 @@ order = np.argsort(vals)
 ax.barh([names[i] for i in order], [vals[i] for i in order],
         color=[cols[i] for i in order], edgecolor="white",
         hatch=[None if cols[i] == C_TFM else "xx" for i in order])
-# mark the associations that are not significant (Benjamini-Hochberg at 5 %, 12 tests)
+# mark the associations that are not significant (Benjamini-Hochberg at 5 %, 13 tests)
 m = len(pvs)
 bh = sorted(range(m), key=lambda i: pvs[i])
 crit = {i: pvs[i] > 0.05 * (rank + 1) / m for rank, i in enumerate(bh)}
@@ -155,8 +169,7 @@ for i in order:
     if crit[i]:
         ax.text(vals[i] + 0.01, names[i], "n.s.", va="center", fontsize=10.5, color="0.3")
 ax.set_xlabel("|Spearman $\\rho$| with TimesFM zero-shot NSE")
-ax.set_title("(d) Univariate rank associations:\n      flow signatures vs static descriptors",
-             loc="left", fontweight="bold")
+ax.set_title("(d) Flow signatures vs static descriptors", loc="left", fontweight="bold")
 h = [plt.Rectangle((0, 0), 1, 1, color=C_TFM),
      plt.Rectangle((0, 0), 1, 1, facecolor="#BBBBBB", edgecolor="white", hatch="xx")]
 ax.legend(h, ["Flow signature (dynamic)", "Catchment attribute (static)"],

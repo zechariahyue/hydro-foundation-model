@@ -29,6 +29,8 @@ for d_ in (attr, ar):
     d_.loc[us, "bid"] = d_.loc[us, "bid"].astype(str).str.zfill(8)
     la = d_.dataset == "LamaH-CE"
     d_.loc[la, "bid"] = d_.loc[la, "bid"].astype(str).str.replace("ID_", "", regex=False)
+    au = d_.dataset == "CAMELS-AUS"          # "003303A" in the result CSVs, "3303A" in basin_attributes.csv
+    d_.loc[au, "bid"] = d_.loc[au, "bid"].astype(str).str.lstrip("0")
 df = attr.merge(ar, on=["dataset", "bid"], how="left").replace([np.inf, -np.inf], np.nan)
 ev = df.dropna(subset=["nse_timesfm", "nse_chronos", "nse_patchtst", "nse_persistence"])
 say(f"Evaluated basins: {len(ev)}  {ev.groupby('dataset').size().to_dict()}")

@@ -164,6 +164,8 @@ python analysis/prospective_screening.py && python analysis/rainfall_ceiling_ref
 python analysis/lead_time_test.py && python analysis/bias_correction_test.py && python analysis/table1_extras.py
 python analysis/spatial_block_bootstrap.py && python analysis/descriptor_model_and_policy.py
 python models/run_timesfm_stride1.py && python analysis/stride1_check.py     # every-day re-score (GPU, ~11 min)
+python analysis/day_block_bootstrap.py    # day-sampling uncertainty (block bootstrap over days) + BH-corrected sign tests
+python analysis/weekday_check.py          # the seventh-day offsets are weekdays: shared-date sampling, not a weekly cycle
 python models/run_attribute_ablation.py
 python analysis/physical_diagnostics.py && python analysis/normalise_tail_rmse.py
 python evaluation/assemble_table4_l5s7.py
