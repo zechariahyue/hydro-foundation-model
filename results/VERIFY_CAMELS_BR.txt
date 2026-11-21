@@ -1,0 +1,6 @@
+CAMELS-BR evaluated basins: 3836
+Match of processed series against the raw ANA file: exact 3836
+Unit column matched: streamflow_m3s 3836
+Rows strictly increasing in date: 100.0% of matched basins
+Positional window (last 1826 rows): calendar span median 1826 d (IQR 1826-1826); window end median 2019-06-17, range 1933-09-30 to 2025-01-31
+Gaps: basins with any gap in window 61.0%; targets with predecessor not the previous day 0.38% (mean of per-basin shares; max 81.25%); contexts containing a dropped day 29.5%; basins with every context gap-free 39.2%

@@ -166,6 +166,10 @@ python analysis/spatial_block_bootstrap.py && python analysis/descriptor_model_a
 python models/run_timesfm_stride1.py && python analysis/stride1_check.py     # every-day re-score (GPU, ~11 min)
 python analysis/day_block_bootstrap.py    # day-sampling uncertainty (block bootstrap over days) + BH-corrected sign tests
 python analysis/weekday_check.py          # the seventh-day offsets are weekdays: shared-date sampling, not a weekly cycle
+python analysis/verify_camels_br.py       # CAMELS-BR processed series == raw ANA files row for row; recovers their dates (needs the raw zip)
+python analysis/gap_free_subset.py        # headline statistics on the 3,405 basins with calendar-complete contexts
+python models/run_context_sweep.py        # TimesFM context 90/180/365/512 d on identical targets, all archives (GPU)
+python models/run_chronos_stride1_subset.py && python analysis/chronos_stride1_subset_check.py   # Chronos every day, 600-basin stratified subset (GPU, ~7 h)
 python models/run_attribute_ablation.py
 python analysis/physical_diagnostics.py && python analysis/normalise_tail_rmse.py
 python evaluation/assemble_table4_l5s7.py

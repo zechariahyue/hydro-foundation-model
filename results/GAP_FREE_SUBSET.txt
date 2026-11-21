@@ -1,0 +1,33 @@
+CAMELS-BR included via recovered dates
+Share of basins with every context gap-free / whole window gap-free, by archive:
+  CAMELS-US   n=  671  ctx gap-free  97.2%  window gap-free  97.2%
+  CAMELS-BR   n= 3836  ctx gap-free  39.2%  window gap-free  39.0%
+  CAMELS-CL   n=  394  ctx gap-free  10.7%  window gap-free  10.7%
+  CAMELS-AUS  n=  560  ctx gap-free  67.5%  window gap-free  67.5%
+  LamaH-CE    n=  880  ctx gap-free  88.0%  window gap-free  88.0%
+  CAMELS-IND  n=  228  ctx gap-free  25.0%  window gap-free  25.0%
+
+--- all audited basins: n=6569 ---
+Spearman(rho1, NSE_TFM): seventh-day +0.846, every-day +0.956
+  TFM>pers 7th     Q1  67.9% Q2  52.9% Q3  36.9% Q4  21.2%   pooled  44.7%
+  TFM>pers every   Q1  92.3% Q2  61.6% Q3  27.9% Q4  10.1%   pooled  48.0%
+  TFM>AR2 7th      Q1  62.4% Q2  44.2% Q3  29.9% Q4  14.7%   pooled  37.8%
+  TFM>AR2 every    Q1  76.3% Q2  47.4% Q3  28.4% Q4  10.5%   pooled  40.7%
+
+--- basins with every context gap-free: n=3405 ---
+Spearman(rho1, NSE_TFM): seventh-day +0.848, every-day +0.967
+  TFM>pers 7th     Q1  68.9% Q2  53.5% Q3  34.5% Q4  22.8%   pooled  46.8%
+  TFM>pers every   Q1  94.5% Q2  63.6% Q3  32.2% Q4  12.9%   pooled  54.2%
+  TFM>AR2 7th      Q1  60.4% Q2  40.5% Q3  28.3% Q4  14.6%   pooled  37.8%
+  TFM>AR2 every    Q1  76.5% Q2  45.7% Q3  31.6% Q4  11.5%   pooled  43.9%
+
+--- basins with a gap-free window: n=3400 ---
+Spearman(rho1, NSE_TFM): seventh-day +0.849, every-day +0.968
+  TFM>pers 7th     Q1  68.8% Q2  53.4% Q3  34.5% Q4  22.8%   pooled  46.8%
+  TFM>pers every   Q1  94.5% Q2  63.5% Q3  32.3% Q4  12.9%   pooled  54.2%
+  TFM>AR2 7th      Q1  60.3% Q2  40.6% Q3  28.4% Q4  14.6%   pooled  37.8%
+  TFM>AR2 every    Q1  76.4% Q2  45.7% Q3  31.6% Q4  11.5%   pooled  43.9%
+
+CAMELS-CL: TFM>pers every-day  all 43.7% (n=394)  ctx gap-free 50.0% (n=42)  | seventh-day all 41.6%  gap-free 59.5%  | Spearman every-day all +0.860 gap-free +0.944
+
+CAMELS-IND: TFM>pers every-day  all 55.7% (n=228)  ctx gap-free 49.1% (n=57)  | seventh-day all 45.6%  gap-free 40.4%  | Spearman every-day all +0.852 gap-free +0.886
