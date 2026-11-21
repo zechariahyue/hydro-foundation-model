@@ -1,0 +1,33 @@
+Basins: 1230 ({'CAMELS-AUS': 560, 'CAMELS-US': 670}); every-day points; medians of per-basin values
+
+(i) RAIN-DAY THRESHOLD: wet/dry |e| ratio (TimesFM | persistence) and TimesFM/persistence on wet | dry days; dry = P<=0.1 mm
+bin                        P>0.5                      P>1.0                      P>2.0                      P>5.0                     P>10.0
+Q1      9.7| 5.9  0.92|0.60  10.5| 6.3  0.93|0.60  11.8| 7.1  0.95|0.60  15.8| 9.4  1.00|0.60  23.9|13.5  1.04|0.60
+Q2      7.2| 4.7  0.98|0.70   7.7| 5.0  0.99|0.70   8.4| 5.6  1.01|0.70  11.0| 7.3  1.06|0.70  16.7|10.4  1.09|0.70
+Q3      5.6| 4.1  1.03|0.83   6.1| 4.3  1.04|0.83   6.7| 4.9  1.06|0.83   8.3| 6.2  1.09|0.83  11.2| 8.5  1.11|0.83
+Q4      2.5| 2.4  1.14|1.12   2.5| 2.5  1.14|1.12   2.7| 2.7  1.15|1.12   3.5| 3.2  1.15|1.12   4.6| 4.3  1.15|1.12
+ALL     6.0| 4.3  1.01|0.81   6.5| 4.6  1.03|0.81   7.1| 5.0  1.05|0.81   9.2| 6.4  1.08|0.81  13.1| 8.9  1.10|0.81
+
+(ii) LAG: share of squared error on days with P>1 mm k days BEFORE the target (TimesFM / persistence / LSTM+forecast-day rain), and share of days
+bin                 lag 0               lag 1               lag 2               lag 3          lag 0 or 1 days P>1 (lag0 / 0or1)
+Q1     0.97/0.81/0.92  0.91/0.90/0.86  0.62/0.67/0.59  0.42/0.50/0.43  1.00/0.99/0.99      0.25 / 0.38
+Q2     0.96/0.81/0.90  0.93/0.88/0.89  0.73/0.76/0.68  0.52/0.59/0.51  0.99/0.98/0.98      0.30 / 0.44
+Q3     0.94/0.81/0.90  0.93/0.88/0.88  0.81/0.81/0.77  0.66/0.70/0.62  0.98/0.96/0.98      0.32 / 0.46
+Q4     0.64/0.64/0.78  0.71/0.66/0.74  0.61/0.57/0.62  0.51/0.52/0.51  0.84/0.78/0.91      0.31 / 0.44
+ALL    0.94/0.77/0.89  0.89/0.84/0.85  0.70/0.72/0.66  0.53/0.57/0.52  0.99/0.97/0.98      0.30 / 0.43
+Spearman(|e_TimesFM|, P_{t-k}) by lag, median over basins: lag 0 +0.267, lag 1 +0.270, lag 2 +0.217, lag 3 +0.183
+
+(iii) EVENTS: rise days (dq > 0.5 mean flow), peak days (local max > 95th pct), recession days (two days after a peak)
+bin   n_rise n_peak | median rel. error TFM/pers/LSTM+rain: rise | peak | recession | share of SSE on rise+peak days TFM/pers/LSTM+rain | TFM anticipates rise (%) | median fraction of rise forecast TFM / LSTM+rain
+Q1        53     23 | 0.81/0.72/0.49 | 0.83/0.72/0.47 | 0.27/0.87/0.57 | 0.95/0.58/0.71 |  19.0 | -0.05 / +0.48
+Q2        61     23 | 0.68/0.60/0.40 | 0.70/0.57/0.37 | 0.21/0.61/0.33 | 0.92/0.61/0.70 |  17.9 | -0.07 / +0.42
+Q3        64     23 | 0.60/0.51/0.36 | 0.57/0.41/0.30 | 0.18/0.43/0.20 | 0.89/0.63/0.65 |  16.7 | -0.10 / +0.38
+Q4        41     14 | 0.40/0.35/0.29 | 0.22/0.12/0.16 | 0.09/0.14/0.10 | 0.77/0.60/0.49 |  25.0 | -0.10 / +0.30
+ALL       55     21 | 0.64/0.55/0.39 | 0.63/0.47/0.32 | 0.18/0.49/0.25 | 0.90/0.61/0.64 |  18.8 | -0.08 / +0.41
+
+(iv) NORMALISATION: wet/dry ratio of log-space (flow-of-the-day) error TimesFM | persistence, and TimesFM/persistence on wet | dry days in log space
+Q1     2.13 |  3.13   TFM/pers wet 1.39 | dry 2.16
+Q2     2.01 |  2.77   TFM/pers wet 1.35 | dry 1.84
+Q3     1.71 |  2.61   TFM/pers wet 1.30 | dry 2.06
+Q4     1.30 |  2.00   TFM/pers wet 1.45 | dry 2.07
+ALL    1.82 |  2.66   TFM/pers wet 1.37 | dry 2.03

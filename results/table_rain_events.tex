@@ -1,0 +1,32 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Rain-day attribution under other thresholds, lags, an event-based view and a flow-of-the-day normalisation (1,230 basins, every day scored; medians of per-basin values; Q1 = flashiest memory quartile of the subset). Top: TimesFM's mean absolute error relative to persistence on rain days and on dry days for five rain-day thresholds (dry $\leq0.1$\,mm). Middle: share of each forecaster's squared error that falls on days with more than 1\,mm of rain on the target day (lag 0), the day before (lag 1), two days before (lag 2), or on either of the target day and the day before. Bottom: median relative error $|e|/q_t$ on rise days ($q_t-q_{t-1}>0.5$ mean flow), peak days (local maxima above the 95th percentile) and the two recession days after a peak; the share of basins' rises that TimesFM forecasts above yesterday's flow; and the rain/dry ratio of log-space error.}
+\label{tab:rain_events}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{l}{\emph{TimesFM / persistence absolute error, rain $\mid$ dry days, by threshold}} \\
+Bin & $P>0.5$ & $P>1$ & $P>2$ & $P>5$ & $P>10$\,mm & \\
+\midrule
+Q1 & 0.92 $\mid$ 0.60 & 0.93 $\mid$ 0.60 & 0.95 $\mid$ 0.60 & 1.00 $\mid$ 0.60 & 1.04 $\mid$ 0.60 & \\
+Q4 & 1.14 $\mid$ 1.12 & 1.14 $\mid$ 1.12 & 1.15 $\mid$ 1.12 & 1.15 $\mid$ 1.12 & 1.15 $\mid$ 1.12 & \\
+All & 1.01 $\mid$ 0.81 & 1.03 $\mid$ 0.81 & 1.05 $\mid$ 0.81 & 1.08 $\mid$ 0.81 & 1.10 $\mid$ 0.81 & \\
+\midrule
+\multicolumn{7}{l}{\emph{Share of squared error on rain days (TimesFM / persistence)}} \\
+Bin & lag 0 & lag 1 & lag 2 & lag 3 & lag 0 or 1 & days $P>1$ \\
+\midrule
+Q1 & 0.97/0.81 & 0.91/0.90 & 0.62/0.67 & 0.42/0.50 & 1.00/0.99 & 0.25 \\
+Q4 & 0.64/0.64 & 0.71/0.66 & 0.61/0.57 & 0.51/0.52 & 0.84/0.78 & 0.31 \\
+All & 0.94/0.77 & 0.89/0.84 & 0.70/0.72 & 0.53/0.57 & 0.99/0.97 & 0.30 \\
+\midrule
+\multicolumn{7}{l}{\emph{Events (TimesFM / persistence / LSTM with forecast-day rainfall); normalisation}} \\
+Bin & rel.\ err.\ rise & rel.\ err.\ peak & rel.\ err.\ recession & rises forecast up (\%) & log rain/dry TFM $\mid$ pers. & \\
+\midrule
+Q1 & 0.81/0.72/0.49 & 0.83/0.72/0.47 & 0.27/0.87/0.57 & 19 & 2.13 $\mid$ 3.13 & \\
+Q4 & 0.40/0.35/0.29 & 0.22/0.12/0.16 & 0.09/0.14/0.10 & 25 & 1.30 $\mid$ 2.00 & \\
+All & 0.64/0.55/0.39 & 0.63/0.47/0.32 & 0.18/0.49/0.25 & 19 & 1.82 $\mid$ 2.66 & \\
+\bottomrule
+\end{tabular}}
+\end{table}
