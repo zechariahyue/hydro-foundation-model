@@ -118,7 +118,9 @@ pip install -r requirements.txt
 Paths come from environment variables with relative defaults:
 
 ```bash
-export CAMELS_DATA_DIR="data/processed"   # per-basin parquet files (column QObs(mm/d) = native units, see paper)
+export CAMELS_DATA_DIR="data/processed"   # per-basin parquet files. The discharge column is named QObs(mm/d) in every archive but holds
+                                          # each archive's NATIVE unit: ft3/s (CAMELS-US), m3/s (CAMELS-BR, LamaH-CE, CAMELS-IND), mm/d (CAMELS-CL, CAMELS-AUS).
+                                          # results/discharge_units.csv is the authoritative per-archive unit table; every reported statistic is scale-free.
 export CAMELS_RAW_DIR="data/raw"          # raw archives (attribute tables, gauge coordinates)
 export RESULTS_DIR="results"
 export FIGURES_DIR="figures"

@@ -1,0 +1,21 @@
+Basins: 6547
+
+Median NSE with 95% basin-bootstrap intervals (pooled | flashiest pre-window quartile)
+  always TimesFM         0.767 [0.759, 0.777] | 0.445 [0.428, 0.463]
+  always persistence     0.770 [0.761, 0.779] | 0.313 [0.289, 0.330]
+  always AR(2)           0.770 [0.759, 0.780] | 0.380 [0.361, 0.401]
+  screen (TFM | pers.)   0.773 [0.763, 0.780] | 0.445 [0.428, 0.463]
+  screen (TFM | AR(2))   0.776 [0.765, 0.785] | 0.445 [0.428, 0.463]
+
+Paired difference in median NSE (bootstrap over basins): screen minus default, pooled | flashiest pre-window quartile
+  screen (TFM | pers.) - always persistence: +0.002 [-0.002, +0.007] | +0.132 [+0.116, +0.156]
+  screen (TFM | AR(2)) - always AR(2): +0.006 [+0.001, +0.010] | +0.065 [+0.051, +0.083]
+  screen (TFM | pers.) - always TimesFM: +0.005 [+0.000, +0.009] | +0.000 [+0.000, +0.000]
+
+Per archive (held-out tau): median NSE always-TimesFM / always-persistence / screen; % worse than persistence always-TimesFM / screen; % of basins the screen deploys TimesFM
+  CAMELS-US   n=  671  0.707 / 0.585 / 0.692    34.9 /  11.3   deploys  55.1%
+  CAMELS-BR   n= 3828  0.812 / 0.821 / 0.817    58.5 /  14.8   deploys  37.6%
+  CAMELS-CL   n=  393  0.866 / 0.868 / 0.869    58.3 /  12.2   deploys  23.2%
+  CAMELS-AUS  n=  556  0.609 / 0.525 / 0.610    45.5 /  22.3   deploys  63.5%
+  LamaH-CE    n=  880  0.677 / 0.705 / 0.679    61.5 /  25.9   deploys  46.8%
+  CAMELS-IND  n=  219  0.646 / 0.624 / 0.662    53.4 /  23.7   deploys  53.4%

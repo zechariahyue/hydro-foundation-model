@@ -1,17 +1,18 @@
 \begin{table}[t]
 \centering
-\caption{Hydrological control on zero-shot foundation-model skill. Basins ($n=6{,}569$) are binned by the lag-1 autocorrelation of their observed hydrograph. PSS is the persistence skill score, $1-(1-\mathrm{NSE_{model}})/(1-\mathrm{NSE_{pers}})$; because all models are scored on identical target points the observed variance cancels, so PSS is free of the ceiling that compresses $\Delta$NSE in high-memory basins. The final three columns are a sign test---the percentage of basins in which each model beats lag-1 persistence---which is insensitive to both the ceiling and NSE's unbounded negative tail.}
+\caption{Hydrological control on zero-shot foundation-model skill. Basins ($n=6{,}569$) are binned by the lag-1 autocorrelation of their observed hydrograph. PSS is the persistence skill score, $1-(1-\mathrm{NSE_{model}})/(1-\mathrm{NSE_{pers}})$; because all models are scored on identical target points the observed variance cancels, so PSS is free of the ceiling that compresses $\Delta$NSE in high-memory basins. The final three columns are a sign test---the percentage of basins in which each model beats lag-1 persistence---which is insensitive to both the ceiling and NSE's unbounded negative tail. The last two columns give TimesFM's rates with every day of the window scored instead of every seventh (SI Sect.~S10); the persistence column is the seventh-day benchmark.}
 \label{tab:hydro_controls}
-\begin{tabular}{lrrrrrrrr}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrrrr}
 \hline
-Memory bin & $n$ & $\rho_1$ & NSE$_{\text{pers}}$ & NSE$_{\text{TFM}}$ & PSS$_{\text{TFM}}$ & \multicolumn{3}{c}{\% basins beating persistence} \\
-\cline{7-9}
- & & & & & & TimesFM & Chronos & PatchTST \\
+Memory bin & $n$ & $\rho_1$ & NSE$_{\text{pers}}$ & NSE$_{\text{TFM}}$ & PSS$_{\text{TFM}}$ & \multicolumn{3}{c}{\% beating persistence (7th day)} & \multicolumn{2}{c}{TimesFM, every day (\%)} \\
+\cline{7-9}\cline{10-11}
+ & & & & & & TimesFM & Chronos & PatchTST & $>$pers. & $>$AR(2) \\
 \hline
-Q1 (flashiest) & 1,643 & 0.60 & 0.246 & 0.402 & +0.177 & 67.9\% & 66.5\% & 29.2\% \\
-Q2 & 1,642 & 0.80 & 0.643 & 0.661 & +0.015 & 52.9\% & 51.2\% & 3.0\% \\
-Q3 & 1,642 & 0.91 & 0.838 & 0.828 & -0.080 & 36.9\% & 54.8\% & 0.2\% \\
-Q4 (most damped) & 1,642 & 0.98 & 0.965 & 0.958 & -0.206 & 21.2\% & 74.9\% & 0.0\% \\
+Q1 (flashiest) & 1,643 & 0.60 & 0.246 & 0.402 & +0.177 & 67.9 & 66.5 & 29.2 & 92.3 & 76.3 \\
+Q2 & 1,642 & 0.80 & 0.643 & 0.661 & +0.015 & 52.9 & 51.2 & 3.0 & 61.6 & 47.4 \\
+Q3 & 1,642 & 0.91 & 0.838 & 0.828 & -0.080 & 36.9 & 54.8 & 0.2 & 27.9 & 28.4 \\
+Q4 (most damped) & 1,642 & 0.98 & 0.965 & 0.958 & -0.206 & 21.2 & 74.9 & 0.0 & 10.1 & 10.5 \\
 \hline
 \end{tabular}
 \end{table}

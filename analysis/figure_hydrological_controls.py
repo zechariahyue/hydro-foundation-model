@@ -182,6 +182,7 @@ for ext in ("png", "pdf"):
 print(f"[OK] wrote {FIG/'figure_hydrological_controls.png'}")
 
 # ---- LaTeX table ---------------------------------------------------------
+S1 = pd.read_csv(RES / "stride1_quartiles.csv").set_index("statistic")   # every-day TimesFM rates (stride1_check.py)
 rows = []
 for q, lab in zip(["Q1", "Q2", "Q3", "Q4"],
                   ["Q1 (flashiest)", "Q2", "Q3", "Q4 (most damped)"]):
@@ -189,7 +190,8 @@ for q, lab in zip(["Q1", "Q2", "Q3", "Q4"],
     rows.append((lab, len(s), s["ac1"].median(), s["nse_persistence"].median(),
                  s["nse_timesfm"].median(), s["pss_timesfm"].median(),
                  100 * s["win_timesfm"].mean(), 100 * s["win_chronos"].mean(),
-                 100 * s["win_patchtst"].mean()))
+                 100 * s["win_patchtst"].mean(),
+                 S1.loc["TFM>pers, stride 1", q], S1.loc["TFM>AR2, stride 1", q]))
 tex = [
     r"\begin{table}[t]", r"\centering",
     r"\caption{Hydrological control on zero-shot foundation-model skill. Basins "
@@ -199,16 +201,18 @@ tex = [
     r"so PSS is free of the ceiling that compresses $\Delta$NSE in high-memory basins. The "
     r"final three columns are a sign test---the percentage of basins in which each model "
     r"beats lag-1 persistence---which is insensitive to both the ceiling and NSE's "
-    r"unbounded negative tail.}",
+    r"unbounded negative tail. The last two columns give TimesFM's rates with every day of the window scored "
+    r"instead of every seventh (SI Sect.~S10); the persistence column is the seventh-day benchmark.}",
     r"\label{tab:hydro_controls}",
-    r"\begin{tabular}{lrrrrrrrr}", r"\hline",
+    r"\footnotesize\setlength{\tabcolsep}{3.5pt}",
+    r"\begin{tabular}{lrrrrrrrrrr}", r"\hline",
     r"Memory bin & $n$ & $\rho_1$ & NSE$_{\text{pers}}$ & NSE$_{\text{TFM}}$ & "
-    r"PSS$_{\text{TFM}}$ & \multicolumn{3}{c}{\% basins beating persistence} \\",
-    r"\cline{7-9}", r" & & & & & & TimesFM & Chronos & PatchTST \\", r"\hline",
+    r"PSS$_{\text{TFM}}$ & \multicolumn{3}{c}{\% beating persistence (7th day)} & \multicolumn{2}{c}{TimesFM, every day (\%)} \\",
+    r"\cline{7-9}\cline{10-11}", r" & & & & & & TimesFM & Chronos & PatchTST & $>$pers. & $>$AR(2) \\", r"\hline",
 ]
 for r in rows:
     tex.append(f"{r[0]} & {r[1]:,} & {r[2]:.2f} & {r[3]:.3f} & {r[4]:.3f} & "
-               f"{r[5]:+.3f} & {r[6]:.1f}\\% & {r[7]:.1f}\\% & {r[8]:.1f}\\% \\\\")
+               f"{r[5]:+.3f} & {r[6]:.1f} & {r[7]:.1f} & {r[8]:.1f} & {r[9]:.1f} & {r[10]:.1f} \\\\")
 tex += [r"\hline", r"\end{tabular}", r"\end{table}"]
 (RES / "table_hydro_controls.tex").write_text("\n".join(tex), encoding="utf-8")
 print(f"[OK] wrote {RES/'table_hydro_controls.tex'}")

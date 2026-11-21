@@ -1,0 +1,7 @@
+dataset,column_in_processed_files,native_unit,source_column_or_file,note
+CAMELS-US,QObs(mm/d),ft3/s,usgs_streamflow/*_streamflow_qc.txt (USGS daily discharge in cubic feet per second),not mm/d despite the column name
+CAMELS-BR,QObs(mm/d),m3/s,02_CAMELS_BR_streamflow_all_catchments/*_streamflow.txt column streamflow_m3s (verified row for row; analysis/verify_camels_br.py),not mm/d despite the column name
+CAMELS-CL,QObs(mm/d),mm/d,3_CAMELScl_streamflow_mm (preferred over the m3/s file at preprocessing),column name correct
+CAMELS-AUS,QObs(mm/d),mm/d,streamflow_mmd.csv,column name correct
+LamaH-CE,QObs(mm/d),m3/s,D_gauges/2_timeseries/daily/ID_*.csv column qobs,not mm/d despite the column name
+CAMELS-IND,QObs(mm/d),m3/s,CAMELS-IND observed streamflow (cumecs); see data/preprocess_camels_ind.py,not mm/d despite the column name
