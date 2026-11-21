@@ -1,7 +1,7 @@
-# Yesterday's flow is hard to beat: where a foundation model improves streamflow forecasts
+# Yesterday's flow is hard to beat: where a foundation model improves next-day streamflow forecasts
 
-Code, per-basin diagnostics and figures for **"Yesterday's flow is hard to beat: a foundation model improves streamflow forecasts
-only where rivers forget quickly, and rainfall sets its ceiling"** (Yue Zhu, Qingyang Liu) — submitted
+Code, per-basin diagnostics and figures for **"Yesterday's flow is hard to beat: a foundation model improves next-day streamflow forecasts
+mainly where rivers forget quickly, and forecast-day rainfall bounds what remains"** (Yue Zhu, Qingyang Liu) — submitted
 to *Environmental Research Letters*, 2026.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -195,8 +195,8 @@ Every number in the manuscript traces to a file listed in `results/MANIFEST_LIVE
 
 ```bibtex
 @article{zhu2026hydrograph_memory,
-  title   = {Yesterday's flow is hard to beat: a foundation model improves streamflow forecasts
-             only where rivers forget quickly, and rainfall sets its ceiling},
+  title   = {Yesterday's flow is hard to beat: a foundation model improves next-day streamflow forecasts
+             mainly where rivers forget quickly, and forecast-day rainfall bounds what remains},
   author  = {Zhu, Yue and Liu, Qingyang},
   journal = {Environmental Research Letters},
   year    = {2026},
