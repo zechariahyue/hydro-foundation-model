@@ -1,0 +1,21 @@
+Subset basins with every-day Chronos: 600 ({'CAMELS-AUS': 100, 'CAMELS-BR': 100, 'CAMELS-CL': 100, 'CAMELS-IND': 100, 'CAMELS-US': 100, 'LamaH-CE': 100})
+Chronos seventh-day, this draw vs shipped draw: median |diff| 0.010 (sampling noise of 20 trajectories); win vs persistence shipped 59.0% vs re-drawn 59.8%
+
+unit              n | Chr>pers 7th  every | Chr>TFM 7th  every | Chr>AR2 7th  every | TFM>pers 7th  every | med Chr7   Chr1   TFM1  pers1
+CAMELS-US       100 |   83.0   76.0 |   61.0   56.0 |   63.0   57.0 |   60.0   58.0 |  0.713  0.528  0.538  0.498
+CAMELS-AUS      100 |   50.0   56.0 |   43.0   46.0 |   64.0   67.0 |   55.0   59.0 |  0.591  0.445  0.509  0.478
+CAMELS-IND      100 |   41.0   57.0 |   53.0   47.0 |   37.0   47.0 |   41.0   56.0 |  0.634  0.544  0.565  0.559
+CAMELS-CL       100 |   60.0   61.0 |   53.0   55.0 |   51.0   59.0 |   48.0   43.0 |  0.837  0.805  0.808  0.816
+LamaH-CE        100 |   52.0   70.0 |   56.0   40.0 |   37.0   33.0 |   41.0   72.0 |  0.705  0.677  0.697  0.670
+CAMELS-BR       100 |   73.0   68.0 |   68.0   62.0 |   49.0   45.0 |   42.0   46.0 |  0.794  0.776  0.769  0.781
+pooled Q1       184 |   64.1   85.3 |   41.3   44.0 |   53.8   70.1 |   64.7   88.0 |  0.379  0.296  0.310  0.180
+pooled Q2       170 |   51.8   51.8 |   50.6   34.1 |   44.7   38.2 |   54.1   65.9 |  0.647  0.586  0.597  0.587
+pooled Q3       143 |   54.5   49.0 |   60.1   53.8 |   50.3   38.5 |   37.8   32.9 |  0.829  0.809  0.802  0.815
+pooled Q4       103 |   72.8   70.9 |   83.5   87.4 |   52.4   57.3 |   21.4   12.6 |  0.967  0.959  0.950  0.956
+pooled all      600 |   59.8   64.7 |   55.7   51.0 |   50.2   51.3 |   47.8   55.7 |  0.714  0.619  0.640  0.640
+
+Spearman(rho1, NSE_Chronos): seventh-day +0.794, every-day +0.928
+  Q1: median PSS Chronos vs persistence seventh-day +0.093, every-day +0.170
+  Q2: median PSS Chronos vs persistence seventh-day +0.004, every-day +0.005
+  Q3: median PSS Chronos vs persistence seventh-day +0.024, every-day -0.006
+  Q4: median PSS Chronos vs persistence seventh-day +0.101, every-day +0.082
