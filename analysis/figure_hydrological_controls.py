@@ -3,9 +3,9 @@
 Figure: hydrological controls on zero-shot foundation-model skill.
 
 (a) Zero-shot skill is governed by the memory of the hydrograph.
-(b) SIGN TEST -- fraction of basins in which each model beats lag-1 persistence,
-    by flow-memory quartile. This is the ceiling-free headline: a win is a win
-    regardless of how much headroom persistence left.
+(b) SIGN TEST -- share of basins in which TimesFM beats lag-1 persistence and the
+    context-fitted AR(2), every day (primary) and every seventh day (common protocol),
+    with Chronos and PatchTST at the seventh day, by flow-memory quartile.
 (c) Persistence skill score by flashiness quartile (how much of persistence's
     squared error the FM actually removes).
 (d) Flow dynamics dominate; static catchment descriptors barely matter.
@@ -84,35 +84,59 @@ ax.set_title("(a) Zero-shot skill tracks hydrograph memory", loc="left", fontwei
 ax.set_ylim(-0.55, 1.02)
 ax.legend(loc="lower right", framealpha=0.9)
 
-# ---- (b) SIGN TEST: % basins beating persistence -------------------------
+# ---- (b) SIGN TEST: % basins beating persistence / AR(2) ----------------
+# Every-day TimesFM rates (stride1_check.py) are the primary benchmark; seventh-day rates are the
+# common cross-model protocol. The AR(2) comparison is shown as prominently as persistence.
+S1 = pd.read_csv(RES / "stride1_quartiles.csv").set_index("statistic")
+JB = pd.read_csv(RES / "review4_joint_bootstrap.csv")   # calendar-synchronised day blocks (+10-deg cells)
 ax = axes[0, 1]
 labs = ["Q1\nflashy", "Q2", "Q3", "Q4\ndamped"]
 x = np.arange(4)
-w = 0.26
-for i, (m, c, nm) in enumerate([("timesfm", C_TFM, "TimesFM"),
-                                ("chronos", C_CHR, "Chronos"),
-                                ("patchtst", C_PTS, "PatchTST")]):
-    v = [100 * df.loc[df.mem_q == q, f"win_{m}"].mean() for q in ["Q1", "Q2", "Q3", "Q4"]]
-    # hatching so the three models stay distinguishable in grayscale
-    b = ax.bar(x + (i - 1) * w, v, w, color=c, label=nm, edgecolor="white", lw=0.5,
-               hatch={"timesfm": None, "chronos": "//", "patchtst": ".."}[m])
-    # 95% spatial block-bootstrap intervals (10-degree cells, SI Table S blockboot); none computed for PatchTST
-    key = {"timesfm": "pct_TFM>pers", "chronos": "pct_CHR>pers"}.get(m)
-    if key is not None:
-        bb = BB[(BB.scheme == "10-deg cells") & (BB.stat == key)].set_index("bin")
-        bins = ["Q1 flashiest", "Q2", "Q3", "Q4 damped"]
-        err = np.array([[v[j] - bb.loc[q, "lo"], bb.loc[q, "hi"] - v[j]] for j, q in enumerate(bins)]).T
-        ax.errorbar(x + (i - 1) * w, v, yerr=err, fmt="none", ecolor="k", elinewidth=1.1, capsize=2.5, zorder=4)
-        for j, q in enumerate(bins):   # value label just above the upper error-bar cap
-            ax.text(x[j] + (i - 1) * w, bb.loc[q, "hi"] + 1.5, f"{v[j]:.0f}", ha="center", va="bottom", fontsize=9.5, fontweight="bold")
+QS = ["Q1", "Q2", "Q3", "Q4"]
+C_AR = "#56B4E9"
+bars = [  # (label, values, colour, hatch, interval source)
+    ("TimesFM > pers., every day", [S1.loc["TFM>pers, stride 1", q] for q in QS], C_TFM, None, ("joint", "win_pers")),
+    ("TimesFM > pers., 7th day", [S1.loc["TFM>pers, stride 7 (benchmark)", q] for q in QS], C_TFM, "//", ("bb", "pct_TFM>pers")),
+    ("TimesFM > AR(2), every day", [S1.loc["TFM>AR2, stride 1", q] for q in QS], C_AR, None, ("joint", "win_ar2")),
+    ("TimesFM > AR(2), 7th day", [S1.loc["TFM>AR2, stride 7 (benchmark)", q] for q in QS], C_AR, "//", ("bb", "pct_TFM>AR2")),
+    ("Chronos > pers., 7th day", [100 * df.loc[df.mem_q == q, "win_chronos"].mean() for q in QS], C_CHR, "//", ("bb", "pct_CHR>pers")),
+    ("PatchTST > pers., 7th day", [100 * df.loc[df.mem_q == q, "win_patchtst"].mean() for q in QS], C_PTS, "..", None),
+]
+w = 0.14
+bbins = ["Q1 flashiest", "Q2", "Q3", "Q4 damped"]
+for i, (nm, v, c, h, src) in enumerate(bars):
+    xi = x + (i - 2.5) * w
+    ax.bar(xi, v, w, color=c, label=nm, edgecolor="white", lw=0.5, hatch=h)
+    tops = list(v)
+    if src is not None and src[0] == "bb":
+        # 95% spatial block-bootstrap intervals (10-degree cells); none computed for PatchTST
+        bb = BB[(BB.scheme == "10-deg cells") & (BB.stat == src[1])].set_index("bin")
+        err = np.array([[v[j] - bb.loc[q, "lo"], bb.loc[q, "hi"] - v[j]] for j, q in enumerate(bbins)]).T
+        ax.errorbar(xi, v, yerr=err, fmt="none", ecolor="k", elinewidth=1.0, capsize=2, zorder=4)
+        tops = [bb.loc[q, "hi"] for q in bbins]
+    elif src is not None and src[0] == "joint":
+        # 2.5-97.5 percentile RANGE over calendar-synchronised 30-day blocks + 10-degree cells
+        # (attenuated towards 50 %, so a range rather than a CI; drawn as a bar, not centred on the point)
+        jb = JB[(JB.block_len == 30) & (JB.scheme == "synchronised days + 10-deg cells") & (JB.stat == src[1])].set_index("unit")
+        lo = [jb.loc[f"pooled {q}", "lo"] for q in QS]
+        hi = [jb.loc[f"pooled {q}", "hi"] for q in QS]
+        ax.vlines(xi, lo, hi, color="k", lw=1.0, zorder=4)
+        for xx_, l_, h_ in zip(xi, lo, hi):
+            ax.hlines([l_, h_], xx_ - 0.03, xx_ + 0.03, color="k", lw=1.0, zorder=4)
+        tops = [max(a, b) for a, b in zip(v, hi)]
+    if nm.startswith("PatchTST"):
+        continue
+    for j in range(4):   # value label just above the bar or its interval
+        ax.text(xi[j], tops[j] + (1.2 if h is None else 5.5), f"{v[j]:.0f}", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
 ax.axhline(50, color="k", ls="--", lw=1.8)
 ax.set_xticks(x)
 ax.set_xticklabels(labs)
 ax.set_xlabel("Flow-memory quartile ($\\rho_1$)")
-ax.set_ylabel("% of basins beating lag-1 persistence")
-ax.set_title("(b) Where each model beats persistence", loc="left", fontweight="bold")
-ax.set_ylim(0, 100)
-ax.legend(loc="upper center", ncol=3, framealpha=0.9)
+ax.set_ylabel("% of basins won")
+ax.set_title("(b) Incremental skill over persistence and AR(2)", loc="left", fontweight="bold")
+ax.set_ylim(0, 142)
+ax.set_yticks([0, 20, 40, 60, 80, 100])
+ax.legend(loc="upper center", ncol=2, framealpha=0.95, fontsize=9.5, handlelength=1.6, columnspacing=1.0, borderaxespad=0.3)
 
 # ---- (c) persistence skill score, same memory bins and order as (b) -------
 ax = axes[1, 0]
@@ -129,8 +153,8 @@ ax.axhline(0, color="k", lw=1.5)
 ax.set_xticks(range(4))
 ax.set_xticklabels(labs)
 ax.set_xlabel("Flow-memory quartile ($\\rho_1$)")
-ax.set_ylabel("TimesFM persistence skill score\n(median, IQR)")
-ax.set_title("(c) Error removed beyond lag-1, ceiling-free", loc="left", fontweight="bold")
+ax.set_ylabel("TimesFM PSS vs persistence, 7th day\n(median, IQR)")
+ax.set_title("(c) Relative squared-error skill vs persistence", loc="left", fontweight="bold")
 ax.text(0.97, 0.95, "PSS > 0: TimesFM removes error\nthat persistence could not",
         transform=ax.transAxes, va="top", ha="right", fontsize=11.5,
         bbox=dict(fc="white", ec="0.7", alpha=0.9))
@@ -182,7 +206,6 @@ for ext in ("png", "pdf"):
 print(f"[OK] wrote {FIG/'figure_hydrological_controls.png'}")
 
 # ---- LaTeX table ---------------------------------------------------------
-S1 = pd.read_csv(RES / "stride1_quartiles.csv").set_index("statistic")   # every-day TimesFM rates (stride1_check.py)
 rows = []
 for q, lab in zip(["Q1", "Q2", "Q3", "Q4"],
                   ["Q1 (flashiest)", "Q2", "Q3", "Q4 (most damped)"]):

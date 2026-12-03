@@ -1,0 +1,69 @@
+CAMELS-US: 671 basins
+CAMELS-BR: 3836 basins
+CAMELS-CL: 394 basins
+CAMELS-AUS: 560 basins
+LamaH-CE: 880 basins
+CAMELS-IND: 228 basins
+Reproduction of stride1_per_basin tfm_s1 / pers_s1 from the npz: max |diff| 8.9e-16 / 2.2e-16
+
+Population: 6548 basins with a 512-observation pre-window context, every-day and seventh-day scores ({'CAMELS-US': 671, 'CAMELS-BR': 3828, 'CAMELS-CL': 393, 'CAMELS-AUS': 557, 'LamaH-CE': 880, 'CAMELS-IND': 219})
+Missing predictor values: rho1_pre 0, nse_pers_pre 0, nse_ar2_pre 31, cv_incr 0, rho30_pre 3, recess_rate 4, fall_share 0
+Spearman(nse_pers_pre, 2*rho1_pre - 1) = +0.999; median |nse_pers_pre - (2 rho1_pre - 1)| = 0.000  (n=6548)
+Predictor medians: rho1_pre 0.865, nse_pers_pre 0.729, nse_ar2_pre 0.682, cv_incr 0.520, rho30_pre 0.211, recess_rate 0.073, fall_share 0.544
+
+=== Single prospective predictors, target block: every day (TimesFM vs persistence) ===
+predictor                        n  Spearman dNSE  dir.  AUC win  LOAO rule acc. %  best const. %
+rho_1 (lag-1 autocorr.)       6548         -0.476   low    0.816              72.8           52.1
+persistence NSE               6548         -0.475   low    0.816              74.5           52.1
+AR(2) NSE (out-of-sample)     6517         -0.426   low    0.794              71.3           52.2
+sd(increments)/sd(flow)       6548         +0.476  high    0.816              74.3           52.1
+lag-30 autocorr.              6545         -0.174   low    0.652              59.3           52.1
+recession rate                6544         +0.175  high    0.653              51.5           52.1
+share of falling days         6548         +0.064  high    0.558              49.3           52.1
+  dir. = which end of the predictor favours TimesFM; LOAO rule = one threshold chosen on the other five archives.
+
+=== Single prospective predictors, target block: seventh day (TimesFM vs persistence) ===
+predictor                        n  Spearman dNSE  dir.  AUC win  LOAO rule acc. %  best const. %
+rho_1 (lag-1 autocorr.)       6548         -0.209   low    0.689              64.0           55.2
+persistence NSE               6548         -0.209   low    0.689              64.1           55.2
+AR(2) NSE (out-of-sample)     6517         -0.173   low    0.667              62.3           55.2
+sd(increments)/sd(flow)       6548         +0.209  high    0.689              64.1           55.2
+lag-30 autocorr.              6545         -0.099   low    0.625              58.8           55.2
+recession rate                6544         +0.095  high    0.620              57.4           55.2
+share of falling days         6548         +0.030  high    0.531              53.5           55.2
+  dir. = which end of the predictor favours TimesFM; LOAO rule = one threshold chosen on the other five archives.
+
+=== Joint models, leave-one-archive-out (predicted P(TimesFM wins) on the held-out archive) ===
+-- target block: every day
+model                                                              n    AUC  Spearman(P, dNSE)  rule acc. %
+logistic: rho1_pre                                              6548  0.781             +0.447         73.2
+logistic: nse_pers_pre                                          6548  0.780             +0.447         73.2
+logistic: rho1_pre + nse_pers_pre                               6548  0.781             +0.447         73.2
+logistic: rho1_pre + nse_pers_pre + nse_ar2_pre                 6517  0.784             +0.450         73.5
+logistic: nse_pers_pre + nse_ar2_pre (without rho1_pre)         6517  0.783             +0.449         73.5
+GBT (NaN-tolerant): all seven predictors                        6548  0.774             +0.428         71.2
+GBT (NaN-tolerant): six predictors without rho1_pre             6548  0.773             +0.430         70.6
+  rule acc. = share of basins where P(win) > 0.5 matches the realised winner (held-out archive).
+-- target block: seventh day
+model                                                              n    AUC  Spearman(P, dNSE)  rule acc. %
+logistic: rho1_pre                                              6548  0.677             +0.202         63.5
+logistic: nse_pers_pre                                          6548  0.676             +0.202         63.4
+logistic: rho1_pre + nse_pers_pre                               6548  0.676             +0.202         63.4
+logistic: rho1_pre + nse_pers_pre + nse_ar2_pre                 6517  0.673             +0.201         63.4
+logistic: nse_pers_pre + nse_ar2_pre (without rho1_pre)         6517  0.673             +0.201         63.4
+GBT (NaN-tolerant): all seven predictors                        6548  0.630             +0.158         60.4
+GBT (NaN-tolerant): six predictors without rho1_pre             6548  0.629             +0.153         59.9
+  rule acc. = share of basins where P(win) > 0.5 matches the realised winner (held-out archive).
+
+=== Partial Spearman (rank residuals), every-day dNSE_s1 ===
+every day: raw rho(rho1_pre, dNSE) = -0.475; partial | nse_pers_pre = -0.025 (p=4.3e-02)   raw rho(nse_pers_pre, dNSE) = -0.475; partial | rho1_pre = +0.008 (p=5.2e-01)   partial rho(rho1_pre, dNSE | nse_ar2_pre) = -0.232   (n=6517)
+seventh day: raw rho(rho1_pre, dNSE) = -0.212; partial | nse_pers_pre = -0.025 (p=4.5e-02)   raw rho(nse_pers_pre, dNSE) = -0.211; partial | rho1_pre = +0.018 (p=1.5e-01)   partial rho(rho1_pre, dNSE | nse_ar2_pre) = -0.130   (n=6517)
+Spearman between the predictors (n=6517):
+              rho1_pre  nse_pers_pre  nse_ar2_pre  cv_incr  rho30_pre  recess_rate  fall_share
+rho1_pre          1.00          1.00         0.89    -1.00       0.65        -0.55       -0.11
+nse_pers_pre      1.00          1.00         0.89    -1.00       0.65        -0.55       -0.11
+nse_ar2_pre       0.89          0.89         1.00    -0.89       0.56        -0.52       -0.07
+cv_incr          -1.00         -1.00        -0.89     1.00      -0.65         0.55        0.11
+rho30_pre         0.65          0.65         0.56    -0.65       1.00        -0.50       -0.14
+recess_rate      -0.55         -0.55        -0.52     0.55      -0.50         1.00       -0.16
+fall_share       -0.11         -0.11        -0.07     0.11      -0.14        -0.16        1.00

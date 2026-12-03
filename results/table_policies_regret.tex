@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Selection policies scored on every day of the window (n = 6,548 basins). Thresholds and blend parameters chosen leave-one-archive-out from first-512-observation statistics. Q1 = flashiest quartile of prospective $\rho_1$. Regret = NSE of the per-basin best of TimesFM (TFM), persistence (pers.) and AR(2) minus the policy's NSE, every NSE floored at $-1$; the last column is the share of basins with regret above 0.02 (unfloored). Brackets: 95\% basin-bootstrap CIs (B = 2000).}
+\label{tab:policies_regret}
+\begin{tabular}{@{}lrlrrrlr@{}}
+\toprule
+Policy & \multicolumn{2}{c}{Median NSE [95\% CI]} & $<$pers.\ (\%) & Q1 med. & \multicolumn{2}{c}{Mean regret [95\% CI]} & Regret$>$.02 (\%) \\
+\midrule
+Always TimesFM & 0.715 & [.707, .724] & 52.1 & 0.370 & 0.025 & [.023, .028] & 31.7 \\
+Always persistence & 0.727 & [.716, .738] & 0.0 & 0.264 & 0.066 & [.063, .069] & 46.3 \\
+Always AR(2) & 0.723 & [.714, .734] & 28.3 & 0.320 & 0.079 & [.073, .085] & 30.1 \\
+\midrule
+$\rho_1$ screen $\to$ persistence & 0.721 & [.711, .731] & 15.3 & 0.370 & 0.020 & [.019, .022] & 25.9 \\
+$\rho_1$ screen $\to$ AR(2) & 0.717 & [.707, .725] & 30.3 & 0.370 & 0.030 & [.027, .033] & 23.6 \\
+Historical best (pers.\ vs AR(2)) & 0.725 & [.715, .737] & 12.7 & 0.309 & 0.066 & [.061, .070] & 36.2 \\
+Historical screen (NSE$_{\rm pers}<\tau_h$) & 0.723 & [.712, .732] & 12.0 & 0.370 & 0.020 & [.019, .022] & 25.5 \\
+\midrule
+Blend $w(\rho_1)$, TFM / pers. & 0.744 & [.734, .753] & 7.0 & 0.379 & 0.008 & [.006, .010] & 12.1 \\
+Blend $w(\rho_1)$, TFM / AR(2) & 0.739 & [.728, .748] & 17.8 & 0.375 & 0.024 & [.021, .028] & 13.4 \\
+Blend, fixed $w$ (LOAO), TFM / pers. & 0.748 & [.739, .756] & 15.0 & 0.387 & 0.012 & [.010, .014] & 16.5 \\
+Blend, fixed $w$ (LOAO), TFM / AR(2) & 0.742 & [.734, .752] & 20.3 & 0.378 & 0.034 & [.030, .039] & 13.8 \\
+Blend, $w=0.5$, TFM / pers. & 0.748 & [.739, .756] & 15.8 & 0.394 & 0.010 & [.007, .012] & 14.3 \\
+Blend, $w=0.5$, TFM / AR(2) & 0.743 & [.734, .753] & 18.3 & 0.377 & 0.032 & [.028, .036] & 13.3 \\
+\midrule
+Oracle (best of three) & 0.747 & [.735, .755] & 0.0 & 0.389 & 0.000 & [.000, .000] & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

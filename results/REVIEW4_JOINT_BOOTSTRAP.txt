@@ -1,0 +1,206 @@
+Benchmark set with every-day scores: 6569 basins; B=1000; block lengths [30, 90] d; seed 20261202
+Calendar dates: parquet index (all archives except CAMELS-BR); CAMELS-BR: raw ANA row dates, zip found
+CAMELS-US: 671 basins; scored calendar dates span 2006-02-25 .. 2014-12-31  [7 s]
+CAMELS-BR: 3836 basins; scored calendar dates span 1931-06-28 .. 2025-01-31  [95 s]
+CAMELS-CL: 394 basins; scored calendar dates span 2014-08-04 .. 2018-03-09  [100 s]
+CAMELS-AUS: 560 basins; scored calendar dates span 1996-01-08 .. 2022-02-28  [107 s]
+LamaH-CE: 880 basins; scored calendar dates span 2014-05-28 .. 2017-12-31  [117 s]
+CAMELS-IND: 228 basins; scored calendar dates span 2001-05-27 .. 2017-12-31  [119 s]
+Full-series NSE recomputed from the partial sums vs stride1_per_basin.csv: max |diff| TimesFM 1.25e-10, persistence 6.84e-14, AR(2) 5.78e-11
+
+10-degree cells per archive (resampled within archive): CAMELS-US 18 cells (largest 113, 83, 75, 69; 2 without coordinates = singletons); CAMELS-BR 14 cells (largest 1203, 812, 621, 279); CAMELS-CL 8 cells (largest 222, 67, 29, 24); CAMELS-AUS 12 cells (largest 245, 70, 54, 54); LamaH-CE 3 cells (largest 782, 95, 3); CAMELS-IND 5 cells (largest 109, 41, 38, 26)
+
+2-degree cells per archive (resampled within archive): CAMELS-US 181 cells (largest 20, 19, 17, 16; 2 without coordinates = singletons); CAMELS-BR 200 cells (largest 183, 152, 150, 133); CAMELS-CL 32 cells (largest 41, 38, 36, 32); CAMELS-AUS 82 cells (largest 56, 43, 28, 27); LamaH-CE 12 cells (largest 161, 147, 104, 95); CAMELS-IND 40 cells (largest 18, 13, 13, 10)
+
+################ block length 30 d ################
+CAMELS-US: 109 synchronised blocks of 30 d over 2006-02-14 .. 2015-01-27; median basin observes 44 of them
+CAMELS-BR: 1134 synchronised blocks of 30 d over 1931-06-18 .. 2025-02-03; median basin observes 44 of them
+CAMELS-CL: 44 synchronised blocks of 30 d over 2014-08-01 .. 2018-03-12; median basin observes 35 of them
+CAMELS-AUS: 269 synchronised blocks of 30 d over 1996-01-08 .. 2022-03-21; median basin observes 45 of them
+LamaH-CE: 45 synchronised blocks of 30 d over 2014-05-03 .. 2018-01-11; median basin observes 45 of them
+CAMELS-IND: 183 synchronised blocks of 30 d over 2001-05-11 .. 2018-01-11; median basin observes 44 of them
+
+=== block 30 d, scheme: synchronised days (B=1000); point = every-day full-series value; [2.5, 97.5] percentile RANGE ===
+unit             n  nrep | TFM>pers %         range |  TFM>AR2 %         range | med dNSE            range | PSS pooled            range
+CAMELS-US      671   671 |       62.0 [ 57.2, 64.7] |       52.5 [ 45.7, 55.1] |   +0.027 [+0.013,+0.034] |     +0.036 [-0.016,+0.080]
+CAMELS-BR     3836  3832 |       39.1 [ 39.1, 43.2] |       31.5 [ 31.2, 34.2] |   -0.003 [-0.003,-0.002] |     -0.218 [-0.381,-0.126]
+CAMELS-CL      394   393 |       43.7 [ 35.7, 45.9] |       44.4 [ 36.1, 46.7] |   -0.003 [-0.005,-0.002] |     +0.078 [+0.029,+0.109]
+CAMELS-AUS     560   560 |       58.2 [ 50.9, 62.9] |       66.6 [ 52.1, 65.7] |   +0.015 [+0.002,+0.029] |     +0.080 [-0.052,+0.198]
+LamaH-CE       880   880 |       69.2 [ 57.2, 73.5] |       49.1 [ 36.2, 57.3] |   +0.018 [+0.005,+0.030] |     -0.007 [-0.065,+0.047]
+CAMELS-IND     228   227 |       55.7 [ 49.3, 59.6] |       58.3 [ 52.2, 62.6] |   +0.014 [-0.001,+0.025] |     +0.125 [-0.209,+0.420]
+pooled Q1     1643  1641 |       92.3 [ 86.8, 90.4] |       76.3 [ 68.9, 75.5] |   +0.148 [+0.126,+0.151] |     +0.376 [+0.171,+0.430]
+pooled Q2     1642  1641 |       61.6 [ 57.1, 64.1] |       47.4 [ 44.5, 50.9] |   +0.012 [+0.008,+0.017] |     -0.063 [-0.116,+0.049]
+pooled Q3     1642  1640 |       27.9 [ 28.4, 34.4] |       28.4 [ 27.1, 31.9] |   -0.012 [-0.012,-0.009] |     -0.163 [-0.210,-0.106]
+pooled Q4     1642  1641 |       10.1 [ 10.8, 14.6] |       10.5 [  9.1, 12.8] |   -0.005 [-0.005,-0.004] |     -0.301 [-0.586,-0.174]
+pooled all    6569  6563 |       48.0 [ 46.4, 50.1] |       40.7 [ 38.2, 42.0] |   -0.001 [-0.001,+0.000] |     +0.043 [-0.122,+0.210]
+
+=== block 30 d, scheme: synchronised days + 10-deg cells (B=1000); point = every-day full-series value; [2.5, 97.5] percentile RANGE ===
+unit             n  nrep | TFM>pers %         range |  TFM>AR2 %         range | med dNSE            range | PSS pooled            range
+CAMELS-US      671   437 |       62.0 [ 46.2, 73.6] |       52.5 [ 37.1, 62.1] |   +0.027 [-0.002,+0.081] |     +0.036 [-0.041,+0.123]
+CAMELS-BR     3836  2453 |       39.1 [ 27.4, 47.1] |       31.5 [ 24.5, 37.8] |   -0.003 [-0.004,-0.001] |     -0.218 [-0.648,-0.009]
+CAMELS-CL      394   298 |       43.7 [ 27.5, 48.5] |       44.4 [ 28.3, 48.8] |   -0.003 [-0.007,-0.001] |     +0.078 [-0.004,+0.153]
+CAMELS-AUS     560   407 |       58.2 [ 40.5, 68.6] |       66.6 [ 46.0, 72.5] |   +0.015 [-0.013,+0.062] |     +0.080 [-0.115,+0.224]
+LamaH-CE       880   785 |       69.2 [  0.0, 76.7] |       49.1 [  0.0, 57.9] |   +0.018 [-0.010,+0.030] |     -0.007 [-0.087,+0.159]
+CAMELS-IND     228   164 |       55.7 [ 43.5, 71.3] |       58.3 [ 48.5, 70.0] |   +0.014 [-0.011,+0.071] |     +0.125 [-0.225,+0.446]
+pooled Q1     1643  1078 |       92.3 [ 84.5, 92.0] |       76.3 [ 66.8, 79.1] |   +0.148 [+0.119,+0.157] |     +0.376 [+0.156,+0.446]
+pooled Q2     1642  1092 |       61.6 [ 54.9, 65.8] |       47.4 [ 42.5, 53.6] |   +0.012 [+0.006,+0.020] |     -0.063 [-0.140,+0.074]
+pooled Q3     1642  1090 |       27.9 [ 26.3, 37.9] |       28.4 [ 23.8, 36.2] |   -0.012 [-0.014,-0.007] |     -0.163 [-0.268,-0.064]
+pooled Q4     1642  1074 |       10.1 [  9.0, 16.9] |       10.5 [  8.0, 15.3] |   -0.005 [-0.006,-0.004] |     -0.301 [-0.689,-0.097]
+pooled all    6569  4329 |       48.0 [ 41.8, 53.4] |       40.7 [ 35.5, 45.4] |   -0.001 [-0.002,+0.003] |     +0.043 [-0.183,+0.304]
+
+=== block 30 d, scheme: synchronised days + 2-deg cells (B=1000); point = every-day full-series value; [2.5, 97.5] percentile RANGE ===
+unit             n  nrep | TFM>pers %         range |  TFM>AR2 %         range | med dNSE            range | PSS pooled            range
+CAMELS-US      671   425 |       62.0 [ 53.4, 68.3] |       52.5 [ 42.2, 59.3] |   +0.027 [+0.004,+0.056] |     +0.036 [-0.046,+0.102]
+CAMELS-BR     3836  2430 |       39.1 [ 36.7, 45.1] |       31.5 [ 28.9, 36.3] |   -0.003 [-0.004,-0.002] |     -0.218 [-0.494,-0.084]
+CAMELS-CL      394   252 |       43.7 [ 31.3, 50.9] |       44.4 [ 31.6, 50.3] |   -0.003 [-0.006,+0.001] |     +0.078 [-0.013,+0.129]
+CAMELS-AUS     560   359 |       58.2 [ 47.2, 65.8] |       66.6 [ 50.2, 69.2] |   +0.015 [-0.005,+0.043] |     +0.080 [-0.100,+0.211]
+LamaH-CE       880   577 |       69.2 [ 53.0, 76.6] |       49.1 [ 33.0, 60.3] |   +0.018 [+0.002,+0.034] |     -0.007 [-0.065,+0.067]
+CAMELS-IND     228   144 |       55.7 [ 44.1, 64.3] |       58.3 [ 48.3, 67.0] |   +0.014 [-0.011,+0.041] |     +0.125 [-0.242,+0.444]
+pooled Q1     1643  1047 |       92.3 [ 85.5, 91.3] |       76.3 [ 67.3, 77.5] |   +0.148 [+0.120,+0.155] |     +0.376 [+0.154,+0.441]
+pooled Q2     1642  1046 |       61.6 [ 56.0, 64.9] |       47.4 [ 42.9, 52.2] |   +0.012 [+0.007,+0.018] |     -0.063 [-0.130,+0.068]
+pooled Q3     1642  1041 |       27.9 [ 26.1, 36.9] |       28.4 [ 24.7, 34.5] |   -0.012 [-0.014,-0.008] |     -0.163 [-0.243,-0.067]
+pooled Q4     1642  1041 |       10.1 [  9.6, 15.9] |       10.5 [  8.2, 14.2] |   -0.005 [-0.006,-0.004] |     -0.301 [-0.710,-0.135]
+pooled all    6569  4166 |       48.0 [ 44.9, 51.4] |       40.7 [ 36.9, 43.2] |   -0.001 [-0.002,+0.001] |     +0.043 [-0.148,+0.289]
+
+################ block length 90 d ################
+CAMELS-US: 37 synchronised blocks of 90 d over 2005-12-16 .. 2015-01-27; median basin observes 15 of them
+CAMELS-BR: 380 synchronised blocks of 90 d over 1931-04-19 .. 2025-03-05; median basin observes 15 of them
+CAMELS-CL: 15 synchronised blocks of 90 d over 2014-08-01 .. 2018-04-11; median basin observes 12 of them
+CAMELS-AUS: 94 synchronised blocks of 90 d over 1995-11-09 .. 2022-03-21; median basin observes 15 of them
+LamaH-CE: 15 synchronised blocks of 90 d over 2014-05-03 .. 2018-01-11; median basin observes 15 of them
+CAMELS-IND: 62 synchronised blocks of 90 d over 2001-04-11 .. 2018-01-11; median basin observes 15 of them
+
+=== block 90 d, scheme: synchronised days (B=1000); point = every-day full-series value; [2.5, 97.5] percentile RANGE ===
+unit             n  nrep | TFM>pers %         range |  TFM>AR2 %         range | med dNSE            range | PSS pooled            range
+CAMELS-US      671   670 |       62.0 [ 57.9, 65.6] |       52.5 [ 46.0, 56.4] |   +0.027 [+0.015,+0.033] |     +0.036 [-0.012,+0.078]
+CAMELS-BR     3836  3825 |       39.1 [ 38.9, 43.2] |       31.5 [ 31.4, 34.8] |   -0.003 [-0.003,-0.002] |     -0.218 [-0.324,-0.135]
+CAMELS-CL      394   393 |       43.7 [ 36.4, 45.2] |       44.4 [ 35.9, 49.6] |   -0.003 [-0.006,-0.002] |     +0.078 [+0.044,+0.095]
+CAMELS-AUS     560   559 |       58.2 [ 49.9, 64.4] |       66.6 [ 51.7, 67.0] |   +0.015 [-0.000,+0.033] |     +0.080 [-0.056,+0.209]
+LamaH-CE       880   880 |       69.2 [ 57.4, 73.0] |       49.1 [ 38.6, 55.7] |   +0.018 [+0.006,+0.030] |     -0.007 [-0.090,+0.068]
+CAMELS-IND     228   227 |       55.7 [ 47.5, 60.4] |       58.3 [ 51.0, 65.8] |   +0.014 [-0.005,+0.027] |     +0.125 [-0.159,+0.136]
+pooled Q1     1643  1637 |       92.3 [ 86.7, 90.8] |       76.3 [ 69.2, 75.8] |   +0.148 [+0.127,+0.151] |     +0.376 [+0.172,+0.433]
+pooled Q2     1642  1638 |       61.6 [ 57.2, 63.8] |       47.4 [ 45.2, 51.2] |   +0.012 [+0.008,+0.017] |     -0.063 [-0.093,+0.050]
+pooled Q3     1642  1638 |       27.9 [ 27.8, 34.3] |       28.4 [ 27.1, 32.9] |   -0.012 [-0.013,-0.009] |     -0.163 [-0.207,-0.107]
+pooled Q4     1642  1639 |       10.1 [ 10.7, 14.7] |       10.5 [  9.5, 13.1] |   -0.005 [-0.006,-0.005] |     -0.301 [-0.502,-0.187]
+pooled all    6569  6551 |       48.0 [ 46.5, 50.1] |       40.7 [ 38.8, 42.2] |   -0.001 [-0.002,+0.000] |     +0.043 [-0.107,+0.099]
+
+=== block 90 d, scheme: synchronised days + 10-deg cells (B=1000); point = every-day full-series value; [2.5, 97.5] percentile RANGE ===
+unit             n  nrep | TFM>pers %         range |  TFM>AR2 %         range | med dNSE            range | PSS pooled            range
+CAMELS-US      671   434 |       62.0 [ 44.9, 73.7] |       52.5 [ 38.2, 62.4] |   +0.027 [-0.002,+0.079] |     +0.036 [-0.038,+0.140]
+CAMELS-BR     3836  2522 |       39.1 [ 25.5, 47.0] |       31.5 [ 23.6, 38.0] |   -0.003 [-0.004,-0.001] |     -0.218 [-0.599,-0.012]
+CAMELS-CL      394   301 |       43.7 [ 26.9, 48.3] |       44.4 [ 29.2, 50.6] |   -0.003 [-0.008,-0.001] |     +0.078 [+0.012,+0.159]
+CAMELS-AUS     560   407 |       58.2 [ 41.8, 69.6] |       66.6 [ 47.4, 73.6] |   +0.015 [-0.012,+0.059] |     +0.080 [-0.100,+0.224]
+LamaH-CE       880   785 |       69.2 [  0.0, 76.7] |       49.1 [  0.0, 56.8] |   +0.018 [-0.013,+0.030] |     -0.007 [-0.107,+0.163]
+CAMELS-IND     228   163 |       55.7 [ 41.1, 72.3] |       58.3 [ 45.9, 72.2] |   +0.014 [-0.014,+0.074] |     +0.125 [-0.247,+0.432]
+pooled Q1     1643  1090 |       92.3 [ 84.1, 92.2] |       76.3 [ 67.3, 79.5] |   +0.148 [+0.118,+0.156] |     +0.376 [+0.159,+0.449]
+pooled Q2     1642  1091 |       61.6 [ 54.6, 66.1] |       47.4 [ 42.8, 55.5] |   +0.012 [+0.005,+0.020] |     -0.063 [-0.103,+0.069]
+pooled Q3     1642  1099 |       27.9 [ 25.2, 38.5] |       28.4 [ 24.0, 37.7] |   -0.012 [-0.015,-0.006] |     -0.163 [-0.268,-0.074]
+pooled Q4     1642  1081 |       10.1 [  8.8, 16.9] |       10.5 [  8.3, 15.4] |   -0.005 [-0.007,-0.004] |     -0.301 [-0.635,-0.096]
+pooled all    6569  4384 |       48.0 [ 41.7, 53.3] |       40.7 [ 36.1, 45.3] |   -0.001 [-0.003,+0.003] |     +0.043 [-0.160,+0.298]
+
+=== block 90 d, scheme: synchronised days + 2-deg cells (B=1000); point = every-day full-series value; [2.5, 97.5] percentile RANGE ===
+unit             n  nrep | TFM>pers %         range |  TFM>AR2 %         range | med dNSE            range | PSS pooled            range
+CAMELS-US      671   425 |       62.0 [ 53.4, 68.9] |       52.5 [ 42.7, 58.8] |   +0.027 [+0.005,+0.051] |     +0.036 [-0.043,+0.107]
+CAMELS-BR     3836  2430 |       39.1 [ 36.2, 45.0] |       31.5 [ 29.2, 36.7] |   -0.003 [-0.004,-0.002] |     -0.218 [-0.417,-0.083]
+CAMELS-CL      394   246 |       43.7 [ 31.1, 51.3] |       44.4 [ 31.1, 52.2] |   -0.003 [-0.007,+0.001] |     +0.078 [+0.002,+0.112]
+CAMELS-AUS     560   353 |       58.2 [ 47.1, 67.7] |       66.6 [ 49.7, 70.6] |   +0.015 [-0.005,+0.046] |     +0.080 [-0.107,+0.223]
+LamaH-CE       880   573 |       69.2 [ 53.9, 76.0] |       49.1 [ 35.3, 58.1] |   +0.018 [+0.003,+0.034] |     -0.007 [-0.092,+0.084]
+CAMELS-IND     228   143 |       55.7 [ 43.5, 64.4] |       58.3 [ 47.3, 69.7] |   +0.014 [-0.013,+0.041] |     +0.125 [-0.245,+0.440]
+pooled Q1     1643  1043 |       92.3 [ 86.0, 91.5] |       76.3 [ 67.7, 77.7] |   +0.148 [+0.123,+0.155] |     +0.376 [+0.157,+0.444]
+pooled Q2     1642  1042 |       61.6 [ 55.9, 64.9] |       47.4 [ 43.8, 52.8] |   +0.012 [+0.007,+0.018] |     -0.063 [-0.101,+0.070]
+pooled Q3     1642  1042 |       27.9 [ 25.7, 36.5] |       28.4 [ 24.9, 34.9] |   -0.012 [-0.014,-0.008] |     -0.163 [-0.250,-0.064]
+pooled Q4     1642  1041 |       10.1 [  9.9, 16.0] |       10.5 [  8.4, 14.6] |   -0.005 [-0.006,-0.004] |     -0.301 [-0.628,-0.132]
+pooled all    6569  4166 |       48.0 [ 45.0, 51.4] |       40.7 [ 37.3, 43.6] |   -0.001 [-0.002,+0.001] |     +0.043 [-0.136,+0.281]
+
+=== Width of the TimesFM > persistence range (percentage points) by scheme, and whether the range straddles 50 % ===
+
+-- block 30 d --
+unit          point |             indep days |         indep days+bas |              sync days |             sync+10deg |              sync+2deg
+CAMELS-US      62.0 | [ 58.9, 63.0] w 4.2      | [ 57.0, 65.5] w 8.4      | [ 57.2, 64.7] w 7.5      | [ 46.2, 73.6] w27.4 *50* | [ 53.4, 68.3] w14.9     
+CAMELS-BR      39.1 | [ 39.9, 41.8] w 1.9      | [ 39.0, 42.6] w 3.6      | [ 39.1, 43.2] w 4.1      | [ 27.4, 47.1] w19.7      | [ 36.7, 45.1] w 8.4     
+CAMELS-CL      43.7 | [ 38.3, 44.7] w 6.3      | [ 35.5, 46.7] w11.2      | [ 35.7, 45.9] w10.2      | [ 27.5, 48.5] w21.0      | [ 31.3, 50.9] w19.6 *50*
+CAMELS-AUS     58.2 | [ 54.3, 59.6] w 5.4      | [ 52.3, 61.9] w 9.6      | [ 50.9, 62.9] w12.0      | [ 40.5, 68.6] w28.0 *50* | [ 47.2, 65.8] w18.6 *50*
+LamaH-CE       69.2 | [ 65.2, 69.0] w 3.8      | [ 63.5, 70.4] w 6.9      | [ 57.2, 73.5] w16.4      | [  0.0, 76.7] w76.7 *50* | [ 53.0, 76.6] w23.6     
+CAMELS-IND     55.7 | [ 50.9, 58.8] w 7.9      | [ 47.5, 62.1] w14.6 *50* | [ 49.3, 59.6] w10.3 *50* | [ 43.5, 71.3] w27.8 *50* | [ 44.1, 64.3] w20.1 *50*
+pooled Q1      92.3 | [ 87.6, 89.8] w 2.2      | [ 86.8, 90.5] w 3.7      | [ 86.8, 90.4] w 3.6      | [ 84.5, 92.0] w 7.5      | [ 85.5, 91.3] w 5.8     
+pooled Q2      61.6 | [ 58.7, 62.4] w 3.7      | [ 57.5, 63.5] w 6.0      | [ 57.1, 64.1] w 6.9      | [ 54.9, 65.8] w10.9      | [ 56.0, 64.9] w 9.0     
+pooled Q3      27.9 | [ 29.7, 32.9] w 3.2      | [ 28.6, 34.0] w 5.5      | [ 28.4, 34.4] w 6.0      | [ 26.3, 37.9] w11.6      | [ 26.1, 36.9] w10.8     
+pooled Q4      10.1 | [ 11.4, 13.8] w 2.3      | [ 10.7, 14.7] w 4.0      | [ 10.8, 14.6] w 3.8      | [  9.0, 16.9] w 7.9      | [  9.6, 15.9] w 6.3     
+pooled all     48.0 | [ 47.6, 49.0] w 1.4      | [ 46.9, 49.7] w 2.8      | [ 46.4, 50.1] w 3.6 *50* | [ 41.8, 53.4] w11.7 *50* | [ 44.9, 51.4] w 6.5 *50*
+
+-- block 90 d --
+unit          point |             indep days |         indep days+bas |              sync days |             sync+10deg |              sync+2deg
+CAMELS-US      62.0 | [ 59.3, 63.3] w 4.0      | [ 57.0, 65.8] w 8.8      | [ 57.9, 65.6] w 7.7      | [ 44.9, 73.7] w28.8 *50* | [ 53.4, 68.9] w15.5     
+CAMELS-BR      39.1 | [ 39.8, 41.6] w 1.8      | [ 38.8, 42.5] w 3.7      | [ 38.9, 43.2] w 4.3      | [ 25.5, 47.0] w21.5      | [ 36.2, 45.0] w 8.8     
+CAMELS-CL      43.7 | [ 38.1, 44.2] w 6.1      | [ 35.3, 46.7] w11.4      | [ 36.4, 45.2] w 8.7      | [ 26.9, 48.3] w21.4      | [ 31.1, 51.3] w20.2 *50*
+CAMELS-AUS     58.2 | [ 53.9, 59.8] w 5.9      | [ 51.9, 61.9] w10.0      | [ 49.9, 64.4] w14.5 *50* | [ 41.8, 69.6] w27.8 *50* | [ 47.1, 67.7] w20.6 *50*
+LamaH-CE       69.2 | [ 65.3, 68.9] w 3.5      | [ 63.5, 70.8] w 7.3      | [ 57.4, 73.0] w15.6      | [  0.0, 76.7] w76.7 *50* | [ 53.9, 76.0] w22.1     
+CAMELS-IND     55.7 | [ 49.6, 57.9] w 8.3 *50* | [ 46.1, 61.7] w15.5 *50* | [ 47.5, 60.4] w12.9 *50* | [ 41.1, 72.3] w31.2 *50* | [ 43.5, 64.4] w20.9 *50*
+pooled Q1      92.3 | [ 87.8, 90.1] w 2.3      | [ 87.1, 90.9] w 3.8      | [ 86.7, 90.8] w 4.1      | [ 84.1, 92.2] w 8.1      | [ 86.0, 91.5] w 5.5     
+pooled Q2      61.6 | [ 59.0, 62.4] w 3.4      | [ 57.7, 63.5] w 5.9      | [ 57.2, 63.8] w 6.6      | [ 54.6, 66.1] w11.5      | [ 55.9, 64.9] w 9.0     
+pooled Q3      27.9 | [ 29.3, 32.3] w 3.0      | [ 28.2, 33.8] w 5.6      | [ 27.8, 34.3] w 6.5      | [ 25.2, 38.5] w13.3      | [ 25.7, 36.5] w10.8     
+pooled Q4      10.1 | [ 11.2, 13.5] w 2.3      | [ 10.4, 14.4] w 4.0      | [ 10.7, 14.7] w 4.0      | [  8.8, 16.9] w 8.1      | [  9.9, 16.0] w 6.1     
+pooled all     48.0 | [ 47.5, 48.9] w 1.4      | [ 46.8, 49.6] w 2.8      | [ 46.5, 50.1] w 3.6 *50* | [ 41.7, 53.3] w11.6 *50* | [ 45.0, 51.4] w 6.4 *50*
+(*50* = the range straddles 50 %, i.e. the above/below-persistence ordering is not determined by that scheme)
+
+=== Same for TimesFM > AR(2) ===
+
+-- block 30 d --
+unit          point |             indep days |         indep days+bas |              sync days |             sync+10deg |              sync+2deg
+CAMELS-US      52.5 | [ 48.4, 53.2] w 4.8 *50* | [ 46.3, 55.2] w 8.8 *50* | [ 45.7, 55.1] w 9.3 *50* | [ 37.1, 62.1] w24.9 *50* | [ 42.2, 59.3] w17.1 *50*
+CAMELS-BR      31.5 | [ 31.7, 33.4] w 1.7      | [ 30.9, 34.2] w 3.3      | [ 31.2, 34.2] w 3.0      | [ 24.5, 37.8] w13.3      | [ 28.9, 36.3] w 7.4     
+CAMELS-CL      44.4 | [ 38.6, 44.7] w 6.1      | [ 36.0, 47.6] w11.6      | [ 36.1, 46.7] w10.6      | [ 28.3, 48.8] w20.6      | [ 31.6, 50.3] w18.7 *50*
+CAMELS-AUS     66.6 | [ 57.0, 62.7] w 5.7      | [ 55.2, 65.0] w 9.8      | [ 52.1, 65.7] w13.7      | [ 46.0, 72.5] w26.5 *50* | [ 50.2, 69.2] w19.0     
+LamaH-CE       49.1 | [ 45.2, 49.4] w 4.2      | [ 43.4, 51.3] w 7.9 *50* | [ 36.2, 57.3] w21.0 *50* | [  0.0, 57.9] w57.9 *50* | [ 33.0, 60.3] w27.3 *50*
+CAMELS-IND     58.3 | [ 53.1, 61.8] w 8.8      | [ 49.3, 65.1] w15.7 *50* | [ 52.2, 62.6] w10.4      | [ 48.5, 70.0] w21.5 *50* | [ 48.3, 67.0] w18.6 *50*
+pooled Q1      76.3 | [ 71.0, 74.0] w 3.0      | [ 70.1, 75.0] w 4.9      | [ 68.9, 75.5] w 6.5      | [ 66.8, 79.1] w12.3      | [ 67.3, 77.5] w10.1     
+pooled Q2      47.4 | [ 45.9, 49.4] w 3.5      | [ 44.7, 50.4] w 5.7 *50* | [ 44.5, 50.9] w 6.3 *50* | [ 42.5, 53.6] w11.1 *50* | [ 42.9, 52.2] w 9.3 *50*
+pooled Q3      28.4 | [ 28.0, 30.8] w 2.9      | [ 26.9, 32.0] w 5.1      | [ 27.1, 31.9] w 4.7      | [ 23.8, 36.2] w12.4      | [ 24.7, 34.5] w 9.8     
+pooled Q4      10.5 | [  9.9, 12.0] w 2.1      | [  9.2, 12.8] w 3.5      | [  9.1, 12.8] w 3.7      | [  8.0, 15.3] w 7.3      | [  8.2, 14.2] w 6.0     
+pooled all     40.7 | [ 39.4, 40.8] w 1.4      | [ 38.7, 41.5] w 2.8      | [ 38.2, 42.0] w 3.8      | [ 35.5, 45.4] w 9.9      | [ 36.9, 43.2] w 6.3     
+
+-- block 90 d --
+unit          point |             indep days |         indep days+bas |              sync days |             sync+10deg |              sync+2deg
+CAMELS-US      52.5 | [ 48.6, 53.2] w 4.6 *50* | [ 46.5, 55.8] w 9.3 *50* | [ 46.0, 56.4] w10.4 *50* | [ 38.2, 62.4] w24.1 *50* | [ 42.7, 58.8] w16.1 *50*
+CAMELS-BR      31.5 | [ 31.9, 33.6] w 1.8      | [ 31.0, 34.4] w 3.4      | [ 31.4, 34.8] w 3.4      | [ 23.6, 38.0] w14.4      | [ 29.2, 36.7] w 7.5     
+CAMELS-CL      44.4 | [ 38.6, 44.9] w 6.3      | [ 35.8, 47.8] w12.0      | [ 35.9, 49.6] w13.7      | [ 29.2, 50.6] w21.3 *50* | [ 31.1, 52.2] w21.1 *50*
+CAMELS-AUS     66.6 | [ 57.9, 63.4] w 5.5      | [ 55.7, 65.2] w 9.5      | [ 51.7, 67.0] w15.3      | [ 47.4, 73.6] w26.2 *50* | [ 49.7, 70.6] w20.9 *50*
+LamaH-CE       49.1 | [ 45.5, 49.8] w 4.3      | [ 43.8, 51.3] w 7.5 *50* | [ 38.6, 55.7] w17.0 *50* | [  0.0, 56.8] w56.8 *50* | [ 35.3, 58.1] w22.8 *50*
+CAMELS-IND     58.3 | [ 53.9, 61.8] w 7.9      | [ 50.7, 65.2] w14.5      | [ 51.0, 65.8] w14.8      | [ 45.9, 72.2] w26.3 *50* | [ 47.3, 69.7] w22.4 *50*
+pooled Q1      76.3 | [ 71.2, 74.1] w 2.9      | [ 70.0, 75.2] w 5.2      | [ 69.2, 75.8] w 6.6      | [ 67.3, 79.5] w12.2      | [ 67.7, 77.7] w10.0     
+pooled Q2      47.4 | [ 46.3, 49.8] w 3.5      | [ 45.1, 51.1] w 6.1 *50* | [ 45.2, 51.2] w 5.9 *50* | [ 42.8, 55.5] w12.7 *50* | [ 43.8, 52.8] w 8.9 *50*
+pooled Q3      28.4 | [ 28.3, 31.1] w 2.9      | [ 27.0, 32.4] w 5.4      | [ 27.1, 32.9] w 5.7      | [ 24.0, 37.7] w13.7      | [ 24.9, 34.9] w10.0     
+pooled Q4      10.5 | [  9.9, 11.9] w 2.0      | [  9.0, 12.8] w 3.7      | [  9.5, 13.1] w 3.6      | [  8.3, 15.4] w 7.1      | [  8.4, 14.6] w 6.2     
+pooled all     40.7 | [ 39.6, 41.1] w 1.4      | [ 39.0, 41.7] w 2.7      | [ 38.8, 42.2] w 3.4      | [ 36.1, 45.3] w 9.2      | [ 37.3, 43.6] w 6.2     
+
+=== Is the point inside its own range? (share of the 11 units; median of replicate-median minus point) ===
+block scheme                             stat         inside  med(rep-pt)  sign dNSE/PSS flips
+   30 synchronised days                  win_pers      8/11       -1.0762                    2
+   30 synchronised days                  win_ar2       9/11       -1.3158                    3
+   30 synchronised days                  dnse_med     10/11       -0.0005                    2
+   30 synchronised days                  pss_pooled   11/11       -0.0009                    6
+   30 synchronised days + 10-deg cells   win_pers     10/11       -1.1093                    5
+   30 synchronised days + 10-deg cells   win_ar2      11/11       -1.0109                    5
+   30 synchronised days + 10-deg cells   dnse_med     11/11       -0.0006                    5
+   30 synchronised days + 10-deg cells   pss_pooled   11/11       +0.0001                    7
+   30 synchronised days + 2-deg cells    win_pers     10/11       -1.1156                    4
+   30 synchronised days + 2-deg cells    win_ar2      11/11       -1.0029                    5
+   30 synchronised days + 2-deg cells    dnse_med     11/11       -0.0006                    4
+   30 synchronised days + 2-deg cells    pss_pooled   11/11       -0.0013                    7
+   90 synchronised days                  win_pers      9/11       -0.9692                    3
+   90 synchronised days                  win_ar2      10/11       -1.1905                    3
+   90 synchronised days                  dnse_med     11/11       -0.0001                    3
+   90 synchronised days                  pss_pooled   11/11       -0.0011                    6
+   90 synchronised days + 10-deg cells   win_pers     10/11       -1.1175                    5
+   90 synchronised days + 10-deg cells   win_ar2      11/11       -0.5869                    6
+   90 synchronised days + 10-deg cells   dnse_med     11/11       -0.0005                    5
+   90 synchronised days + 10-deg cells   pss_pooled   11/11       +0.0030                    6
+   90 synchronised days + 2-deg cells    win_pers     10/11       -0.8568                    4
+   90 synchronised days + 2-deg cells    win_ar2      11/11       -1.0432                    6
+   90 synchronised days + 2-deg cells    dnse_med     11/11       -0.0001                    4
+   90 synchronised days + 2-deg cells    pss_pooled   11/11       -0.0040                    6
+(for win rates 'flips' = ranges straddling 50 %; for dNSE / PSS = ranges straddling 0)
+
+Methods paragraph (two sentences): Uncertainty from the days scored was estimated with a calendar-synchronised block bootstrap: within each archive the union of scored dates was cut into consecutive 30-day (and 90-day) blocks and one multinomial draw of block counts per replicate was applied to every gauge's partial sums, so gauges sharing a storm were re-weighted together, gauges whose records do not cover a drawn block were untouched, and per-basin NSE was recomputed exactly from the resampled sums (B = 1,000). A joint spatiotemporal variant additionally resampled 10-degree (and 2-degree) gauge cells within each archive on the same day draw; we report 2.5-97.5 percentile ranges of the win rates (which block resampling attenuates toward 50 %, so they are ranges, not confidence intervals), of the median paired dNSE and of the pooled PSS.
+
+[done in 126 s]

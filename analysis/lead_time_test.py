@@ -12,6 +12,11 @@ quartile (the Letter's bins) -> LEAD_TIME_REPORT.txt.
 
 Usage:  python lead_time_test.py            (forecast + report; needs the GPU for TimesFM)
         python lead_time_test.py --report   (report only, from the saved CSV)
+        python lead_time_test.py --store    (forecast again and STORE the per-origin 7-day TimesFM paths as
+                                             experiments/results/timesfm_lead_<DS>_perday.npz, keys <bid>__sim
+                                             [n_origins x 7] and <bid>__t0 [index of the lead-1 target in the
+                                             basin's last-5-year series]; the CSV and report are left untouched.
+                                             Consumed by analysis/review4_lead_references.py.)
 """
 import os
 import sys
@@ -51,7 +56,7 @@ def ar2_path(ctx, h):
     return out
 
 
-def forecast():
+def forecast(store=False):
     import timesfm
     from tqdm import tqdm
     tfm = timesfm.TimesFm(
@@ -61,6 +66,7 @@ def forecast():
     rows = []
     for ds in DATASETS:
         basins = rfm.load_basin_series(ds, last_years=5)
+        stored = {}
         for bid, s in tqdm(basins.items(), desc=ds):
             q = s.values.astype(np.float64)
             starts = list(range(0, len(q) - CTX - HMAX + 1, STRIDE))
@@ -74,6 +80,8 @@ def forecast():
             pred = np.array(pred)
             ar = np.array([ar2_path(q[a:a + CTX], HMAX) for a in starts])
             t0 = np.array(starts) + CTX            # index of the lead-1 target
+            if store:
+                stored[f"{bid}__sim"] = pred.astype(np.float32); stored[f"{bid}__t0"] = t0.astype(np.int32)
             r = {"dataset": ds, "bid": str(bid), "n_origins": len(starts)}
             for k in LEADS:
                 obs = q[t0 + k - 1]
@@ -81,7 +89,12 @@ def forecast():
                 r[f"nse_pers_{k}"] = nse(obs, q[t0 - 1])
                 r[f"nse_ar2_{k}"] = nse(obs, ar[:, k - 1])
             rows.append(r)
-    pd.DataFrame(rows).to_csv(RES / "lead_time_per_basin.csv", index=False)
+        if store:
+            np.savez_compressed(RES / f"timesfm_lead_{ds}_perday.npz", **stored)
+    if store:   # keep the published CSV; write the re-run beside it for the agreement check
+        pd.DataFrame(rows).to_csv(RES / "lead_time_per_basin_rerun.csv", index=False)
+    else:
+        pd.DataFrame(rows).to_csv(RES / "lead_time_per_basin.csv", index=False)
 
 
 def report():
@@ -122,6 +135,9 @@ if __name__ == "__main__":
     for t in range(2, 600):
         x[t] = 0.5 + 0.6 * x[t - 1] + 0.3 * x[t - 2]
     assert np.allclose(ar2_path(x[:593], 7), x[593:600], atol=1e-5)
-    if "--report" not in sys.argv:
-        forecast()
-    report()
+    if "--store" in sys.argv:
+        forecast(store=True)
+    else:
+        if "--report" not in sys.argv:
+            forecast()
+        report()

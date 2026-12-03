@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Prospective predictors of the every-day TimesFM-minus-persistence skill difference, computed on the first 512 observations of each basin's window (no scored target inside). Direction: which end of the predictor favours TimesFM. AUC: for the event TimesFM $>$ persistence. Rule: one threshold (or $P>0.5$ for the joint models) chosen on the other five archives; best constant = the larger of always-TimesFM and always-persistence.}
+\label{tab:prospective_predictors}
+\begin{tabular}{@{}lrrcrrr@{}}
+\toprule
+Predictor (first 512 d) & $n$ & Spearman $\Delta$NSE & Dir. & AUC & Rule acc.\ (\%) & Const.\ (\%) \\
+\midrule
+$\rho_1$ (lag-1 autocorr.) & 6,548 & -0.476 & low & 0.816 & 72.8 & 52.1 \\
+persistence NSE & 6,548 & -0.475 & low & 0.816 & 74.5 & 52.1 \\
+AR(2) NSE (out-of-sample) & 6,517 & -0.426 & low & 0.794 & 71.3 & 52.2 \\
+sd(increments)/sd(flow) & 6,548 & +0.476 & high & 0.816 & 74.3 & 52.1 \\
+lag-30 autocorr. & 6,545 & -0.174 & low & 0.652 & 59.3 & 52.1 \\
+recession rate & 6,544 & +0.175 & high & 0.653 & 51.5 & 52.1 \\
+share of falling days & 6,548 & +0.064 & high & 0.558 & 49.3 & 52.1 \\
+\midrule
+logistic: $\rho_1$ & 6,548 & +0.447 & P(win) & 0.781 & 73.2 & 52.1 \\
+logistic: NSE$_{\rm pers}$ & 6,548 & +0.447 & P(win) & 0.780 & 73.2 & 52.1 \\
+logistic: $\rho_1$ + NSE$_{\rm pers}$ & 6,548 & +0.447 & P(win) & 0.781 & 73.2 & 52.1 \\
+logistic: $\rho_1$ + NSE$_{\rm pers}$ + NSE$_{\rm AR(2)}$ & 6,517 & +0.450 & P(win) & 0.784 & 73.5 & 52.2 \\
+logistic: NSE$_{\rm pers}$ + NSE$_{\rm AR(2)}$ (without $\rho_1$) & 6,517 & +0.449 & P(win) & 0.783 & 73.5 & 52.2 \\
+GBT (NaN-tolerant): all seven predictors & 6,548 & +0.428 & P(win) & 0.774 & 71.2 & 52.1 \\
+GBT (NaN-tolerant): six predictors without $\rho_1$ & 6,548 & +0.430 & P(win) & 0.773 & 70.6 & 52.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

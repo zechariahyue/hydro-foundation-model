@@ -159,7 +159,7 @@ ax.set_xticks(x); ax.set_xticklabels(QL)
 ax.set_xlabel("Flow-memory quartile ($\\rho_1$)")
 ax.set_ylabel("Median NSE (every day scored)")
 ax.set_ylim(-0.1, 1.3)
-ax.set_title("(c) The perfect-rainfall bound", loc="left", fontweight="bold")
+ax.set_title("(c) The perfect-precipitation experiment", loc="left", fontweight="bold")
 ax.legend(loc="upper left", ncol=2, framealpha=0.95, fontsize=8.5, handlelength=1.2, borderpad=0.4, labelspacing=0.3, columnspacing=0.8)
 
 fig.tight_layout(pad=1.5)

@@ -1,0 +1,1045 @@
+population,statistic,group,value,n
+P1 all basins,n,CAMELS-US,671.0,671
+P1 all basins,n,CAMELS-BR,3836.0,3836
+P1 all basins,n,CAMELS-CL,394.0,394
+P1 all basins,n,CAMELS-AUS,560.0,560
+P1 all basins,n,LamaH-CE,880.0,880
+P1 all basins,n,CAMELS-IND,228.0,228
+P1 all basins,n,pooled,6569.0,6569
+P1 all basins,median NSE TimesFM,pooled,0.7671810982819176,6569
+P1 all basins,median NSE Chronos,pooled,0.7637368211407158,6569
+P1 all basins,median NSE persistence,pooled,0.7704415428784127,6569
+P1 all basins,median NSE AR(2),pooled,0.7692868908136233,6569
+P1 all basins,median NSE TimesFM every-day,pooled,0.71471557593154,6569
+P1 all basins,median NSE persistence every-day,pooled,0.7261831808517198,6569
+P1 all basins,median NSE AR(2) every-day,pooled,0.7221155957436762,6569
+P1 all basins,Spearman rho1 vs NSE_TimesFM seventh-day,pooled,0.845565634543949,6569
+P1 all basins,Spearman rho1 vs NSE_TimesFM every-day,pooled,0.9557221425877264,6569
+P1 all basins,win TFM>pers 7th (pop. quartiles),Q1,67.9245283018868,1643
+P1 all basins,win TFM>pers 7th (pop. quartiles),Q2,52.923264311814854,1642
+P1 all basins,win TFM>pers 7th (pop. quartiles),Q3,36.90621193666261,1642
+P1 all basins,win TFM>pers 7th (pop. quartiles),Q4,21.193666260657736,1642
+P1 all basins,win TFM>pers 7th (pop. quartiles),pooled,44.74044755670574,6569
+P1 all basins,win Chr>pers 7th (pop. quartiles),Q1,66.52465003043213,1643
+P1 all basins,win Chr>pers 7th (pop. quartiles),Q2,51.15712545676004,1642
+P1 all basins,win Chr>pers 7th (pop. quartiles),Q3,54.750304506699145,1642
+P1 all basins,win Chr>pers 7th (pop. quartiles),Q4,74.90864799025579,1642
+P1 all basins,win Chr>pers 7th (pop. quartiles),pooled,61.83589587456234,6569
+P1 all basins,win TFM>AR2 7th (pop. quartiles),Q1,62.44674376141205,1643
+P1 all basins,win TFM>AR2 7th (pop. quartiles),Q2,44.214372716199755,1642
+P1 all basins,win TFM>AR2 7th (pop. quartiles),Q3,29.90255785627284,1642
+P1 all basins,win TFM>AR2 7th (pop. quartiles),Q4,14.738124238733253,1642
+P1 all basins,win TFM>AR2 7th (pop. quartiles),pooled,37.82919774699345,6569
+P1 all basins,win TFM>pers every-day (pop. quartiles),Q1,92.27023737066342,1643
+P1 all basins,win TFM>pers every-day (pop. quartiles),Q2,61.571254567600484,1642
+P1 all basins,win TFM>pers every-day (pop. quartiles),Q3,27.892813641900123,1642
+P1 all basins,win TFM>pers every-day (pop. quartiles),Q4,10.109622411693058,1642
+P1 all basins,win TFM>pers every-day (pop. quartiles),pooled,47.96772720353174,6569
+P1 all basins,win TFM>AR2 every-day (pop. quartiles),Q1,76.32379793061473,1643
+P1 all basins,win TFM>AR2 every-day (pop. quartiles),Q2,47.442143727162,1642
+P1 all basins,win TFM>AR2 every-day (pop. quartiles),Q3,28.440925700365412,1642
+P1 all basins,win TFM>AR2 every-day (pop. quartiles),Q4,10.53593179049939,1642
+P1 all basins,win TFM>AR2 every-day (pop. quartiles),pooled,40.691124980971225,6569
+P1 all basins,median PSS TimesFM (pop. quartiles),Q1,0.17729682318593798,1643
+P1 all basins,median PSS Chronos (pop. quartiles),Q1,0.12649727876907002,1643
+P1 all basins,median NSE persistence (pop. quartiles),Q1,0.2458399433251428,1643
+P1 all basins,median PSS TimesFM (pop. quartiles),Q2,0.014281412020491713,1642
+P1 all basins,median PSS Chronos (pop. quartiles),Q2,0.007541796771947662,1642
+P1 all basins,median NSE persistence (pop. quartiles),Q2,0.642654880833373,1642
+P1 all basins,median PSS TimesFM (pop. quartiles),Q3,-0.0798385446766976,1642
+P1 all basins,median PSS Chronos (pop. quartiles),Q3,0.02509379948405327,1642
+P1 all basins,median NSE persistence (pop. quartiles),Q3,0.8383159150988533,1642
+P1 all basins,median PSS TimesFM (pop. quartiles),Q4,-0.20668569768529643,1642
+P1 all basins,median PSS Chronos (pop. quartiles),Q4,0.1564391596411926,1642
+P1 all basins,median NSE persistence (pop. quartiles),Q4,0.9647709486695176,1642
+P1 all basins,win TFM>pers 7th (all-basin quartile edges),Q1,67.9245283018868,1643
+P1 all basins,win TFM>pers 7th (all-basin quartile edges),Q2,52.923264311814854,1642
+P1 all basins,win TFM>pers 7th (all-basin quartile edges),Q3,36.90621193666261,1642
+P1 all basins,win TFM>pers 7th (all-basin quartile edges),Q4,21.193666260657736,1642
+P1 all basins,win TFM>pers every-day (all-basin quartile edges),Q1,92.27023737066342,1643
+P1 all basins,win TFM>pers every-day (all-basin quartile edges),Q2,61.571254567600484,1642
+P1 all basins,win TFM>pers every-day (all-basin quartile edges),Q3,27.892813641900123,1642
+P1 all basins,win TFM>pers every-day (all-basin quartile edges),Q4,10.109622411693058,1642
+P1 all basins,"archive-weighted win TFM>pers 7th (within-archive quartiles, mean over archives)",Q1,65.62540064124774,6
+P1 all basins,"archive-weighted win TFM>pers 7th (within-archive quartiles, min over archives)",Q1,46.464646464646464,6
+P1 all basins,"archive-weighted win TFM>pers 7th (within-archive quartiles, max over archives)",Q1,81.54761904761905,6
+P1 all basins,"archive-weighted win TFM>pers 7th (within-archive quartiles, mean over archives)",Q2,54.59996703136486,6
+P1 all basins,"archive-weighted win TFM>pers 7th (within-archive quartiles, min over archives)",Q2,36.81818181818181,6
+P1 all basins,"archive-weighted win TFM>pers 7th (within-archive quartiles, max over archives)",Q2,78.57142857142857,6
+P1 all basins,"archive-weighted win TFM>pers 7th (within-archive quartiles, mean over archives)",Q3,44.82961263790664,6
+P1 all basins,"archive-weighted win TFM>pers 7th (within-archive quartiles, min over archives)",Q3,33.7851929092805,6
+P1 all basins,"archive-weighted win TFM>pers 7th (within-archive quartiles, max over archives)",Q3,65.26946107784431,6
+P1 all basins,"archive-weighted win TFM>pers 7th (within-archive quartiles, mean over archives)",Q4,26.06926910470898,6
+P1 all basins,"archive-weighted win TFM>pers 7th (within-archive quartiles, min over archives)",Q4,15.745568300312826,6
+P1 all basins,"archive-weighted win TFM>pers 7th (within-archive quartiles, max over archives)",Q4,35.11904761904761,6
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-AUS Q1,73.57142857142858,140
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-AUS Q2,62.857142857142854,140
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-AUS Q3,51.42857142857142,140
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-AUS Q4,29.28571428571429,140
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-BR Q1,65.69343065693431,959
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-BR Q2,50.67778936392075,959
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-BR Q3,33.7851929092805,959
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-BR Q4,15.745568300312826,959
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-CL Q1,46.464646464646464,98
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-CL Q2,53.06122448979592,98
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-CL Q3,44.89795918367347,98
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-CL Q4,22.22222222222222,98
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-IND Q1,71.9298245614035,57
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-IND Q2,45.614035087719294,57
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-IND Q3,38.59649122807017,57
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-IND Q4,26.31578947368421,57
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-US Q1,81.54761904761905,167
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-US Q2,78.57142857142857,167
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-US Q3,65.26946107784431,167
+P1 all basins,win TFM>pers 7th (within-archive quartiles),CAMELS-US Q4,35.11904761904761,167
+P1 all basins,win TFM>pers 7th (within-archive quartiles),LamaH-CE Q1,54.54545454545454,220
+P1 all basins,win TFM>pers 7th (within-archive quartiles),LamaH-CE Q2,36.81818181818181,220
+P1 all basins,win TFM>pers 7th (within-archive quartiles),LamaH-CE Q3,35.0,220
+P1 all basins,win TFM>pers 7th (within-archive quartiles),LamaH-CE Q4,27.727272727272727,220
+P1 all basins,"archive-weighted win Chr>pers 7th (within-archive quartiles, mean over archives)",Q1,65.13890644365095,6
+P1 all basins,"archive-weighted win Chr>pers 7th (within-archive quartiles, min over archives)",Q1,53.18181818181819,6
+P1 all basins,"archive-weighted win Chr>pers 7th (within-archive quartiles, max over archives)",Q1,81.54761904761905,6
+P1 all basins,"archive-weighted win Chr>pers 7th (within-archive quartiles, mean over archives)",Q2,51.4197816404062,6
+P1 all basins,"archive-weighted win Chr>pers 7th (within-archive quartiles, min over archives)",Q2,35.0,6
+P1 all basins,"archive-weighted win Chr>pers 7th (within-archive quartiles, max over archives)",Q2,73.80952380952381,6
+P1 all basins,"archive-weighted win Chr>pers 7th (within-archive quartiles, mean over archives)",Q3,51.422005104235616,6
+P1 all basins,"archive-weighted win Chr>pers 7th (within-archive quartiles, min over archives)",Q3,31.57894736842105,6
+P1 all basins,"archive-weighted win Chr>pers 7th (within-archive quartiles, max over archives)",Q3,63.39937434827946,6
+P1 all basins,"archive-weighted win Chr>pers 7th (within-archive quartiles, mean over archives)",Q4,56.07417150300362,6
+P1 all basins,"archive-weighted win Chr>pers 7th (within-archive quartiles, min over archives)",Q4,33.33333333333333,6
+P1 all basins,"archive-weighted win Chr>pers 7th (within-archive quartiles, max over archives)",Q4,82.89885297184567,6
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-AUS Q1,70.0,140
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-AUS Q2,57.85714285714286,140
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-AUS Q3,46.42857142857143,140
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-AUS Q4,40.714285714285715,140
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-BR Q1,65.90198123044838,959
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-BR Q2,54.848800834202294,959
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-BR Q3,63.39937434827946,959
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-BR Q4,82.89885297184567,959
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-CL Q1,53.535353535353536,98
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-CL Q2,44.89795918367347,98
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-CL Q3,62.244897959183675,98
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-CL Q4,56.56565656565656,98
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-IND Q1,66.66666666666666,57
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-IND Q2,42.10526315789473,57
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-IND Q3,31.57894736842105,57
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-IND Q4,33.33333333333333,57
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-US Q1,81.54761904761905,167
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-US Q2,73.80952380952381,167
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-US Q3,59.88023952095808,167
+P1 all basins,win Chr>pers 7th (within-archive quartiles),CAMELS-US Q4,72.02380952380952,167
+P1 all basins,win Chr>pers 7th (within-archive quartiles),LamaH-CE Q1,53.18181818181819,220
+P1 all basins,win Chr>pers 7th (within-archive quartiles),LamaH-CE Q2,35.0,220
+P1 all basins,win Chr>pers 7th (within-archive quartiles),LamaH-CE Q3,45.0,220
+P1 all basins,win Chr>pers 7th (within-archive quartiles),LamaH-CE Q4,50.90909090909091,220
+P1 all basins,"archive-weighted win TFM>pers every-day (within-archive quartiles, mean over archives)",Q1,92.04676884277346,6
+P1 all basins,"archive-weighted win TFM>pers every-day (within-archive quartiles, min over archives)",Q1,79.7979797979798,6
+P1 all basins,"archive-weighted win TFM>pers every-day (within-archive quartiles, max over archives)",Q1,99.54545454545455,6
+P1 all basins,"archive-weighted win TFM>pers every-day (within-archive quartiles, mean over archives)",Q2,69.8368670277457,6
+P1 all basins,"archive-weighted win TFM>pers every-day (within-archive quartiles, min over archives)",Q2,44.52554744525548,6
+P1 all basins,"archive-weighted win TFM>pers every-day (within-archive quartiles, max over archives)",Q2,90.47619047619048,6
+P1 all basins,"archive-weighted win TFM>pers every-day (within-archive quartiles, mean over archives)",Q3,41.54979968363026,6
+P1 all basins,"archive-weighted win TFM>pers every-day (within-archive quartiles, min over archives)",Q3,17.413972888425445,6
+P1 all basins,"archive-weighted win TFM>pers every-day (within-archive quartiles, max over archives)",Q3,54.54545454545454,6
+P1 all basins,"archive-weighted win TFM>pers every-day (within-archive quartiles, mean over archives)",Q4,15.146490562837085,6
+P1 all basins,"archive-weighted win TFM>pers every-day (within-archive quartiles, min over archives)",Q4,6.465067778936392,6
+P1 all basins,"archive-weighted win TFM>pers every-day (within-archive quartiles, max over archives)",Q4,34.090909090909086,6
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-AUS Q1,90.71428571428571,140
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-AUS Q2,77.85714285714286,140
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-AUS Q3,51.42857142857142,140
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-AUS Q4,12.857142857142856,140
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-BR Q1,88.11261730969761,959
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-BR Q2,44.52554744525548,959
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-BR Q3,17.413972888425445,959
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-BR Q4,6.465067778936392,959
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-CL Q1,79.7979797979798,98
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-CL Q2,56.12244897959183,98
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-CL Q3,26.53061224489796,98
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-CL Q4,12.121212121212121,98
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-IND Q1,96.49122807017544,57
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-IND Q2,61.40350877192983,57
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-IND Q3,50.877192982456144,57
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-IND Q4,14.035087719298245,57
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-US Q1,97.61904761904762,167
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-US Q2,90.47619047619048,167
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-US Q3,48.50299401197605,167
+P1 all basins,win TFM>pers every-day (within-archive quartiles),CAMELS-US Q4,11.30952380952381,167
+P1 all basins,win TFM>pers every-day (within-archive quartiles),LamaH-CE Q1,99.54545454545455,220
+P1 all basins,win TFM>pers every-day (within-archive quartiles),LamaH-CE Q2,88.63636363636364,220
+P1 all basins,win TFM>pers every-day (within-archive quartiles),LamaH-CE Q3,54.54545454545454,220
+P1 all basins,win TFM>pers every-day (within-archive quartiles),LamaH-CE Q4,34.090909090909086,220
+P1 all basins,archive-weighted mean of per-archive medians nse_timesfm,pooled,0.7192215666676965,6
+P1 all basins,median nse_timesfm,CAMELS-AUS,0.6068497127447418,560
+P1 all basins,median nse_timesfm,CAMELS-BR,0.8119472286566964,3836
+P1 all basins,median nse_timesfm,CAMELS-CL,0.8658653822243862,394
+P1 all basins,median nse_timesfm,CAMELS-IND,0.6466608526726502,228
+P1 all basins,median nse_timesfm,CAMELS-US,0.7068033842246118,671
+P1 all basins,median nse_timesfm,LamaH-CE,0.6772028394830927,880
+P1 all basins,archive-weighted mean of per-archive medians nse_chronos,pooled,0.7000138690627525,6
+P1 all basins,median nse_chronos,CAMELS-AUS,0.5909053763686963,560
+P1 all basins,median nse_chronos,CAMELS-BR,0.8223005041656535,3836
+P1 all basins,median nse_chronos,CAMELS-CL,0.8560987046945174,394
+P1 all basins,median nse_chronos,CAMELS-IND,0.594984586154637,228
+P1 all basins,median nse_chronos,CAMELS-US,0.6613471130944167,671
+P1 all basins,median nse_chronos,LamaH-CE,0.674446929898594,880
+P1 all basins,archive-weighted mean of per-archive medians nse_persistence,pooled,0.6893338646961538,6
+P1 all basins,median nse_persistence,CAMELS-AUS,0.5203736592532466,560
+P1 all basins,median nse_persistence,CAMELS-BR,0.8211293466973909,3836
+P1 all basins,median nse_persistence,CAMELS-CL,0.8685221216856411,394
+P1 all basins,median nse_persistence,CAMELS-IND,0.63620554249271,228
+P1 all basins,median nse_persistence,CAMELS-US,0.585229436289312,671
+P1 all basins,median nse_persistence,LamaH-CE,0.7045430817586216,880
+P1 all basins,archive-weighted mean of per-archive medians nse_ar2,pooled,0.692858980585092,6
+P1 all basins,median nse_ar2,CAMELS-AUS,0.49923446697664625,560
+P1 all basins,median nse_ar2,CAMELS-BR,0.8245285120008852,3836
+P1 all basins,median nse_ar2,CAMELS-CL,0.8705088134554251,394
+P1 all basins,median nse_ar2,CAMELS-IND,0.6145481347132113,228
+P1 all basins,median nse_ar2,CAMELS-US,0.6456710957398423,671
+P1 all basins,median nse_ar2,LamaH-CE,0.7026628606245422,880
+P1 all basins,archive-weighted mean of per-archive medians tfm_s1,pooled,0.6379662315436984,6
+P1 all basins,median tfm_s1,CAMELS-AUS,0.47698767211278514,560
+P1 all basins,median tfm_s1,CAMELS-BR,0.777095214161102,3836
+P1 all basins,median tfm_s1,CAMELS-CL,0.8154851662897178,394
+P1 all basins,median tfm_s1,CAMELS-IND,0.5480983532793635,228
+P1 all basins,median tfm_s1,CAMELS-US,0.5240490715320666,671
+P1 all basins,median tfm_s1,LamaH-CE,0.686081911887155,880
+P1 all basins,archive-weighted mean of per-archive medians pers_s1,pooled,0.6331973713045319,6
+P1 all basins,median pers_s1,CAMELS-AUS,0.4678301832390987,560
+P1 all basins,median pers_s1,CAMELS-BR,0.7940585707553183,3836
+P1 all basins,median pers_s1,CAMELS-CL,0.8308551221038039,394
+P1 all basins,median pers_s1,CAMELS-IND,0.5502333925156322,228
+P1 all basins,median pers_s1,CAMELS-US,0.4956949924781002,671
+P1 all basins,median pers_s1,LamaH-CE,0.6605119667352379,880
+P1 all basins,win TFM>pers 7th,CAMELS-AUS,54.285714285714285,560
+P1 all basins,win Chr>pers 7th,CAMELS-AUS,53.75,560
+P1 all basins,win TFM>AR2 7th,CAMELS-AUS,57.85714285714286,560
+P1 all basins,win TFM>pers every-day,CAMELS-AUS,58.214285714285715,560
+P1 all basins,win TFM>pers 7th,CAMELS-BR,41.4754953076121,3836
+P1 all basins,win Chr>pers 7th,CAMELS-BR,66.76225234619395,3836
+P1 all basins,win TFM>AR2 7th,CAMELS-BR,34.07194994786236,3836
+P1 all basins,win TFM>pers every-day,CAMELS-BR,39.129301355578725,3836
+P1 all basins,win TFM>pers 7th,CAMELS-CL,41.62436548223351,394
+P1 all basins,win Chr>pers 7th,CAMELS-CL,54.314720812182735,394
+P1 all basins,win TFM>AR2 7th,CAMELS-CL,42.38578680203046,394
+P1 all basins,win TFM>pers every-day,CAMELS-CL,43.65482233502538,394
+P1 all basins,win TFM>pers 7th,CAMELS-IND,45.614035087719294,228
+P1 all basins,win Chr>pers 7th,CAMELS-IND,43.42105263157895,228
+P1 all basins,win TFM>AR2 7th,CAMELS-IND,47.368421052631575,228
+P1 all basins,win TFM>pers every-day,CAMELS-IND,55.70175438596491,228
+P1 all basins,win TFM>pers 7th,CAMELS-US,65.12667660208645,671
+P1 all basins,win Chr>pers 7th,CAMELS-US,71.83308494783904,671
+P1 all basins,win TFM>AR2 7th,CAMELS-US,50.96870342771982,671
+P1 all basins,win TFM>pers every-day,CAMELS-US,61.99701937406855,671
+P1 all basins,win TFM>pers 7th,LamaH-CE,38.52272727272727,880
+P1 all basins,win Chr>pers 7th,LamaH-CE,46.02272727272727,880
+P1 all basins,win TFM>AR2 7th,LamaH-CE,26.931818181818183,880
+P1 all basins,win TFM>pers every-day,LamaH-CE,69.20454545454545,880
+P1 all basins,screen med_screen (LOAO tau within population),pooled,0.7725050361945722,6547
+P1 all basins,screen med_screen (all-basin tau),pooled,0.7725050361945722,6547
+P1 all basins,screen med_pers (LOAO tau within population),pooled,0.7704754387324636,6547
+P1 all basins,screen med_pers (all-basin tau),pooled,0.7704754387324636,6547
+P1 all basins,screen med_tfm (LOAO tau within population),pooled,0.7673895616792007,6547
+P1 all basins,screen med_tfm (all-basin tau),pooled,0.7673895616792007,6547
+P1 all basins,screen worse_screen (LOAO tau within population),pooled,16.755765999694518,6547
+P1 all basins,screen worse_screen (all-basin tau),pooled,16.740491828318312,6547
+P1 all basins,screen worse_tfm (LOAO tau within population),pooled,55.21612952497327,6547
+P1 all basins,screen worse_tfm (all-basin tau),pooled,55.21612952497327,6547
+P1 all basins,screen deploy (LOAO tau within population),pooled,42.52329311134871,6547
+P1 all basins,screen deploy (all-basin tau),pooled,42.477470597220105,6547
+P1 all basins,screen q1_screen (LOAO tau within population),Q1 pre-window,0.4445361804623989,1637
+P1 all basins,screen q1_pers (LOAO tau within population),Q1 pre-window,0.3126928493023947,1637
+P1 all basins,screen q1_tfm (LOAO tau within population),Q1 pre-window,0.4445361804623989,1637
+P2 excluding CAMELS-BR,n,CAMELS-US,671.0,671
+P2 excluding CAMELS-BR,n,CAMELS-BR,0.0,0
+P2 excluding CAMELS-BR,n,CAMELS-CL,394.0,394
+P2 excluding CAMELS-BR,n,CAMELS-AUS,560.0,560
+P2 excluding CAMELS-BR,n,LamaH-CE,880.0,880
+P2 excluding CAMELS-BR,n,CAMELS-IND,228.0,228
+P2 excluding CAMELS-BR,n,pooled,2733.0,2733
+P2 excluding CAMELS-BR,median NSE TimesFM,pooled,0.696688401894269,2733
+P2 excluding CAMELS-BR,median NSE Chronos,pooled,0.6718413645501031,2733
+P2 excluding CAMELS-BR,median NSE persistence,pooled,0.6769158926184536,2733
+P2 excluding CAMELS-BR,median NSE AR(2),pooled,0.6791269554274882,2733
+P2 excluding CAMELS-BR,median NSE TimesFM every-day,pooled,0.605851016602032,2733
+P2 excluding CAMELS-BR,median NSE persistence every-day,pooled,0.6004190183652259,2733
+P2 excluding CAMELS-BR,median NSE AR(2) every-day,pooled,0.5919667645661142,2733
+P2 excluding CAMELS-BR,Spearman rho1 vs NSE_TimesFM seventh-day,pooled,0.7727864794031168,2733
+P2 excluding CAMELS-BR,Spearman rho1 vs NSE_TimesFM every-day,pooled,0.9334022054613379,2733
+P2 excluding CAMELS-BR,win TFM>pers 7th (pop. quartiles),Q1,70.17543859649122,684
+P2 excluding CAMELS-BR,win TFM>pers 7th (pop. quartiles),Q2,55.19765739385066,683
+P2 excluding CAMELS-BR,win TFM>pers 7th (pop. quartiles),Q3,42.020497803806734,683
+P2 excluding CAMELS-BR,win TFM>pers 7th (pop. quartiles),Q4,29.86822840409956,683
+P2 excluding CAMELS-BR,win TFM>pers 7th (pop. quartiles),pooled,49.323088181485545,2733
+P2 excluding CAMELS-BR,win Chr>pers 7th (pop. quartiles),Q1,68.27485380116958,684
+P2 excluding CAMELS-BR,win Chr>pers 7th (pop. quartiles),Q2,49.780380673499266,683
+P2 excluding CAMELS-BR,win Chr>pers 7th (pop. quartiles),Q3,44.21669106881406,683
+P2 excluding CAMELS-BR,win Chr>pers 7th (pop. quartiles),Q4,57.39385065885798,683
+P2 excluding CAMELS-BR,win Chr>pers 7th (pop. quartiles),pooled,54.92133186974021,2733
+P2 excluding CAMELS-BR,win TFM>AR2 7th (pop. quartiles),Q1,63.30409356725146,684
+P2 excluding CAMELS-BR,win TFM>AR2 7th (pop. quartiles),Q2,48.90190336749634,683
+P2 excluding CAMELS-BR,win TFM>AR2 7th (pop. quartiles),Q3,35.28550512445095,683
+P2 excluding CAMELS-BR,win TFM>AR2 7th (pop. quartiles),Q4,24.890190336749633,683
+P2 excluding CAMELS-BR,win TFM>AR2 7th (pop. quartiles),pooled,43.10281741675814,2733
+P2 excluding CAMELS-BR,win TFM>pers every-day (pop. quartiles),Q1,95.46783625730994,684
+P2 excluding CAMELS-BR,win TFM>pers every-day (pop. quartiles),Q2,78.03806734992679,683
+P2 excluding CAMELS-BR,win TFM>pers every-day (pop. quartiles),Q3,46.85212298682284,683
+P2 excluding CAMELS-BR,win TFM>pers every-day (pop. quartiles),Q4,21.08345534407028,683
+P2 excluding CAMELS-BR,win TFM>pers every-day (pop. quartiles),pooled,60.37321624588364,2733
+P2 excluding CAMELS-BR,win TFM>AR2 every-day (pop. quartiles),Q1,82.7485380116959,684
+P2 excluding CAMELS-BR,win TFM>AR2 every-day (pop. quartiles),Q2,61.34699853587116,683
+P2 excluding CAMELS-BR,win TFM>AR2 every-day (pop. quartiles),Q3,43.63103953147877,683
+P2 excluding CAMELS-BR,win TFM>AR2 every-day (pop. quartiles),Q4,26.647144948755493,683
+P2 excluding CAMELS-BR,win TFM>AR2 every-day (pop. quartiles),pooled,53.60409806073911,2733
+P2 excluding CAMELS-BR,median PSS TimesFM (pop. quartiles),Q1,0.21520172108849606,684
+P2 excluding CAMELS-BR,median PSS Chronos (pop. quartiles),Q1,0.15127228955621724,684
+P2 excluding CAMELS-BR,median NSE persistence (pop. quartiles),Q1,0.13245574225290624,684
+P2 excluding CAMELS-BR,median PSS TimesFM (pop. quartiles),Q2,0.029447658042358382,683
+P2 excluding CAMELS-BR,median PSS Chronos (pop. quartiles),Q2,-0.000179948957532039,683
+P2 excluding CAMELS-BR,median NSE persistence (pop. quartiles),Q2,0.5354764978286811,683
+P2 excluding CAMELS-BR,median PSS TimesFM (pop. quartiles),Q3,-0.03728065399613856,683
+P2 excluding CAMELS-BR,median PSS Chronos (pop. quartiles),Q3,-0.0283366979522659,683
+P2 excluding CAMELS-BR,median NSE persistence (pop. quartiles),Q3,0.7609300966267843,683
+P2 excluding CAMELS-BR,median PSS TimesFM (pop. quartiles),Q4,-0.11295069421100656,683
+P2 excluding CAMELS-BR,median PSS Chronos (pop. quartiles),Q4,0.041921507351286635,683
+P2 excluding CAMELS-BR,median NSE persistence (pop. quartiles),Q4,0.9298956699235004,683
+P2 excluding CAMELS-BR,win TFM>pers 7th (all-basin quartile edges),Q1,67.02241195304163,937
+P2 excluding CAMELS-BR,win TFM>pers 7th (all-basin quartile edges),Q2,50.461133069828726,759
+P2 excluding CAMELS-BR,win TFM>pers 7th (all-basin quartile edges),Q3,37.213114754098356,610
+P2 excluding CAMELS-BR,win TFM>pers 7th (all-basin quartile edges),Q4,25.76112412177986,427
+P2 excluding CAMELS-BR,win TFM>pers every-day (all-basin quartile edges),Q1,91.9957310565635,937
+P2 excluding CAMELS-BR,win TFM>pers every-day (all-basin quartile edges),Q2,65.61264822134387,759
+P2 excluding CAMELS-BR,win TFM>pers every-day (all-basin quartile edges),Q3,36.39344262295082,610
+P2 excluding CAMELS-BR,win TFM>pers every-day (all-basin quartile edges),Q4,15.92505854800937,427
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers 7th (within-archive quartiles, mean over archives)",Q1,65.61179463811042,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers 7th (within-archive quartiles, min over archives)",Q1,46.464646464646464,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers 7th (within-archive quartiles, max over archives)",Q1,81.54761904761905,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers 7th (within-archive quartiles, mean over archives)",Q2,55.38440256485369,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers 7th (within-archive quartiles, min over archives)",Q2,36.81818181818181,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers 7th (within-archive quartiles, max over archives)",Q2,78.57142857142857,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers 7th (within-archive quartiles, mean over archives)",Q3,47.038496583631876,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers 7th (within-archive quartiles, min over archives)",Q3,35.0,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers 7th (within-archive quartiles, max over archives)",Q3,65.26946107784431,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers 7th (within-archive quartiles, mean over archives)",Q4,28.134009265588208,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers 7th (within-archive quartiles, min over archives)",Q4,22.22222222222222,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers 7th (within-archive quartiles, max over archives)",Q4,35.11904761904761,5
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),CAMELS-AUS Q1,73.57142857142858,140
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),CAMELS-AUS Q2,62.857142857142854,140
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),CAMELS-AUS Q3,51.42857142857142,140
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),CAMELS-AUS Q4,29.28571428571429,140
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),CAMELS-CL Q1,46.464646464646464,98
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),CAMELS-CL Q2,53.06122448979592,98
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),CAMELS-CL Q3,44.89795918367347,98
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),CAMELS-CL Q4,22.22222222222222,98
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),CAMELS-IND Q1,71.9298245614035,57
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),CAMELS-IND Q2,45.614035087719294,57
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),CAMELS-IND Q3,38.59649122807017,57
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),CAMELS-IND Q4,26.31578947368421,57
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),CAMELS-US Q1,81.54761904761905,167
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),CAMELS-US Q2,78.57142857142857,167
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),CAMELS-US Q3,65.26946107784431,167
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),CAMELS-US Q4,35.11904761904761,167
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),LamaH-CE Q1,54.54545454545454,220
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),LamaH-CE Q2,36.81818181818181,220
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),LamaH-CE Q3,35.0,220
+P2 excluding CAMELS-BR,win TFM>pers 7th (within-archive quartiles),LamaH-CE Q4,27.727272727272727,220
+P2 excluding CAMELS-BR,"archive-weighted win Chr>pers 7th (within-archive quartiles, mean over archives)",Q1,64.98629148629149,5
+P2 excluding CAMELS-BR,"archive-weighted win Chr>pers 7th (within-archive quartiles, min over archives)",Q1,53.18181818181819,5
+P2 excluding CAMELS-BR,"archive-weighted win Chr>pers 7th (within-archive quartiles, max over archives)",Q1,81.54761904761905,5
+P2 excluding CAMELS-BR,"archive-weighted win Chr>pers 7th (within-archive quartiles, mean over archives)",Q2,50.73397780164697,5
+P2 excluding CAMELS-BR,"archive-weighted win Chr>pers 7th (within-archive quartiles, min over archives)",Q2,35.0,5
+P2 excluding CAMELS-BR,"archive-weighted win Chr>pers 7th (within-archive quartiles, max over archives)",Q2,73.80952380952381,5
+P2 excluding CAMELS-BR,"archive-weighted win Chr>pers 7th (within-archive quartiles, mean over archives)",Q3,49.026531255426846,5
+P2 excluding CAMELS-BR,"archive-weighted win Chr>pers 7th (within-archive quartiles, min over archives)",Q3,31.57894736842105,5
+P2 excluding CAMELS-BR,"archive-weighted win Chr>pers 7th (within-archive quartiles, max over archives)",Q3,62.244897959183675,5
+P2 excluding CAMELS-BR,"archive-weighted win Chr>pers 7th (within-archive quartiles, mean over archives)",Q4,50.70923520923521,5
+P2 excluding CAMELS-BR,"archive-weighted win Chr>pers 7th (within-archive quartiles, min over archives)",Q4,33.33333333333333,5
+P2 excluding CAMELS-BR,"archive-weighted win Chr>pers 7th (within-archive quartiles, max over archives)",Q4,72.02380952380952,5
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),CAMELS-AUS Q1,70.0,140
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),CAMELS-AUS Q2,57.85714285714286,140
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),CAMELS-AUS Q3,46.42857142857143,140
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),CAMELS-AUS Q4,40.714285714285715,140
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),CAMELS-CL Q1,53.535353535353536,98
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),CAMELS-CL Q2,44.89795918367347,98
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),CAMELS-CL Q3,62.244897959183675,98
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),CAMELS-CL Q4,56.56565656565656,98
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),CAMELS-IND Q1,66.66666666666666,57
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),CAMELS-IND Q2,42.10526315789473,57
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),CAMELS-IND Q3,31.57894736842105,57
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),CAMELS-IND Q4,33.33333333333333,57
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),CAMELS-US Q1,81.54761904761905,167
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),CAMELS-US Q2,73.80952380952381,167
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),CAMELS-US Q3,59.88023952095808,167
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),CAMELS-US Q4,72.02380952380952,167
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),LamaH-CE Q1,53.18181818181819,220
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),LamaH-CE Q2,35.0,220
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),LamaH-CE Q3,45.0,220
+P2 excluding CAMELS-BR,win Chr>pers 7th (within-archive quartiles),LamaH-CE Q4,50.90909090909091,220
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers every-day (within-archive quartiles, mean over archives)",Q1,92.83359914938863,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers every-day (within-archive quartiles, min over archives)",Q1,79.7979797979798,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers every-day (within-archive quartiles, max over archives)",Q1,99.54545454545455,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers every-day (within-archive quartiles, mean over archives)",Q2,74.89913094424374,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers every-day (within-archive quartiles, min over archives)",Q2,56.12244897959183,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers every-day (within-archive quartiles, max over archives)",Q2,90.47619047619048,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers every-day (within-archive quartiles, mean over archives)",Q3,46.37696504267122,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers every-day (within-archive quartiles, min over archives)",Q3,26.53061224489796,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers every-day (within-archive quartiles, max over archives)",Q3,54.54545454545454,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers every-day (within-archive quartiles, mean over archives)",Q4,16.882775119617225,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers every-day (within-archive quartiles, min over archives)",Q4,11.30952380952381,5
+P2 excluding CAMELS-BR,"archive-weighted win TFM>pers every-day (within-archive quartiles, max over archives)",Q4,34.090909090909086,5
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),CAMELS-AUS Q1,90.71428571428571,140
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),CAMELS-AUS Q2,77.85714285714286,140
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),CAMELS-AUS Q3,51.42857142857142,140
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),CAMELS-AUS Q4,12.857142857142856,140
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),CAMELS-CL Q1,79.7979797979798,98
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),CAMELS-CL Q2,56.12244897959183,98
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),CAMELS-CL Q3,26.53061224489796,98
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),CAMELS-CL Q4,12.121212121212121,98
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),CAMELS-IND Q1,96.49122807017544,57
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),CAMELS-IND Q2,61.40350877192983,57
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),CAMELS-IND Q3,50.877192982456144,57
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),CAMELS-IND Q4,14.035087719298245,57
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),CAMELS-US Q1,97.61904761904762,167
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),CAMELS-US Q2,90.47619047619048,167
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),CAMELS-US Q3,48.50299401197605,167
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),CAMELS-US Q4,11.30952380952381,167
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),LamaH-CE Q1,99.54545454545455,220
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),LamaH-CE Q2,88.63636363636364,220
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),LamaH-CE Q3,54.54545454545454,220
+P2 excluding CAMELS-BR,win TFM>pers every-day (within-archive quartiles),LamaH-CE Q4,34.090909090909086,220
+P2 excluding CAMELS-BR,archive-weighted mean of per-archive medians nse_timesfm,pooled,0.7006764342698966,5
+P2 excluding CAMELS-BR,median nse_timesfm,CAMELS-AUS,0.6068497127447418,560
+P2 excluding CAMELS-BR,median nse_timesfm,CAMELS-CL,0.8658653822243862,394
+P2 excluding CAMELS-BR,median nse_timesfm,CAMELS-IND,0.6466608526726502,228
+P2 excluding CAMELS-BR,median nse_timesfm,CAMELS-US,0.7068033842246118,671
+P2 excluding CAMELS-BR,median nse_timesfm,LamaH-CE,0.6772028394830927,880
+P2 excluding CAMELS-BR,archive-weighted mean of per-archive medians nse_chronos,pooled,0.6755565420421723,5
+P2 excluding CAMELS-BR,median nse_chronos,CAMELS-AUS,0.5909053763686963,560
+P2 excluding CAMELS-BR,median nse_chronos,CAMELS-CL,0.8560987046945174,394
+P2 excluding CAMELS-BR,median nse_chronos,CAMELS-IND,0.594984586154637,228
+P2 excluding CAMELS-BR,median nse_chronos,CAMELS-US,0.6613471130944167,671
+P2 excluding CAMELS-BR,median nse_chronos,LamaH-CE,0.674446929898594,880
+P2 excluding CAMELS-BR,archive-weighted mean of per-archive medians nse_persistence,pooled,0.6629747682959062,5
+P2 excluding CAMELS-BR,median nse_persistence,CAMELS-AUS,0.5203736592532466,560
+P2 excluding CAMELS-BR,median nse_persistence,CAMELS-CL,0.8685221216856411,394
+P2 excluding CAMELS-BR,median nse_persistence,CAMELS-IND,0.63620554249271,228
+P2 excluding CAMELS-BR,median nse_persistence,CAMELS-US,0.585229436289312,671
+P2 excluding CAMELS-BR,median nse_persistence,LamaH-CE,0.7045430817586216,880
+P2 excluding CAMELS-BR,archive-weighted mean of per-archive medians nse_ar2,pooled,0.6665250743019333,5
+P2 excluding CAMELS-BR,median nse_ar2,CAMELS-AUS,0.49923446697664625,560
+P2 excluding CAMELS-BR,median nse_ar2,CAMELS-CL,0.8705088134554251,394
+P2 excluding CAMELS-BR,median nse_ar2,CAMELS-IND,0.6145481347132113,228
+P2 excluding CAMELS-BR,median nse_ar2,CAMELS-US,0.6456710957398423,671
+P2 excluding CAMELS-BR,median nse_ar2,LamaH-CE,0.7026628606245422,880
+P2 excluding CAMELS-BR,archive-weighted mean of per-archive medians tfm_s1,pooled,0.6101404350202176,5
+P2 excluding CAMELS-BR,median tfm_s1,CAMELS-AUS,0.47698767211278514,560
+P2 excluding CAMELS-BR,median tfm_s1,CAMELS-CL,0.8154851662897178,394
+P2 excluding CAMELS-BR,median tfm_s1,CAMELS-IND,0.5480983532793635,228
+P2 excluding CAMELS-BR,median tfm_s1,CAMELS-US,0.5240490715320666,671
+P2 excluding CAMELS-BR,median tfm_s1,LamaH-CE,0.686081911887155,880
+P2 excluding CAMELS-BR,archive-weighted mean of per-archive medians pers_s1,pooled,0.6010251314143746,5
+P2 excluding CAMELS-BR,median pers_s1,CAMELS-AUS,0.4678301832390987,560
+P2 excluding CAMELS-BR,median pers_s1,CAMELS-CL,0.8308551221038039,394
+P2 excluding CAMELS-BR,median pers_s1,CAMELS-IND,0.5502333925156322,228
+P2 excluding CAMELS-BR,median pers_s1,CAMELS-US,0.4956949924781002,671
+P2 excluding CAMELS-BR,median pers_s1,LamaH-CE,0.6605119667352379,880
+P2 excluding CAMELS-BR,win TFM>pers 7th,CAMELS-AUS,54.285714285714285,560
+P2 excluding CAMELS-BR,win Chr>pers 7th,CAMELS-AUS,53.75,560
+P2 excluding CAMELS-BR,win TFM>AR2 7th,CAMELS-AUS,57.85714285714286,560
+P2 excluding CAMELS-BR,win TFM>pers every-day,CAMELS-AUS,58.214285714285715,560
+P2 excluding CAMELS-BR,win TFM>pers 7th,CAMELS-CL,41.62436548223351,394
+P2 excluding CAMELS-BR,win Chr>pers 7th,CAMELS-CL,54.314720812182735,394
+P2 excluding CAMELS-BR,win TFM>AR2 7th,CAMELS-CL,42.38578680203046,394
+P2 excluding CAMELS-BR,win TFM>pers every-day,CAMELS-CL,43.65482233502538,394
+P2 excluding CAMELS-BR,win TFM>pers 7th,CAMELS-IND,45.614035087719294,228
+P2 excluding CAMELS-BR,win Chr>pers 7th,CAMELS-IND,43.42105263157895,228
+P2 excluding CAMELS-BR,win TFM>AR2 7th,CAMELS-IND,47.368421052631575,228
+P2 excluding CAMELS-BR,win TFM>pers every-day,CAMELS-IND,55.70175438596491,228
+P2 excluding CAMELS-BR,win TFM>pers 7th,CAMELS-US,65.12667660208645,671
+P2 excluding CAMELS-BR,win Chr>pers 7th,CAMELS-US,71.83308494783904,671
+P2 excluding CAMELS-BR,win TFM>AR2 7th,CAMELS-US,50.96870342771982,671
+P2 excluding CAMELS-BR,win TFM>pers every-day,CAMELS-US,61.99701937406855,671
+P2 excluding CAMELS-BR,win TFM>pers 7th,LamaH-CE,38.52272727272727,880
+P2 excluding CAMELS-BR,win Chr>pers 7th,LamaH-CE,46.02272727272727,880
+P2 excluding CAMELS-BR,win TFM>AR2 7th,LamaH-CE,26.931818181818183,880
+P2 excluding CAMELS-BR,win TFM>pers every-day,LamaH-CE,69.20454545454545,880
+P2 excluding CAMELS-BR,screen med_screen (LOAO tau within population),pooled,0.6928852514878092,2719
+P2 excluding CAMELS-BR,screen med_screen (all-basin tau),pooled,0.6969622000449918,2719
+P2 excluding CAMELS-BR,screen med_pers (LOAO tau within population),pooled,0.6764345139033534,2719
+P2 excluding CAMELS-BR,screen med_pers (all-basin tau),pooled,0.6764345139033534,2719
+P2 excluding CAMELS-BR,screen med_tfm (LOAO tau within population),pooled,0.6969622000449918,2719
+P2 excluding CAMELS-BR,screen med_tfm (all-basin tau),pooled,0.6969622000449918,2719
+P2 excluding CAMELS-BR,screen worse_screen (LOAO tau within population),pooled,20.301581463773445,2719
+P2 excluding CAMELS-BR,screen worse_screen (all-basin tau),pooled,19.41890400882677,2719
+P2 excluding CAMELS-BR,screen worse_tfm (LOAO tau within population),pooled,50.533284295696944,2719
+P2 excluding CAMELS-BR,screen worse_tfm (all-basin tau),pooled,50.533284295696944,2719
+P2 excluding CAMELS-BR,screen deploy (LOAO tau within population),pooled,50.34939315924972,2719
+P2 excluding CAMELS-BR,screen deploy (all-basin tau),pooled,49.393159249724164,2719
+P2 excluding CAMELS-BR,screen q1_screen (LOAO tau within population),Q1 pre-window,0.3922207457669047,680
+P2 excluding CAMELS-BR,screen q1_pers (LOAO tau within population),Q1 pre-window,0.2384036343147352,680
+P2 excluding CAMELS-BR,screen q1_tfm (LOAO tau within population),Q1 pre-window,0.3922207457669047,680
+P3 quality-curated CAMELS-BR + others,n,CAMELS-US,671.0,671
+P3 quality-curated CAMELS-BR + others,n,CAMELS-BR,893.0,893
+P3 quality-curated CAMELS-BR + others,n,CAMELS-CL,394.0,394
+P3 quality-curated CAMELS-BR + others,n,CAMELS-AUS,560.0,560
+P3 quality-curated CAMELS-BR + others,n,LamaH-CE,880.0,880
+P3 quality-curated CAMELS-BR + others,n,CAMELS-IND,228.0,228
+P3 quality-curated CAMELS-BR + others,n,pooled,3626.0,3626
+P3 quality-curated CAMELS-BR + others,median NSE TimesFM,pooled,0.7321198774415578,3626
+P3 quality-curated CAMELS-BR + others,median NSE Chronos,pooled,0.7149772639104269,3626
+P3 quality-curated CAMELS-BR + others,median NSE persistence,pooled,0.7256067465734457,3626
+P3 quality-curated CAMELS-BR + others,median NSE AR(2),pooled,0.724989517831433,3626
+P3 quality-curated CAMELS-BR + others,median NSE TimesFM every-day,pooled,0.6539731168299279,3626
+P3 quality-curated CAMELS-BR + others,median NSE persistence every-day,pooled,0.6655215376514284,3626
+P3 quality-curated CAMELS-BR + others,median NSE AR(2) every-day,pooled,0.6554125589164739,3626
+P3 quality-curated CAMELS-BR + others,Spearman rho1 vs NSE_TimesFM seventh-day,pooled,0.8050537711494331,3626
+P3 quality-curated CAMELS-BR + others,Spearman rho1 vs NSE_TimesFM every-day,pooled,0.9463784191551553,3626
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (pop. quartiles),Q1,68.68798235942668,907
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (pop. quartiles),Q2,52.317880794701985,906
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (pop. quartiles),Q3,38.741721854304636,906
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (pop. quartiles),Q4,26.57111356119074,907
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (pop. quartiles),pooled,46.580253723110864,3626
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (pop. quartiles),Q1,66.48291069459758,907
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (pop. quartiles),Q2,48.34437086092716,906
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (pop. quartiles),Q3,47.019867549668874,906
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (pop. quartiles),Q4,67.14443219404632,907
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (pop. quartiles),pooled,57.25317153888583,3626
+P3 quality-curated CAMELS-BR + others,win TFM>AR2 7th (pop. quartiles),Q1,62.40352811466373,907
+P3 quality-curated CAMELS-BR + others,win TFM>AR2 7th (pop. quartiles),Q2,46.35761589403973,906
+P3 quality-curated CAMELS-BR + others,win TFM>AR2 7th (pop. quartiles),Q3,32.22958057395143,906
+P3 quality-curated CAMELS-BR + others,win TFM>AR2 7th (pop. quartiles),Q4,20.39691289966924,907
+P3 quality-curated CAMELS-BR + others,win TFM>AR2 7th (pop. quartiles),pooled,40.34749034749035,3626
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (pop. quartiles),Q1,94.04630650496141,907
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (pop. quartiles),Q2,72.51655629139073,906
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (pop. quartiles),Q3,35.65121412803532,906
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (pop. quartiles),Q4,14.112458654906284,907
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (pop. quartiles),pooled,54.08163265306123,3626
+P3 quality-curated CAMELS-BR + others,win TFM>AR2 every-day (pop. quartiles),Q1,80.59536934950386,907
+P3 quality-curated CAMELS-BR + others,win TFM>AR2 every-day (pop. quartiles),Q2,55.07726269315674,906
+P3 quality-curated CAMELS-BR + others,win TFM>AR2 every-day (pop. quartiles),Q3,36.86534216335541,906
+P3 quality-curated CAMELS-BR + others,win TFM>AR2 every-day (pop. quartiles),Q4,17.089305402425577,907
+P3 quality-curated CAMELS-BR + others,win TFM>AR2 every-day (pop. quartiles),pooled,47.40761169332598,3626
+P3 quality-curated CAMELS-BR + others,median PSS TimesFM (pop. quartiles),Q1,0.18620985912482868,907
+P3 quality-curated CAMELS-BR + others,median PSS Chronos (pop. quartiles),Q1,0.13371259948345882,907
+P3 quality-curated CAMELS-BR + others,median NSE persistence (pop. quartiles),Q1,0.2069852386277719,907
+P3 quality-curated CAMELS-BR + others,median PSS TimesFM (pop. quartiles),Q2,0.011393681831078029,906
+P3 quality-curated CAMELS-BR + others,median PSS Chronos (pop. quartiles),Q2,-0.007052499418131575,906
+P3 quality-curated CAMELS-BR + others,median NSE persistence (pop. quartiles),Q2,0.5946610796623082,906
+P3 quality-curated CAMELS-BR + others,median PSS TimesFM (pop. quartiles),Q3,-0.06459617586911526,906
+P3 quality-curated CAMELS-BR + others,median PSS Chronos (pop. quartiles),Q3,-0.014449534030414934,906
+P3 quality-curated CAMELS-BR + others,median NSE persistence (pop. quartiles),Q3,0.7966064679971815,906
+P3 quality-curated CAMELS-BR + others,median PSS TimesFM (pop. quartiles),Q4,-0.1489225636460212,907
+P3 quality-curated CAMELS-BR + others,median PSS Chronos (pop. quartiles),Q4,0.09757661204538592,907
+P3 quality-curated CAMELS-BR + others,median NSE persistence (pop. quartiles),Q4,0.9466202342986824,907
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (all-basin quartile edges),Q1,67.3507462686567,1072
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (all-basin quartile edges),Q2,49.33741080530071,981
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (all-basin quartile edges),Q3,36.768149882903984,854
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (all-basin quartile edges),Q4,23.504867872044507,719
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (all-basin quartile edges),Q1,92.16417910447761,1072
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (all-basin quartile edges),Q2,63.608562691131496,981
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (all-basin quartile edges),Q3,30.44496487119438,854
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (all-basin quartile edges),Q4,12.378303198887343,719
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers 7th (within-archive quartiles, mean over archives)",Q1,64.86994791271108,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers 7th (within-archive quartiles, min over archives)",Q1,46.464646464646464,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers 7th (within-archive quartiles, max over archives)",Q1,81.54761904761905,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers 7th (within-archive quartiles, mean over archives)",Q2,53.32855669642142,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers 7th (within-archive quartiles, min over archives)",Q2,36.81818181818181,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers 7th (within-archive quartiles, max over archives)",Q2,78.57142857142857,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers 7th (within-archive quartiles, mean over archives)",Q3,44.804128318945835,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers 7th (within-archive quartiles, min over archives)",Q3,33.6322869955157,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers 7th (within-archive quartiles, max over archives)",Q3,65.26946107784431,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers 7th (within-archive quartiles, mean over archives)",Q4,25.911375434327994,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers 7th (within-archive quartiles, min over archives)",Q4,14.798206278026907,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers 7th (within-archive quartiles, max over archives)",Q4,35.11904761904761,6
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-AUS Q1,73.57142857142858,140
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-AUS Q2,62.857142857142854,140
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-AUS Q3,51.42857142857142,140
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-AUS Q4,29.28571428571429,140
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-BR Q1,61.16071428571429,223
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-BR Q2,43.04932735426009,223
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-BR Q3,33.6322869955157,223
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-BR Q4,14.798206278026907,223
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-CL Q1,46.464646464646464,98
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-CL Q2,53.06122448979592,98
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-CL Q3,44.89795918367347,98
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-CL Q4,22.22222222222222,98
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-IND Q1,71.9298245614035,57
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-IND Q2,45.614035087719294,57
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-IND Q3,38.59649122807017,57
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-IND Q4,26.31578947368421,57
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-US Q1,81.54761904761905,167
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-US Q2,78.57142857142857,167
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-US Q3,65.26946107784431,167
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),CAMELS-US Q4,35.11904761904761,167
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),LamaH-CE Q1,54.54545454545454,220
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),LamaH-CE Q2,36.81818181818181,220
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),LamaH-CE Q3,35.0,220
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th (within-archive quartiles),LamaH-CE Q4,27.727272727272727,220
+P3 quality-curated CAMELS-BR + others,"archive-weighted win Chr>pers 7th (within-archive quartiles, mean over archives)",Q1,64.05107623857624,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win Chr>pers 7th (within-archive quartiles, min over archives)",Q1,53.18181818181819,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win Chr>pers 7th (within-archive quartiles, max over archives)",Q1,81.54761904761905,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win Chr>pers 7th (within-archive quartiles, mean over archives)",Q2,50.2005868825384,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win Chr>pers 7th (within-archive quartiles, min over archives)",Q2,35.0,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win Chr>pers 7th (within-archive quartiles, max over archives)",Q2,73.80952380952381,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win Chr>pers 7th (within-archive quartiles, mean over archives)",Q3,51.16934405814718,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win Chr>pers 7th (within-archive quartiles, min over archives)",Q3,31.57894736842105,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win Chr>pers 7th (within-archive quartiles, max over archives)",Q3,62.244897959183675,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win Chr>pers 7th (within-archive quartiles, mean over archives)",Q4,57.055902285722915,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win Chr>pers 7th (within-archive quartiles, min over archives)",Q4,33.33333333333333,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win Chr>pers 7th (within-archive quartiles, max over archives)",Q4,88.78923766816143,6
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-AUS Q1,70.0,140
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-AUS Q2,57.85714285714286,140
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-AUS Q3,46.42857142857143,140
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-AUS Q4,40.714285714285715,140
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-BR Q1,59.375,223
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-BR Q2,47.53363228699551,223
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-BR Q3,61.88340807174888,223
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-BR Q4,88.78923766816143,223
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-CL Q1,53.535353535353536,98
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-CL Q2,44.89795918367347,98
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-CL Q3,62.244897959183675,98
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-CL Q4,56.56565656565656,98
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-IND Q1,66.66666666666666,57
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-IND Q2,42.10526315789473,57
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-IND Q3,31.57894736842105,57
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-IND Q4,33.33333333333333,57
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-US Q1,81.54761904761905,167
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-US Q2,73.80952380952381,167
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-US Q3,59.88023952095808,167
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),CAMELS-US Q4,72.02380952380952,167
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),LamaH-CE Q1,53.18181818181819,220
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),LamaH-CE Q2,35.0,220
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),LamaH-CE Q3,45.0,220
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th (within-archive quartiles),LamaH-CE Q4,50.90909090909091,220
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers every-day (within-archive quartiles, mean over archives)",Q1,91.57264214830003,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers every-day (within-archive quartiles, min over archives)",Q1,79.7979797979798,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers every-day (within-archive quartiles, max over archives)",Q1,99.54545454545455,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers every-day (within-archive quartiles, mean over archives)",Q2,68.39501569718368,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers every-day (within-archive quartiles, min over archives)",Q2,35.874439461883405,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers every-day (within-archive quartiles, max over archives)",Q2,90.47619047619048,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers every-day (within-archive quartiles, mean over archives)",Q3,40.74014650416922,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers every-day (within-archive quartiles, min over archives)",Q3,12.556053811659194,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers every-day (within-archive quartiles, max over archives)",Q3,54.54545454545454,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers every-day (within-archive quartiles, mean over archives)",Q4,14.965840252894772,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers every-day (within-archive quartiles, min over archives)",Q4,5.381165919282512,6
+P3 quality-curated CAMELS-BR + others,"archive-weighted win TFM>pers every-day (within-archive quartiles, max over archives)",Q4,34.090909090909086,6
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-AUS Q1,90.71428571428571,140
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-AUS Q2,77.85714285714286,140
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-AUS Q3,51.42857142857142,140
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-AUS Q4,12.857142857142856,140
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-BR Q1,85.26785714285714,223
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-BR Q2,35.874439461883405,223
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-BR Q3,12.556053811659194,223
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-BR Q4,5.381165919282512,223
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-CL Q1,79.7979797979798,98
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-CL Q2,56.12244897959183,98
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-CL Q3,26.53061224489796,98
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-CL Q4,12.121212121212121,98
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-IND Q1,96.49122807017544,57
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-IND Q2,61.40350877192983,57
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-IND Q3,50.877192982456144,57
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-IND Q4,14.035087719298245,57
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-US Q1,97.61904761904762,167
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-US Q2,90.47619047619048,167
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-US Q3,48.50299401197605,167
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),CAMELS-US Q4,11.30952380952381,167
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),LamaH-CE Q1,99.54545454545455,220
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),LamaH-CE Q2,88.63636363636364,220
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),LamaH-CE Q3,54.54545454545454,220
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day (within-archive quartiles),LamaH-CE Q4,34.090909090909086,220
+P3 quality-curated CAMELS-BR + others,archive-weighted mean of per-archive medians nse_timesfm,pooled,0.7187866345879256,6
+P3 quality-curated CAMELS-BR + others,median nse_timesfm,CAMELS-AUS,0.6068497127447418,560
+P3 quality-curated CAMELS-BR + others,median nse_timesfm,CAMELS-BR,0.8093376361780719,893
+P3 quality-curated CAMELS-BR + others,median nse_timesfm,CAMELS-CL,0.8658653822243862,394
+P3 quality-curated CAMELS-BR + others,median nse_timesfm,CAMELS-IND,0.6466608526726502,228
+P3 quality-curated CAMELS-BR + others,median nse_timesfm,CAMELS-US,0.7068033842246118,671
+P3 quality-curated CAMELS-BR + others,median nse_timesfm,LamaH-CE,0.6772028394830927,880
+P3 quality-curated CAMELS-BR + others,archive-weighted mean of per-archive medians nse_chronos,pooled,0.7001827857493855,6
+P3 quality-curated CAMELS-BR + others,median nse_chronos,CAMELS-AUS,0.5909053763686963,560
+P3 quality-curated CAMELS-BR + others,median nse_chronos,CAMELS-BR,0.8233140042854517,893
+P3 quality-curated CAMELS-BR + others,median nse_chronos,CAMELS-CL,0.8560987046945174,394
+P3 quality-curated CAMELS-BR + others,median nse_chronos,CAMELS-IND,0.594984586154637,228
+P3 quality-curated CAMELS-BR + others,median nse_chronos,CAMELS-US,0.6613471130944167,671
+P3 quality-curated CAMELS-BR + others,median nse_chronos,LamaH-CE,0.674446929898594,880
+P3 quality-curated CAMELS-BR + others,archive-weighted mean of per-archive medians nse_persistence,pooled,0.6903578444816741,6
+P3 quality-curated CAMELS-BR + others,median nse_persistence,CAMELS-AUS,0.5203736592532466,560
+P3 quality-curated CAMELS-BR + others,median nse_persistence,CAMELS-BR,0.8272732254105136,893
+P3 quality-curated CAMELS-BR + others,median nse_persistence,CAMELS-CL,0.8685221216856411,394
+P3 quality-curated CAMELS-BR + others,median nse_persistence,CAMELS-IND,0.63620554249271,228
+P3 quality-curated CAMELS-BR + others,median nse_persistence,CAMELS-US,0.585229436289312,671
+P3 quality-curated CAMELS-BR + others,median nse_persistence,LamaH-CE,0.7045430817586216,880
+P3 quality-curated CAMELS-BR + others,archive-weighted mean of per-archive medians nse_ar2,pooled,0.6937461125821754,6
+P3 quality-curated CAMELS-BR + others,median nse_ar2,CAMELS-AUS,0.49923446697664625,560
+P3 quality-curated CAMELS-BR + others,median nse_ar2,CAMELS-BR,0.8298513039833856,893
+P3 quality-curated CAMELS-BR + others,median nse_ar2,CAMELS-CL,0.8705088134554251,394
+P3 quality-curated CAMELS-BR + others,median nse_ar2,CAMELS-IND,0.6145481347132113,228
+P3 quality-curated CAMELS-BR + others,median nse_ar2,CAMELS-US,0.6456710957398423,671
+P3 quality-curated CAMELS-BR + others,median nse_ar2,LamaH-CE,0.7026628606245422,880
+P3 quality-curated CAMELS-BR + others,archive-weighted mean of per-archive medians tfm_s1,pooled,0.6378344749310128,6
+P3 quality-curated CAMELS-BR + others,median tfm_s1,CAMELS-AUS,0.47698767211278514,560
+P3 quality-curated CAMELS-BR + others,median tfm_s1,CAMELS-BR,0.7763046744849884,893
+P3 quality-curated CAMELS-BR + others,median tfm_s1,CAMELS-CL,0.8154851662897178,394
+P3 quality-curated CAMELS-BR + others,median tfm_s1,CAMELS-IND,0.5480983532793635,228
+P3 quality-curated CAMELS-BR + others,median tfm_s1,CAMELS-US,0.5240490715320666,671
+P3 quality-curated CAMELS-BR + others,median tfm_s1,LamaH-CE,0.686081911887155,880
+P3 quality-curated CAMELS-BR + others,archive-weighted mean of per-archive medians pers_s1,pooled,0.6344482027640476,6
+P3 quality-curated CAMELS-BR + others,median pers_s1,CAMELS-AUS,0.4678301832390987,560
+P3 quality-curated CAMELS-BR + others,median pers_s1,CAMELS-BR,0.8015635595124123,893
+P3 quality-curated CAMELS-BR + others,median pers_s1,CAMELS-CL,0.8308551221038039,394
+P3 quality-curated CAMELS-BR + others,median pers_s1,CAMELS-IND,0.5502333925156322,228
+P3 quality-curated CAMELS-BR + others,median pers_s1,CAMELS-US,0.4956949924781002,671
+P3 quality-curated CAMELS-BR + others,median pers_s1,LamaH-CE,0.6605119667352379,880
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th,CAMELS-AUS,54.285714285714285,560
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th,CAMELS-AUS,53.75,560
+P3 quality-curated CAMELS-BR + others,win TFM>AR2 7th,CAMELS-AUS,57.85714285714286,560
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day,CAMELS-AUS,58.214285714285715,560
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th,CAMELS-BR,38.18589025755879,893
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th,CAMELS-BR,64.38969764837627,893
+P3 quality-curated CAMELS-BR + others,win TFM>AR2 7th,CAMELS-BR,31.914893617021278,893
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day,CAMELS-BR,34.82642777155655,893
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th,CAMELS-CL,41.62436548223351,394
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th,CAMELS-CL,54.314720812182735,394
+P3 quality-curated CAMELS-BR + others,win TFM>AR2 7th,CAMELS-CL,42.38578680203046,394
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day,CAMELS-CL,43.65482233502538,394
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th,CAMELS-IND,45.614035087719294,228
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th,CAMELS-IND,43.42105263157895,228
+P3 quality-curated CAMELS-BR + others,win TFM>AR2 7th,CAMELS-IND,47.368421052631575,228
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day,CAMELS-IND,55.70175438596491,228
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th,CAMELS-US,65.12667660208645,671
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th,CAMELS-US,71.83308494783904,671
+P3 quality-curated CAMELS-BR + others,win TFM>AR2 7th,CAMELS-US,50.96870342771982,671
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day,CAMELS-US,61.99701937406855,671
+P3 quality-curated CAMELS-BR + others,win TFM>pers 7th,LamaH-CE,38.52272727272727,880
+P3 quality-curated CAMELS-BR + others,win Chr>pers 7th,LamaH-CE,46.02272727272727,880
+P3 quality-curated CAMELS-BR + others,win TFM>AR2 7th,LamaH-CE,26.931818181818183,880
+P3 quality-curated CAMELS-BR + others,win TFM>pers every-day,LamaH-CE,69.20454545454545,880
+P3 quality-curated CAMELS-BR + others,screen med_screen (LOAO tau within population),pooled,0.7372363302303203,3612
+P3 quality-curated CAMELS-BR + others,screen med_screen (all-basin tau),pooled,0.7368714689256164,3612
+P3 quality-curated CAMELS-BR + others,screen med_pers (LOAO tau within population),pooled,0.7250774113621192,3612
+P3 quality-curated CAMELS-BR + others,screen med_pers (all-basin tau),pooled,0.7250774113621192,3612
+P3 quality-curated CAMELS-BR + others,screen med_tfm (LOAO tau within population),pooled,0.7324043969882481,3612
+P3 quality-curated CAMELS-BR + others,screen med_tfm (all-basin tau),pooled,0.7324043969882481,3612
+P3 quality-curated CAMELS-BR + others,screen worse_screen (LOAO tau within population),pooled,17.9125138427464,3612
+P3 quality-curated CAMELS-BR + others,screen worse_screen (all-basin tau),pooled,18.660022148394244,3612
+P3 quality-curated CAMELS-BR + others,screen worse_tfm (LOAO tau within population),pooled,53.32225913621262,3612
+P3 quality-curated CAMELS-BR + others,screen worse_tfm (all-basin tau),pooled,53.32225913621262,3612
+P3 quality-curated CAMELS-BR + others,screen deploy (LOAO tau within population),pooled,44.435215946843854,3612
+P3 quality-curated CAMELS-BR + others,screen deploy (all-basin tau),pooled,46.12403100775194,3612
+P3 quality-curated CAMELS-BR + others,screen q1_screen (LOAO tau within population),Q1 pre-window,0.4243581765535145,903
+P3 quality-curated CAMELS-BR + others,screen q1_pers (LOAO tau within population),Q1 pre-window,0.2788443248369292,903
+P3 quality-curated CAMELS-BR + others,screen q1_tfm (LOAO tau within population),Q1 pre-window,0.4243581765535145,903
+P4 contemporary and gap-free,n,CAMELS-US,652.0,652
+P4 contemporary and gap-free,n,CAMELS-BR,997.0,997
+P4 contemporary and gap-free,n,CAMELS-CL,42.0,42
+P4 contemporary and gap-free,n,CAMELS-AUS,378.0,378
+P4 contemporary and gap-free,n,LamaH-CE,774.0,774
+P4 contemporary and gap-free,n,CAMELS-IND,57.0,57
+P4 contemporary and gap-free,n,pooled,2900.0,2900
+P4 contemporary and gap-free,median NSE TimesFM,pooled,0.7237717875396119,2900
+P4 contemporary and gap-free,median NSE Chronos,pooled,0.7093959062637868,2900
+P4 contemporary and gap-free,median NSE persistence,pooled,0.7130149598934836,2900
+P4 contemporary and gap-free,median NSE AR(2),pooled,0.7186657011944778,2900
+P4 contemporary and gap-free,median NSE TimesFM every-day,pooled,0.65046692005018,2900
+P4 contemporary and gap-free,median NSE persistence every-day,pooled,0.6557971687722031,2900
+P4 contemporary and gap-free,median NSE AR(2) every-day,pooled,0.6508474879967328,2900
+P4 contemporary and gap-free,Spearman rho1 vs NSE_TimesFM seventh-day,pooled,0.8392185474490054,2900
+P4 contemporary and gap-free,Spearman rho1 vs NSE_TimesFM every-day,pooled,0.9665035850121119,2900
+P4 contemporary and gap-free,win TFM>pers 7th (pop. quartiles),Q1,70.06896551724138,725
+P4 contemporary and gap-free,win TFM>pers 7th (pop. quartiles),Q2,53.79310344827586,725
+P4 contemporary and gap-free,win TFM>pers 7th (pop. quartiles),Q3,38.48275862068966,725
+P4 contemporary and gap-free,win TFM>pers 7th (pop. quartiles),Q4,26.482758620689655,725
+P4 contemporary and gap-free,win TFM>pers 7th (pop. quartiles),pooled,47.206896551724135,2900
+P4 contemporary and gap-free,win Chr>pers 7th (pop. quartiles),Q1,68.41379310344827,725
+P4 contemporary and gap-free,win Chr>pers 7th (pop. quartiles),Q2,49.79310344827586,725
+P4 contemporary and gap-free,win Chr>pers 7th (pop. quartiles),Q3,50.06896551724138,725
+P4 contemporary and gap-free,win Chr>pers 7th (pop. quartiles),Q4,69.93103448275862,725
+P4 contemporary and gap-free,win Chr>pers 7th (pop. quartiles),pooled,59.55172413793104,2900
+P4 contemporary and gap-free,win TFM>AR2 7th (pop. quartiles),Q1,61.241379310344826,725
+P4 contemporary and gap-free,win TFM>AR2 7th (pop. quartiles),Q2,44.0,725
+P4 contemporary and gap-free,win TFM>AR2 7th (pop. quartiles),Q3,29.517241379310345,725
+P4 contemporary and gap-free,win TFM>AR2 7th (pop. quartiles),Q4,19.034482758620687,725
+P4 contemporary and gap-free,win TFM>AR2 7th (pop. quartiles),pooled,38.44827586206897,2900
+P4 contemporary and gap-free,win TFM>pers every-day (pop. quartiles),Q1,95.86206896551724,725
+P4 contemporary and gap-free,win TFM>pers every-day (pop. quartiles),Q2,76.13793103448275,725
+P4 contemporary and gap-free,win TFM>pers every-day (pop. quartiles),Q3,37.6551724137931,725
+P4 contemporary and gap-free,win TFM>pers every-day (pop. quartiles),Q4,16.0,725
+P4 contemporary and gap-free,win TFM>pers every-day (pop. quartiles),pooled,56.41379310344827,2900
+P4 contemporary and gap-free,win TFM>AR2 every-day (pop. quartiles),Q1,80.27586206896552,725
+P4 contemporary and gap-free,win TFM>AR2 every-day (pop. quartiles),Q2,54.89655172413793,725
+P4 contemporary and gap-free,win TFM>AR2 every-day (pop. quartiles),Q3,36.82758620689655,725
+P4 contemporary and gap-free,win TFM>AR2 every-day (pop. quartiles),Q4,15.724137931034482,725
+P4 contemporary and gap-free,win TFM>AR2 every-day (pop. quartiles),pooled,46.93103448275862,2900
+P4 contemporary and gap-free,median PSS TimesFM (pop. quartiles),Q1,0.2191013207351007,725
+P4 contemporary and gap-free,median PSS Chronos (pop. quartiles),Q1,0.16189279499891474,725
+P4 contemporary and gap-free,median NSE persistence (pop. quartiles),Q1,0.1601868316485377,725
+P4 contemporary and gap-free,median PSS TimesFM (pop. quartiles),Q2,0.021782781565036324,725
+P4 contemporary and gap-free,median PSS Chronos (pop. quartiles),Q2,-0.000179948957532039,725
+P4 contemporary and gap-free,median NSE persistence (pop. quartiles),Q2,0.5787176967257337,725
+P4 contemporary and gap-free,median PSS TimesFM (pop. quartiles),Q3,-0.07248727788354947,725
+P4 contemporary and gap-free,median PSS Chronos (pop. quartiles),Q3,8.000999429835787e-05,725
+P4 contemporary and gap-free,median NSE persistence (pop. quartiles),Q3,0.7960763276860887,725
+P4 contemporary and gap-free,median PSS TimesFM (pop. quartiles),Q4,-0.15768388085336715,725
+P4 contemporary and gap-free,median PSS Chronos (pop. quartiles),Q4,0.11245160631684192,725
+P4 contemporary and gap-free,median NSE persistence (pop. quartiles),Q4,0.9485538875295042,725
+P4 contemporary and gap-free,win TFM>pers 7th (all-basin quartile edges),Q1,67.89709172259508,894
+P4 contemporary and gap-free,win TFM>pers 7th (all-basin quartile edges),Q2,51.91040843214756,759
+P4 contemporary and gap-free,win TFM>pers 7th (all-basin quartile edges),Q3,34.95297805642633,638
+P4 contemporary and gap-free,win TFM>pers 7th (all-basin quartile edges),Q4,23.809523809523807,609
+P4 contemporary and gap-free,win TFM>pers every-day (all-basin quartile edges),Q1,93.95973154362416,894
+P4 contemporary and gap-free,win TFM>pers every-day (all-basin quartile edges),Q2,64.69038208168642,759
+P4 contemporary and gap-free,win TFM>pers every-day (all-basin quartile edges),Q3,34.1692789968652,638
+P4 contemporary and gap-free,win TFM>pers every-day (all-basin quartile edges),Q4,14.285714285714285,609
+P4 contemporary and gap-free,"archive-weighted win TFM>pers 7th (within-archive quartiles, mean over archives)",Q1,70.66648553314066,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers 7th (within-archive quartiles, min over archives)",Q1,50.51546391752577,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers 7th (within-archive quartiles, max over archives)",Q1,81.81818181818183,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers 7th (within-archive quartiles, mean over archives)",Q2,55.25781339742833,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers 7th (within-archive quartiles, min over archives)",Q2,35.751295336787564,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers 7th (within-archive quartiles, max over archives)",Q2,78.52760736196319,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers 7th (within-archive quartiles, mean over archives)",Q3,41.89882310852046,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers 7th (within-archive quartiles, min over archives)",Q3,21.428571428571427,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers 7th (within-archive quartiles, max over archives)",Q3,64.41717791411043,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers 7th (within-archive quartiles, mean over archives)",Q4,30.339531552079848,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers 7th (within-archive quartiles, min over archives)",Q4,14.859437751004014,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers 7th (within-archive quartiles, max over archives)",Q4,54.54545454545454,6
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-AUS Q1,74.73684210526315,94
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-AUS Q2,67.02127659574468,94
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-AUS Q3,57.446808510638306,94
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-AUS Q4,27.368421052631582,94
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-BR Q1,62.0,249
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-BR Q2,47.389558232931726,249
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-BR Q3,34.93975903614458,249
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-BR Q4,14.859437751004014,249
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-CL Q1,81.81818181818183,10
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-CL Q2,60.0,10
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-CL Q3,40.0,10
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-CL Q4,54.54545454545454,10
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-IND Q1,73.33333333333333,14
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-IND Q2,42.857142857142854,14
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-IND Q3,21.428571428571427,14
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-IND Q4,21.428571428571427,14
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-US Q1,81.59509202453987,163
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-US Q2,78.52760736196319,163
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-US Q3,64.41717791411043,163
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),CAMELS-US Q4,34.96932515337423,163
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),LamaH-CE Q1,50.51546391752577,193
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),LamaH-CE Q2,35.751295336787564,193
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),LamaH-CE Q3,33.160621761658035,193
+P4 contemporary and gap-free,win TFM>pers 7th (within-archive quartiles),LamaH-CE Q4,28.865979381443296,193
+P4 contemporary and gap-free,"archive-weighted win Chr>pers 7th (within-archive quartiles, mean over archives)",Q1,66.49111782989729,6
+P4 contemporary and gap-free,"archive-weighted win Chr>pers 7th (within-archive quartiles, min over archives)",Q1,50.0,6
+P4 contemporary and gap-free,"archive-weighted win Chr>pers 7th (within-archive quartiles, max over archives)",Q1,82.20858895705521,6
+P4 contemporary and gap-free,"archive-weighted win Chr>pers 7th (within-archive quartiles, mean over archives)",Q2,54.15775596889577,6
+P4 contemporary and gap-free,"archive-weighted win Chr>pers 7th (within-archive quartiles, min over archives)",Q2,33.160621761658035,6
+P4 contemporary and gap-free,"archive-weighted win Chr>pers 7th (within-archive quartiles, max over archives)",Q2,73.61963190184049,6
+P4 contemporary and gap-free,"archive-weighted win Chr>pers 7th (within-archive quartiles, mean over archives)",Q3,53.00372084000102,6
+P4 contemporary and gap-free,"archive-weighted win Chr>pers 7th (within-archive quartiles, min over archives)",Q3,41.968911917098445,6
+P4 contemporary and gap-free,"archive-weighted win Chr>pers 7th (within-archive quartiles, max over archives)",Q3,66.26506024096386,6
+P4 contemporary and gap-free,"archive-weighted win Chr>pers 7th (within-archive quartiles, mean over archives)",Q4,58.11607464805531,6
+P4 contemporary and gap-free,"archive-weighted win Chr>pers 7th (within-archive quartiles, min over archives)",Q4,14.285714285714285,6
+P4 contemporary and gap-free,"archive-weighted win Chr>pers 7th (within-archive quartiles, max over archives)",Q4,90.9090909090909,6
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-AUS Q1,67.36842105263158,94
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-AUS Q2,65.95744680851064,94
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-AUS Q3,46.808510638297875,94
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-AUS Q4,38.94736842105263,94
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-BR Q1,62.4,249
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-BR Q2,52.208835341365464,249
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-BR Q3,66.26506024096386,249
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-BR Q4,84.73895582329317,249
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-CL Q1,63.63636363636363,10
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-CL Q2,50.0,10
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-CL Q3,60.0,10
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-CL Q4,90.9090909090909,10
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-IND Q1,73.33333333333333,14
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-IND Q2,50.0,14
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-IND Q3,42.857142857142854,14
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-IND Q4,14.285714285714285,14
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-US Q1,82.20858895705521,163
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-US Q2,73.61963190184049,163
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-US Q3,60.122699386503065,163
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),CAMELS-US Q4,72.39263803680981,163
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),LamaH-CE Q1,50.0,193
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),LamaH-CE Q2,33.160621761658035,193
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),LamaH-CE Q3,41.968911917098445,193
+P4 contemporary and gap-free,win Chr>pers 7th (within-archive quartiles),LamaH-CE Q4,47.42268041237113,193
+P4 contemporary and gap-free,"archive-weighted win TFM>pers every-day (within-archive quartiles, mean over archives)",Q1,93.50856253852703,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers every-day (within-archive quartiles, min over archives)",Q1,81.81818181818183,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers every-day (within-archive quartiles, max over archives)",Q1,100.0,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers every-day (within-archive quartiles, mean over archives)",Q2,68.43278491199017,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers every-day (within-archive quartiles, min over archives)",Q2,38.95582329317269,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers every-day (within-archive quartiles, max over archives)",Q2,90.15544041450777,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers every-day (within-archive quartiles, mean over archives)",Q3,41.419235908288684,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers every-day (within-archive quartiles, min over archives)",Q3,21.428571428571427,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers every-day (within-archive quartiles, max over archives)",Q3,60.62176165803109,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers every-day (within-archive quartiles, mean over archives)",Q4,17.973186929058816,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers every-day (within-archive quartiles, min over archives)",Q4,6.827309236947792,6
+P4 contemporary and gap-free,"archive-weighted win TFM>pers every-day (within-archive quartiles, max over archives)",Q4,37.11340206185567,6
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-AUS Q1,89.47368421052632,94
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-AUS Q2,81.91489361702128,94
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-AUS Q3,55.319148936170215,94
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-AUS Q4,12.631578947368421,94
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-BR Q1,91.60000000000001,249
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-BR Q2,38.95582329317269,249
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-BR Q3,23.293172690763054,249
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-BR Q4,6.827309236947792,249
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-CL Q1,81.81818181818183,10
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-CL Q2,60.0,10
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-CL Q3,40.0,10
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-CL Q4,18.181818181818183,10
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-IND Q1,100.0,14
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-IND Q2,50.0,14
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-IND Q3,21.428571428571427,14
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-IND Q4,21.428571428571427,14
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-US Q1,98.15950920245399,163
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-US Q2,89.57055214723927,163
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-US Q3,47.85276073619632,163
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),CAMELS-US Q4,11.65644171779141,163
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),LamaH-CE Q1,100.0,193
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),LamaH-CE Q2,90.15544041450777,193
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),LamaH-CE Q3,60.62176165803109,193
+P4 contemporary and gap-free,win TFM>pers every-day (within-archive quartiles),LamaH-CE Q4,37.11340206185567,193
+P4 contemporary and gap-free,archive-weighted mean of per-archive medians nse_timesfm,pooled,0.7052284058106286,6
+P4 contemporary and gap-free,median nse_timesfm,CAMELS-AUS,0.5896367644777856,378
+P4 contemporary and gap-free,median nse_timesfm,CAMELS-BR,0.8089370834369848,997
+P4 contemporary and gap-free,median nse_timesfm,CAMELS-CL,0.8540617439142228,42
+P4 contemporary and gap-free,median nse_timesfm,CAMELS-IND,0.5968725590255748,57
+P4 contemporary and gap-free,median nse_timesfm,CAMELS-US,0.7102480911010692,652
+P4 contemporary and gap-free,median nse_timesfm,LamaH-CE,0.6716141929081343,774
+P4 contemporary and gap-free,archive-weighted mean of per-archive medians nse_chronos,pooled,0.6871924111485924,6
+P4 contemporary and gap-free,median nse_chronos,CAMELS-AUS,0.5839552441086107,378
+P4 contemporary and gap-free,median nse_chronos,CAMELS-BR,0.8195151485536685,997
+P4 contemporary and gap-free,median nse_chronos,CAMELS-CL,0.8168901033372213,42
+P4 contemporary and gap-free,median nse_chronos,CAMELS-IND,0.5661803784611477,57
+P4 contemporary and gap-free,median nse_chronos,CAMELS-US,0.667619555304146,652
+P4 contemporary and gap-free,median nse_chronos,LamaH-CE,0.6689940371267598,774
+P4 contemporary and gap-free,archive-weighted mean of per-archive medians nse_persistence,pooled,0.6605771255725634,6
+P4 contemporary and gap-free,median nse_persistence,CAMELS-AUS,0.5023634406353462,378
+P4 contemporary and gap-free,median nse_persistence,CAMELS-BR,0.8157812206892299,997
+P4 contemporary and gap-free,median nse_persistence,CAMELS-CL,0.8049559846489243,42
+P4 contemporary and gap-free,median nse_persistence,CAMELS-IND,0.5417813412667916,57
+P4 contemporary and gap-free,median nse_persistence,CAMELS-US,0.5952336755807108,652
+P4 contemporary and gap-free,median nse_persistence,LamaH-CE,0.703347090614378,774
+P4 contemporary and gap-free,archive-weighted mean of per-archive medians nse_ar2,pooled,0.6688479525614262,6
+P4 contemporary and gap-free,median nse_ar2,CAMELS-AUS,0.4448814994697017,378
+P4 contemporary and gap-free,median nse_ar2,CAMELS-BR,0.823900295175817,997
+P4 contemporary and gap-free,median nse_ar2,CAMELS-CL,0.813123898735362,42
+P4 contemporary and gap-free,median nse_ar2,CAMELS-IND,0.5748060268896102,57
+P4 contemporary and gap-free,median nse_ar2,CAMELS-US,0.6578094755736466,652
+P4 contemporary and gap-free,median nse_ar2,LamaH-CE,0.6985665195244196,774
+P4 contemporary and gap-free,archive-weighted mean of per-archive medians tfm_s1,pooled,0.6382807231763853,6
+P4 contemporary and gap-free,median tfm_s1,CAMELS-AUS,0.4650409491047268,378
+P4 contemporary and gap-free,median tfm_s1,CAMELS-BR,0.7739613265198025,997
+P4 contemporary and gap-free,median tfm_s1,CAMELS-CL,0.816738326170511,42
+P4 contemporary and gap-free,median tfm_s1,CAMELS-IND,0.5623845210373926,57
+P4 contemporary and gap-free,median tfm_s1,CAMELS-US,0.5266493970101064,652
+P4 contemporary and gap-free,median tfm_s1,LamaH-CE,0.6849098192157723,774
+P4 contemporary and gap-free,archive-weighted mean of per-archive medians pers_s1,pooled,0.6338212287739315,6
+P4 contemporary and gap-free,median pers_s1,CAMELS-AUS,0.4592011255308759,378
+P4 contemporary and gap-free,median pers_s1,CAMELS-BR,0.7900930652614175,997
+P4 contemporary and gap-free,median pers_s1,CAMELS-CL,0.807910976424721,42
+P4 contemporary and gap-free,median pers_s1,CAMELS-IND,0.5886910115541938,57
+P4 contemporary and gap-free,median pers_s1,CAMELS-US,0.5024570633919905,652
+P4 contemporary and gap-free,median pers_s1,LamaH-CE,0.6545741304803907,774
+P4 contemporary and gap-free,win TFM>pers 7th,CAMELS-AUS,56.613756613756614,378
+P4 contemporary and gap-free,win Chr>pers 7th,CAMELS-AUS,54.761904761904766,378
+P4 contemporary and gap-free,win TFM>AR2 7th,CAMELS-AUS,58.730158730158735,378
+P4 contemporary and gap-free,win TFM>pers every-day,CAMELS-AUS,59.78835978835979,378
+P4 contemporary and gap-free,win TFM>pers 7th,CAMELS-BR,39.81945837512538,997
+P4 contemporary and gap-free,win Chr>pers 7th,CAMELS-BR,66.39919759277834,997
+P4 contemporary and gap-free,win TFM>AR2 7th,CAMELS-BR,31.19358074222668,997
+P4 contemporary and gap-free,win TFM>pers every-day,CAMELS-BR,40.220661985957875,997
+P4 contemporary and gap-free,win TFM>pers 7th,CAMELS-CL,59.523809523809526,42
+P4 contemporary and gap-free,win Chr>pers 7th,CAMELS-CL,66.66666666666666,42
+P4 contemporary and gap-free,win TFM>AR2 7th,CAMELS-CL,45.23809523809524,42
+P4 contemporary and gap-free,win TFM>pers every-day,CAMELS-CL,50.0,42
+P4 contemporary and gap-free,win TFM>pers 7th,CAMELS-IND,40.35087719298245,57
+P4 contemporary and gap-free,win Chr>pers 7th,CAMELS-IND,45.614035087719294,57
+P4 contemporary and gap-free,win TFM>AR2 7th,CAMELS-IND,36.84210526315789,57
+P4 contemporary and gap-free,win TFM>pers every-day,CAMELS-IND,49.122807017543856,57
+P4 contemporary and gap-free,win TFM>pers 7th,CAMELS-US,64.87730061349694,652
+P4 contemporary and gap-free,win Chr>pers 7th,CAMELS-US,72.08588957055214,652
+P4 contemporary and gap-free,win TFM>AR2 7th,CAMELS-US,51.07361963190185,652
+P4 contemporary and gap-free,win TFM>pers every-day,CAMELS-US,61.809815950920246,652
+P4 contemporary and gap-free,win TFM>pers 7th,LamaH-CE,37.08010335917313,774
+P4 contemporary and gap-free,win Chr>pers 7th,LamaH-CE,43.15245478036176,774
+P4 contemporary and gap-free,win TFM>AR2 7th,LamaH-CE,27.002583979328165,774
+P4 contemporary and gap-free,win TFM>pers every-day,LamaH-CE,71.9638242894057,774
+P4 contemporary and gap-free,screen med_screen (LOAO tau within population),pooled,0.72532251193333,2894
+P4 contemporary and gap-free,screen med_screen (all-basin tau),pooled,0.7277803984165413,2894
+P4 contemporary and gap-free,screen med_pers (LOAO tau within population),pooled,0.7132271042464773,2894
+P4 contemporary and gap-free,screen med_pers (all-basin tau),pooled,0.7132271042464773,2894
+P4 contemporary and gap-free,screen med_tfm (LOAO tau within population),pooled,0.7243325273066108,2894
+P4 contemporary and gap-free,screen med_tfm (all-basin tau),pooled,0.7243325273066108,2894
+P4 contemporary and gap-free,screen worse_screen (LOAO tau within population),pooled,17.89910158949551,2894
+P4 contemporary and gap-free,screen worse_screen (all-basin tau),pooled,18.76295784381479,2894
+P4 contemporary and gap-free,screen worse_tfm (LOAO tau within population),pooled,52.764340013821695,2894
+P4 contemporary and gap-free,screen worse_tfm (all-basin tau),pooled,52.764340013821695,2894
+P4 contemporary and gap-free,screen deploy (LOAO tau within population),pooled,44.574982722874914,2894
+P4 contemporary and gap-free,screen deploy (all-basin tau),pooled,47.442985487214926,2894
+P4 contemporary and gap-free,screen q1_screen (LOAO tau within population),Q1 pre-window,0.40495683983848224,724
+P4 contemporary and gap-free,screen q1_pers (LOAO tau within population),Q1 pre-window,0.2398270094093055,724
+P4 contemporary and gap-free,screen q1_tfm (LOAO tau within population),Q1 pre-window,0.40495683983848224,724
+P1 all basins,TFM>AR2 seventh-day complete-case all,pooled,37.82919774699345,6569
+P1 all basins,TFM>AR2 seventh-day paper join (003303A dropped),pooled,37.83495736906212,6568
+P1 all basins,TFM>AR2 seventh-day 003303A counted as loss,pooled,37.82919774699345,6569
+P1 all basins,TFM>AR2 seventh-day complete-case all,Q1,62.44674376141205,1643
+P1 all basins,TFM>AR2 seventh-day paper join (003303A dropped),Q1,62.44674376141205,1643
+P1 all basins,TFM>AR2 seventh-day 003303A counted as loss,Q1,62.44674376141205,1643
+P1 all basins,TFM>AR2 seventh-day complete-case all,Q2,44.214372716199755,1642
+P1 all basins,TFM>AR2 seventh-day paper join (003303A dropped),Q2,44.24131627056673,1641
+P1 all basins,TFM>AR2 seventh-day 003303A counted as loss,Q2,44.214372716199755,1642
+P1 all basins,TFM>AR2 seventh-day complete-case all,Q3,29.90255785627284,1642
+P1 all basins,TFM>AR2 seventh-day paper join (003303A dropped),Q3,29.90255785627284,1642
+P1 all basins,TFM>AR2 seventh-day 003303A counted as loss,Q3,29.90255785627284,1642
+P1 all basins,TFM>AR2 seventh-day complete-case all,Q4,14.738124238733253,1642
+P1 all basins,TFM>AR2 seventh-day paper join (003303A dropped),Q4,14.738124238733253,1642
+P1 all basins,TFM>AR2 seventh-day 003303A counted as loss,Q4,14.738124238733253,1642
+P1 all basins,TFM>AR2 seventh-day complete-case all,CAMELS-US,50.96870342771982,671
+P1 all basins,TFM>AR2 seventh-day paper join (003303A dropped),CAMELS-US,50.96870342771982,671
+P1 all basins,TFM>AR2 seventh-day 003303A counted as loss,CAMELS-US,50.96870342771982,671
+P1 all basins,TFM>AR2 seventh-day complete-case all,CAMELS-BR,34.07194994786236,3836
+P1 all basins,TFM>AR2 seventh-day paper join (003303A dropped),CAMELS-BR,34.07194994786236,3836
+P1 all basins,TFM>AR2 seventh-day 003303A counted as loss,CAMELS-BR,34.07194994786236,3836
+P1 all basins,TFM>AR2 seventh-day complete-case all,CAMELS-CL,42.38578680203046,394
+P1 all basins,TFM>AR2 seventh-day paper join (003303A dropped),CAMELS-CL,42.38578680203046,394
+P1 all basins,TFM>AR2 seventh-day 003303A counted as loss,CAMELS-CL,42.38578680203046,394
+P1 all basins,TFM>AR2 seventh-day complete-case all,CAMELS-AUS,57.85714285714286,560
+P1 all basins,TFM>AR2 seventh-day paper join (003303A dropped),CAMELS-AUS,57.960644007155636,559
+P1 all basins,TFM>AR2 seventh-day 003303A counted as loss,CAMELS-AUS,57.85714285714286,560
+P1 all basins,TFM>AR2 seventh-day complete-case all,LamaH-CE,26.931818181818183,880
+P1 all basins,TFM>AR2 seventh-day paper join (003303A dropped),LamaH-CE,26.931818181818183,880
+P1 all basins,TFM>AR2 seventh-day 003303A counted as loss,LamaH-CE,26.931818181818183,880
+P1 all basins,TFM>AR2 seventh-day complete-case all,CAMELS-IND,47.368421052631575,228
+P1 all basins,TFM>AR2 seventh-day paper join (003303A dropped),CAMELS-IND,47.368421052631575,228
+P1 all basins,TFM>AR2 seventh-day 003303A counted as loss,CAMELS-IND,47.368421052631575,228
+P1 all basins,TFM>AR2 every-day complete-case all,pooled,40.691124980971225,6569
+P1 all basins,TFM>AR2 every-day paper join (003303A dropped),pooled,40.68209500609014,6568
+P1 all basins,TFM>AR2 every-day 003303A counted as loss,pooled,40.67590196376922,6569
+P1 all basins,TFM>AR2 every-day complete-case all,Q1,76.32379793061473,1643
+P1 all basins,TFM>AR2 every-day paper join (003303A dropped),Q1,76.32379793061473,1643
+P1 all basins,TFM>AR2 every-day 003303A counted as loss,Q1,76.32379793061473,1643
+P1 all basins,TFM>AR2 every-day complete-case all,Q2,47.442143727162,1642
+P1 all basins,TFM>AR2 every-day paper join (003303A dropped),Q2,47.41011578305911,1641
+P1 all basins,TFM>AR2 every-day 003303A counted as loss,Q2,47.38124238733252,1642
+P1 all basins,TFM>AR2 every-day complete-case all,Q3,28.440925700365412,1642
+P1 all basins,TFM>AR2 every-day paper join (003303A dropped),Q3,28.440925700365412,1642
+P1 all basins,TFM>AR2 every-day 003303A counted as loss,Q3,28.440925700365412,1642
+P1 all basins,TFM>AR2 every-day complete-case all,Q4,10.53593179049939,1642
+P1 all basins,TFM>AR2 every-day paper join (003303A dropped),Q4,10.53593179049939,1642
+P1 all basins,TFM>AR2 every-day 003303A counted as loss,Q4,10.53593179049939,1642
+P1 all basins,TFM>AR2 every-day complete-case all,CAMELS-US,52.459016393442624,671
+P1 all basins,TFM>AR2 every-day paper join (003303A dropped),CAMELS-US,52.459016393442624,671
+P1 all basins,TFM>AR2 every-day 003303A counted as loss,CAMELS-US,52.459016393442624,671
+P1 all basins,TFM>AR2 every-day complete-case all,CAMELS-BR,31.49113660062565,3836
+P1 all basins,TFM>AR2 every-day paper join (003303A dropped),CAMELS-BR,31.49113660062565,3836
+P1 all basins,TFM>AR2 every-day 003303A counted as loss,CAMELS-BR,31.49113660062565,3836
+P1 all basins,TFM>AR2 every-day complete-case all,CAMELS-CL,44.41624365482234,394
+P1 all basins,TFM>AR2 every-day paper join (003303A dropped),CAMELS-CL,44.41624365482234,394
+P1 all basins,TFM>AR2 every-day 003303A counted as loss,CAMELS-CL,44.41624365482234,394
+P1 all basins,TFM>AR2 every-day complete-case all,CAMELS-AUS,66.60714285714285,560
+P1 all basins,TFM>AR2 every-day paper join (003303A dropped),CAMELS-AUS,66.54740608228981,559
+P1 all basins,TFM>AR2 every-day 003303A counted as loss,CAMELS-AUS,66.42857142857143,560
+P1 all basins,TFM>AR2 every-day complete-case all,LamaH-CE,49.09090909090909,880
+P1 all basins,TFM>AR2 every-day paper join (003303A dropped),LamaH-CE,49.09090909090909,880
+P1 all basins,TFM>AR2 every-day 003303A counted as loss,LamaH-CE,49.09090909090909,880
+P1 all basins,TFM>AR2 every-day complete-case all,CAMELS-IND,58.333333333333336,228
+P1 all basins,TFM>AR2 every-day paper join (003303A dropped),CAMELS-IND,58.333333333333336,228
+P1 all basins,TFM>AR2 every-day 003303A counted as loss,CAMELS-IND,58.333333333333336,228

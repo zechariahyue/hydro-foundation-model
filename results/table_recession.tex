@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Recession-extrapolation references, every day scored (6,569 basins, identical targets). R1: exponential recession $\hat Q_{t+1}=Q_t e^{-k}$ with $k$ the median recession constant of the 512-observation context; R2: nonlinear storage--discharge $dQ/dt=-aQ^b$ fitted to the context's falling days (R1 where the fit is degenerate); R3: R1 if the last context day was falling, otherwise persistence. R1 and R2 can never forecast a rise. Median NSE per pooled $\rho_1$ quartile (Q1 = flashiest) and the share of basins in which the first forecaster has the higher NSE.}
+\label{tab:recession}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrcccccccccc}
+\toprule
+ & & \multicolumn{6}{c}{Median NSE} & \multicolumn{4}{c}{Win rate (\%)} \\
+\cmidrule(lr){3-8}\cmidrule(lr){9-12}
+Quartile & $n$ & TFM & Pers. & AR(2) & R1 & R2 & R3 & TFM$>$R1 & TFM$>$R2 & TFM$>$R3 & R3$>$Pers. \\
+\midrule
+Q1 & 1,643 & 0.335 & 0.197 & 0.262 & 0.269 & 0.301 & 0.209 & 81.6 & 65.1 & 90.1 & 76.1 \\
+Q2 & 1,642 & 0.611 & 0.605 & 0.612 & 0.617 & 0.610 & 0.609 & 46.0 & 51.8 & 54.1 & 79.9 \\
+Q3 & 1,642 & 0.804 & 0.818 & 0.822 & 0.816 & 0.802 & 0.823 & 33.8 & 49.0 & 25.7 & 77.6 \\
+Q4 & 1,642 & 0.951 & 0.959 & 0.963 & 0.954 & 0.950 & 0.961 & 32.6 & 45.2 & 7.1 & 84.9 \\
+All & 6,569 & 0.715 & 0.726 & 0.722 & 0.730 & 0.712 & 0.732 & 48.5 & 52.8 & 44.3 & 79.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

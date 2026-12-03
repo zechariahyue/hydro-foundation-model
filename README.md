@@ -46,7 +46,9 @@ whether a pre-trained model adds skill?**
    omits most of the window's largest floods) but sharpens the partition to 92 / 62 / 28 / 10 %; the
    one archive whose TimesFM-vs-persistence ordering depends on the days sampled is LamaH-CE. A
    spatial block bootstrap (whole 2–10° cells resampled; `SPATIAL_BLOCK_BOOTSTRAP.txt`) widens the
-   intervals on these statistics by up to three times without moving any conclusion.
+   intervals on these statistics by up to three times without moving any conclusion. A calendar-synchronised day-block bootstrap (one block draw per archive, so
+   gauges sharing storms move together; optionally joined with 10° cells; `REVIEW4_JOINT_BOOTSTRAP.txt`) gives
+   the day-sampling ranges that an independent-per-basin day bootstrap cannot.
 3. **The two large models are near-equal.** TimesFM has the higher median in five archives and
    Chronos in CAMELS-BR; the paired difference is significant only in CAMELS-US (TimesFM) and
    CAMELS-BR (Chronos). PatchTST has no skill anywhere.
@@ -87,6 +89,7 @@ models/
   run_few_shot_lora.py       SUPERSEDED: its training step passed raw discharge values as token ids; results not used
   run_lstm_rainfall_reference.py  LSTMs with/without forcings on the rainfall-test days (the measured ceiling)
   run_few_shot_multivariate.py, run_attribute_ablation.py, train_baselines.py, baselines.py
+  review4_scale_check.py     scale-equivariance f(cQ) = c f(Q) of the TimesFM / Chronos pipelines at four unit factors
 analysis/
   build_basin_attributes.py  flow signatures (scale-invariant) + archive attributes -> results/basin_attributes.csv
   hydrological_controls.py   Spearman / importance / memory-quartile analysis
@@ -94,7 +97,14 @@ analysis/
   archive_level_controls.py  archive-level replication and the CAMELS-CL analysis
   ar_baseline_analysis.py    TimesFM / Chronos vs fitted AR(2) by memory quartile
   rainfall_ceiling_test_v2.py, rainfall_ceiling_chronos.py, figure_rainfall_ceiling.py
+  review4_recession_baseline.py  context-fitted recession references R1/R2/R3 vs TimesFM, every day; dry/recession-day MAE ratios
+  review4_rain_ablation.py   matched rainfall corrections (context / +history / +forecast-day P / both), block-shuffled nulls, rain-day frequency
+  review4_lead_references.py direct AR(2)_h, day-of-year climatology, anomaly persistence and a pers/clim blend at leads 1/3/7 on the lead-time targets
   normalise_tail_rmse.py, physical_diagnostics.py, br_quality_subset_check.py, sensitivity_analysis.py
+  review4_populations.py     four-population robustness (all / excl. BR / curated BR / contemporary gap-free), archive-weighted estimates, thresholded wins, complete-case AR(2)
+  review4_joint_bootstrap.py calendar-synchronised day-block bootstrap per archive (+ 10-deg cells): win-rate, median dNSE, pooled PSS ranges
+  review4_prospective_predictors.py  seven first-512-day predictors (rho_1, persistence / AR(2) NSE, increment CV, lag-30, recession) of the every-day TimesFM-persistence gap; LOAO joint models; partial correlations
+  review4_policies.py        selection policies with regret (incl. historical best / historical screen) and the continuous w(rho_1) and fixed-weight TimesFM/persistence blends, every-day and seventh-day
   figure_hydrological_controls.py, figure_zero_shot_overview.py, regenerate_l5s7_figures.py,
   figure_benchmark_design.py, build_real_basin_map.py
 evaluation/
@@ -167,11 +177,18 @@ python analysis/lead_time_test.py && python analysis/bias_correction_test.py && 
 python analysis/spatial_block_bootstrap.py && python analysis/descriptor_model_and_policy.py
 python models/run_timesfm_stride1.py && python analysis/stride1_check.py     # every-day re-score (GPU, ~11 min)
 python analysis/day_block_bootstrap.py    # day-sampling uncertainty (block bootstrap over days) + BH-corrected sign tests
+python analysis/review4_joint_bootstrap.py   # calendar-SYNCHRONISED day blocks per archive (+ 10-deg cells): win-rate, median dNSE and pooled PSS ranges
 python analysis/weekday_check.py          # the seventh-day offsets are weekdays: shared-date sampling, not a weekly cycle
+python analysis/review4_rain_ablation.py  # rainfall-correction ablation on the 1,230 precipitation basins (CPU, minutes)
+python analysis/lead_time_test.py --store && python analysis/review4_lead_references.py   # climatology / direct-AR references at leads 1/3/7 (store = GPU ~5 min; refs CPU ~10 min; needs the raw CAMELS-BR zip for its dates)
 python analysis/verify_camels_br.py       # CAMELS-BR processed series == raw ANA files row for row; recovers their dates (needs the raw zip)
 python analysis/gap_free_subset.py        # headline statistics on the 3,405 basins with calendar-complete contexts
+python analysis/review4_populations.py    # four-population robustness table, archive-weighted estimates, thresholded wins, complete-case AR(2) (CSV inputs only)
 python models/run_context_sweep.py        # TimesFM context 90/180/365/512 d on identical targets, all archives (GPU)
 python models/run_chronos_stride1_subset.py && python analysis/chronos_stride1_subset_check.py   # Chronos every day, 600-basin stratified subset (GPU, ~7 h)
+python analysis/review4_recession_baseline.py   # exponential / nonlinear recession and hybrid references on identical every-day targets (CPU)
+python models/review4_scale_check.py           # f(cQ) = c f(Q) check of both pipelines, 10 (TimesFM) / 3 (Chronos) basins per archive (GPU, minutes)
+python analysis/review4_prospective_predictors.py && python analysis/review4_policies.py   # prospective predictors beyond rho_1; policies with regret + continuous blend (CPU, minutes; needs the stride-1 npz)
 python models/run_attribute_ablation.py
 python analysis/physical_diagnostics.py && python analysis/normalise_tail_rmse.py
 python evaluation/assemble_table4_l5s7.py

@@ -1,0 +1,75 @@
+REVIEW4 RAIN ABLATION -- 1230 basins ({'CAMELS-AUS': 560, 'CAMELS-US': 670}), every-day TimesFM points,
+fit on first half / scored on second half (median test n = 657 days); medians of per-basin values.
+Quartiles = rho_1 quartiles of this subset (Q1 flashiest); cut points [0.585, 0.737, 0.877].
+
+(1) HELD-OUT REDUCTION OF MEAN SQUARED RESIDUAL (%), relative to the raw TimesFM residual
+bin            n   rho1 |  M0 ctx M1 +hist  M2 +Pt  M3 both |  M2-M0  M3-M1  M1-M0  M3-M0 | M3shuf  M3blk M2shuf  M2blk
+Q1           308  0.468 |    -2.2     -1.4     6.5      9.2 |   10.8    9.6    0.2   13.2 |   -1.4   -1.6   -2.6   -2.2
+Q2           307  0.667 |     3.1      5.8    18.2     22.9 |   14.8    9.7    0.7   18.6 |    5.6    5.7    2.9    2.9
+Q3           307  0.803 |     6.9      9.5    21.8     26.2 |   11.7    7.8    0.4   17.1 |    9.4    9.4    6.8    6.9
+Q4           308  0.953 |     6.4     10.5    13.5     16.2 |    1.9    0.9    0.5    3.7 |   10.5   10.4    6.4    6.5
+ALL         1230  0.737 |     2.8      4.5    15.7     18.0 |    7.6    5.3    0.4   12.4 |    4.4    4.5    2.6    2.6
+CAMELS-AUS   560  0.719 |     1.7      9.0    10.1     14.8 |    3.8    1.6    5.0   10.1 |    8.9    9.0    1.6    1.7
+CAMELS-US    670  0.759 |     3.4      2.3    21.9     22.0 |   13.1   12.6   -0.8   14.7 |    2.1    1.9    3.1    3.2
+Null increments (P_t replaced): M3null-M1 shuf / blk ; M2null-M0 shuf / blk
+Q1           308 |   -0.0   -0.0 ;   -0.0   -0.0
+Q2           307 |   -0.0   -0.0 ;   -0.0    0.0
+Q3           307 |   -0.0   -0.0 ;   -0.0   -0.0
+Q4           308 |   -0.0   -0.0 ;   -0.0   -0.0
+ALL         1230 |   -0.0   -0.0 ;   -0.0   -0.0
+CAMELS-AUS   560 |   -0.0   -0.0 ;   -0.0   -0.0
+CAMELS-US    670 |   -0.0   -0.0 ;   -0.0   -0.0
+Share of basins where the increment exceeds its block-shuffled null (M3-M1 > M3blk-M1):
+Q1           308 |  78.6 %
+Q2           307 |  81.4 %
+Q3           307 |  83.4 %
+Q4           308 |  75.6 %
+ALL         1230 |  79.8 %
+CAMELS-AUS   560 |  76.6 %
+CAMELS-US    670 |  82.4 %
+
+(1b) HELD-OUT VARIANCE reduction (%) for comparison with the MSE reduction (same fits)
+bin            n |      M0      M1      M2      M3 | bias share of raw test MSE (mean^2/MSE)
+Q1           308 |    -3.4    -2.2     5.7     8.2 |    1.4 %
+Q2           307 |     0.8     3.9    16.3    20.8 |    2.3 %
+Q3           307 |     4.2     6.8    19.9    24.3 |    2.9 %
+Q4           308 |     5.0     8.5    11.6    15.6 |    3.0 %
+ALL         1230 |     0.6     2.7    14.3    17.0 |    2.4 %
+CAMELS-AUS   560 |     0.0     7.7     8.8    14.2 |    1.9 %
+CAMELS-US    670 |     1.0    -0.1    20.0    19.5 |    2.9 %
+
+(2) RAIN-DAY FREQUENCY AND CONDITIONAL ERROR (P>1 mm rain day, P<=0.1 mm dry day)
+bin            n | days wet    dry    mid | SSE share on rain days TFM/pers/AR2 | conc. factor TFM/pers/AR2 | MSE per rain day TFM/pers/AR2 | MSE per dry day TFM/pers/AR2 (per mean flow^2)
+Q1           308 |    25.4%   64.1%    5.4% |   97.0/  81.2/  89.0 % | 3.66/2.86/2.99 | 57.5701/59.7638/74.7432 | 0.43493/3.14152/1.62397
+Q2           307 |    30.4%   57.5%    9.1% |   95.8/  81.3/  88.7 % | 2.97/2.50/2.59 | 12.5105/11.2101/12.2176 | 0.14241/0.59641/0.41673
+Q3           307 |    32.4%   56.2%    6.7% |   93.9/  81.2/  86.6 % | 2.56/2.28/2.30 | 4.6075/3.7355/3.8556 | 0.09376/0.30260/0.18298
+Q4           308 |    30.7%   62.5%    6.8% |   64.2/  63.9/  66.0 % | 2.01/2.00/2.05 | 0.5510/0.4507/0.4094 | 0.07270/0.07313/0.05771
+ALL         1230 |    29.7%   60.4%    6.7% |   93.8/  77.3/  84.6 % | 2.80/2.41/2.48 | 6.3125/6.0196/6.3528 | 0.13871/0.42373/0.28786
+CAMELS-AUS   560 |    28.6%   54.9%   16.4% |   93.6/  78.2/  84.3 % | 2.98/2.51/2.54 | 17.0686/14.9213/17.0917 | 0.19952/0.57004/0.42430
+CAMELS-US    670 |    31.0%   65.7%    3.3% |   94.2/  76.4/  85.1 % | 2.63/2.31/2.44 | 3.1769/3.0438/3.0582 | 0.09763/0.30671/0.22027
+Rain-day / dry-day MSE ratio (median of per-basin ratios) TFM/pers/AR2:
+Q1           308 |  119.3 /   14.9 /   26.9
+Q2           307 |   67.7 /   14.8 /   23.4
+Q3           307 |   45.3 /   11.4 /   18.6
+Q4           308 |    5.5 /    4.2 /    5.2
+ALL         1230 |   46.9 /   10.6 /   16.8
+CAMELS-AUS   560 |   64.8 /   15.2 /   25.8
+CAMELS-US    670 |   34.7 /    8.1 /   12.8
+TimesFM / persistence MSE on rain days | dry days (median of per-basin ratios):
+Q1           308 |  0.94 |  0.15
+Q2           307 |  1.02 |  0.25
+Q3           307 |  1.11 |  0.42
+Q4           308 |  1.23 |  1.05
+ALL         1230 |  1.08 |  0.37
+CAMELS-AUS   560 |  1.11 |  0.34
+CAMELS-US    670 |  1.04 |  0.40
+
+(3) MEMORY vs RECOVERABLE RAINFALL VALUE: Spearman(rho_1, increment), n
+  M3-M1 (P_t given history) : pooled -0.208 (p=1.8e-13, n=1230); CAMELS-AUS -0.126 (p=2.7e-03, n=560); CAMELS-US -0.336 (p=4.1e-19, n=670)
+  M2-M0 (P_t alone)         : pooled -0.225 (p=1.3e-15, n=1230); CAMELS-AUS -0.111 (p=8.5e-03, n=560); CAMELS-US -0.334 (p=5.9e-19, n=670)
+  M1-M0 (history alone)     : pooled +0.007 (p=8.0e-01, n=1230); CAMELS-AUS +0.078 (p=6.6e-02, n=560); CAMELS-US +0.005 (p=9.1e-01, n=670)
+  M3-M0 (both)              : pooled -0.168 (p=2.9e-09, n=1230); CAMELS-AUS +0.013 (p=7.6e-01, n=560); CAMELS-US -0.300 (p=2.2e-15, n=670)
+  M3 total                  : pooled +0.077 (p=6.8e-03, n=1230); CAMELS-AUS +0.230 (p=3.6e-08, n=560); CAMELS-US -0.049 (p=2.1e-01, n=670)
+Quartile medians of M3-M1 / M2-M0 (%), by archive:
+  CAMELS-AUS Q1: 1.3/3.4 (n=144) Q2: 3.8/6.4 (n=160) Q3: 2.3/5.8 (n=139) Q4: 0.4/1.9 (n=117)
+  CAMELS-US  Q1: 18.2/18.5 (n=164) Q2: 23.2/23.9 (n=147) Q3: 15.9/16.6 (n=168) Q4: 2.1/2.0 (n=191)

@@ -1,0 +1,97 @@
+REVIEW 4 / B2 -- seasonal climatology and direct horizon-specific AR(2) at leads 1, 3, 7 d
+Targets: identical to analysis/lead_time_test.py (512-obs context, last five years, stride 7).
+Basins in the lead-time sample: 6471; with the new references computed: 6471; with a climatology (>= 5 prior calendar years): 5463
+Climatology coverage by archive (basins with clim / basins in sample; median prior record, years):
+  CAMELS-AUS    558 /   558   prior record median  47.0 y
+  CAMELS-BR    2816 /  3764   prior record median  19.7 y
+  CAMELS-CL     351 /   380   prior record median  31.2 y
+  CAMELS-IND    209 /   219   prior record median  13.0 y
+  CAMELS-US     670 /   670   prior record median  30.0 y
+  LamaH-CE      859 /   880   prior record median  32.0 y
+Alignment check, recomputed persistence NSE vs lead_time_per_basin.csv, median |diff| at leads 1/3/7: 0.00e+00 / 0.00e+00 / 0.00e+00  (max 0.00e+00)
+Stored TimesFM paths (lead_time_test.py --store re-run) vs published CSV, median |NSE diff| at leads 1/3/7: 0.0000 / 0.0000 / 0.0000; basins with stored paths 6471
+Blend weight lambda (median over origins, then over basins) and share of origins with lambda outside [0,1]:
+  lead 1: lambda median 0.872; outside [0,1] 2.2 % of origins
+  lead 3: lambda median 0.643; outside [0,1] 1.6 % of origins
+  lead 7: lambda median 0.447; outside [0,1] 2.9 % of origins
+
+Win rate = % basins with NSE_TimesFM > NSE_reference on identical targets (strict; NaN pairs excluded).
+Column n = basins where ALL six references are finite (the table's common subset); n_all = all basins in the bin.
+
+LEAD 1 d  by q   n = basins with every reference finite (n_all = all basins in the bin)
+  bin            n_all     n | median NSE:    TFM   pers  AR2it   AR2d   clim   anom  blend | %TFM>:  pers AR2it  AR2d  clim  anom blend | strongest(median) hardest-to-beat
+  Q1 flashiest    1618  1398 |              0.409  0.246  0.322  0.322 -0.012  0.233  0.353 |         68.6  61.2  61.2  95.1  69.7  55.5 | blend      blend (55.5 %)
+  Q2              1618  1374 |              0.660  0.644  0.664  0.664  0.028  0.641  0.672 |         52.2  43.3  43.3  99.3  52.8  38.0 | blend      blend (38.0 %)
+  Q3              1617  1343 |              0.828  0.838  0.846  0.846  0.064  0.837  0.843 |         36.4  30.2  30.2  99.9  37.7  29.1 | ar2        blend (29.1 %)
+  Q4 damped       1618  1348 |              0.958  0.964  0.969  0.969  0.270  0.964  0.964 |         21.7  14.8  14.8  99.9  21.7  20.8 | ar2d       ar2 (14.8 %)
+  ALL             6471  5463 |              0.765  0.766  0.766  0.766  0.037  0.761  0.773 |         45.0  37.6  37.6  98.5  45.7  36.1 | blend      blend (36.1 %)
+
+LEAD 3 d  by q   n = basins with every reference finite (n_all = all basins in the bin)
+  bin            n_all     n | median NSE:    TFM   pers  AR2it   AR2d   clim   anom  blend | %TFM>:  pers AR2it  AR2d  clim  anom blend | strongest(median) hardest-to-beat
+  Q1 flashiest    1618  1398 |              0.105 -0.265  0.030  0.047 -0.010 -0.290  0.061 |         87.7  71.7  64.0  79.0  88.8  58.1 | blend      blend (58.1 %)
+  Q2              1618  1374 |              0.304  0.107  0.230  0.256  0.021  0.093  0.280 |         80.5  68.5  59.5  90.0  80.8  48.0 | blend      blend (48.0 %)
+  Q3              1617  1343 |              0.520  0.474  0.497  0.515  0.061  0.469  0.535 |         63.1  57.6  48.3  96.5  64.6  39.3 | blend      blend (39.3 %)
+  Q4 damped       1618  1348 |              0.829  0.840  0.840  0.842  0.267  0.839  0.847 |         43.8  31.2  27.2  99.3  38.8  35.0 | blend      ar2d (27.2 %)
+  ALL             6471  5463 |              0.433  0.327  0.367  0.390  0.036  0.320  0.419 |         69.0  57.4  49.9  91.1  68.5  45.2 | blend      blend (45.2 %)
+
+LEAD 7 d  by q   n = basins with every reference finite (n_all = all basins in the bin)
+  bin            n_all     n | median NSE:    TFM   pers  AR2it   AR2d   clim   anom  blend | %TFM>:  pers AR2it  AR2d  clim  anom blend | strongest(median) hardest-to-beat
+  Q1 flashiest    1618  1398 |              0.015 -0.597 -0.010 -0.003 -0.010 -0.662  0.008 |         96.8  68.7  57.4  56.4  97.8  50.6 | blend      blend (50.6 %)
+  Q2              1618  1374 |              0.127 -0.194  0.051  0.105  0.026 -0.219  0.141 |         95.0  78.3  53.8  62.9  95.6  41.5 | blend      blend (41.5 %)
+  Q3              1617  1343 |              0.289  0.155  0.218  0.284  0.061  0.137  0.325 |         86.9  76.8  53.9  75.5  86.6  37.8 | blend      blend (37.8 %)
+  Q4 damped       1618  1348 |              0.632  0.653  0.635  0.656  0.268  0.650  0.687 |         49.8  45.8  33.3  89.9  43.9  29.0 | blend      blend (29.0 %)
+  ALL             6471  5463 |              0.206 -0.004  0.106  0.183  0.033 -0.030  0.229 |         82.3  67.5  49.7  71.0  81.2  39.8 | blend      blend (39.8 %)
+
+Full-sample (n_all) rates for the two references defined for every basin, i.e. the Letter's lead-time numbers:
+  lead 1 Q1 flashiest   n= 1618  TFM>pers  68.3 %  TFM>AR2it  62.4 %
+  lead 1 Q2             n= 1618  TFM>pers  53.4 %  TFM>AR2it  44.0 %
+  lead 1 Q3             n= 1617  TFM>pers  37.1 %  TFM>AR2it  30.0 %
+  lead 1 Q4 damped      n= 1618  TFM>pers  21.3 %  TFM>AR2it  14.6 %
+  lead 1 ALL            n= 6471  TFM>pers  45.0 %  TFM>AR2it  37.7 %
+  lead 3 Q1 flashiest   n= 1618  TFM>pers  86.9 %  TFM>AR2it  71.4 %
+  lead 3 Q2             n= 1618  TFM>pers  80.1 %  TFM>AR2it  67.3 %
+  lead 3 Q3             n= 1617  TFM>pers  62.3 %  TFM>AR2it  55.5 %
+  lead 3 Q4 damped      n= 1618  TFM>pers  43.9 %  TFM>AR2it  30.3 %
+  lead 3 ALL            n= 6471  TFM>pers  68.3 %  TFM>AR2it  56.1 %
+  lead 7 Q1 flashiest   n= 1618  TFM>pers  96.1 %  TFM>AR2it  68.7 %
+  lead 7 Q2             n= 1618  TFM>pers  94.3 %  TFM>AR2it  76.9 %
+  lead 7 Q3             n= 1617  TFM>pers  86.1 %  TFM>AR2it  74.6 %
+  lead 7 Q4 damped      n= 1618  TFM>pers  50.1 %  TFM>AR2it  45.0 %
+  lead 7 ALL            n= 6471  TFM>pers  81.7 %  TFM>AR2it  66.3 %
+
+Does the gradient survive against the STRONGEST reference (the one TimesFM beats least often) at each lead?
+  lead 1: TFM > hardest reference by quartile Q1..Q4 = 55.5 / 38.0 / 29.1 / 14.8 %  (hardest: Q1 blend, Q2 blend, Q3 blend, Q4 ar2)
+           TFM > climatology           Q1..Q4 = 95.1 / 99.3 / 99.9 / 99.9 %;  TFM > anomaly persistence Q1..Q4 = 69.7 / 52.8 / 37.7 / 21.7 %;  TFM > blend Q1..Q4 = 55.5 / 38.0 / 29.1 / 20.8 %;  TFM > direct AR(2)_h Q1..Q4 = 61.2 / 43.3 / 30.2 / 14.8 %
+  lead 3: TFM > hardest reference by quartile Q1..Q4 = 58.1 / 48.0 / 39.3 / 27.2 %  (hardest: Q1 blend, Q2 blend, Q3 blend, Q4 ar2d)
+           TFM > climatology           Q1..Q4 = 79.0 / 90.0 / 96.5 / 99.3 %;  TFM > anomaly persistence Q1..Q4 = 88.8 / 80.8 / 64.6 / 38.8 %;  TFM > blend Q1..Q4 = 58.1 / 48.0 / 39.3 / 35.0 %;  TFM > direct AR(2)_h Q1..Q4 = 64.0 / 59.5 / 48.3 / 27.2 %
+  lead 7: TFM > hardest reference by quartile Q1..Q4 = 50.6 / 41.5 / 37.8 / 29.0 %  (hardest: Q1 blend, Q2 blend, Q3 blend, Q4 blend)
+           TFM > climatology           Q1..Q4 = 56.4 / 62.9 / 75.5 / 89.9 %;  TFM > anomaly persistence Q1..Q4 = 97.8 / 95.6 / 86.6 / 43.9 %;  TFM > blend Q1..Q4 = 50.6 / 41.5 / 37.8 / 29.0 %;  TFM > direct AR(2)_h Q1..Q4 = 57.4 / 53.8 / 53.9 / 33.3 %
+
+PER ARCHIVE
+
+LEAD 1 d  by dataset   n = basins with every reference finite (n_all = all basins in the bin)
+  bin            n_all     n | median NSE:    TFM   pers  AR2it   AR2d   clim   anom  blend | %TFM>:  pers AR2it  AR2d  clim  anom blend | strongest(median) hardest-to-beat
+  CAMELS-US        670   670 |              0.707  0.587  0.646  0.646  0.063  0.574  0.687 |         65.1  50.9  50.9  97.9  66.7  48.8 | blend      blend (48.8 %)
+  CAMELS-BR       3764  2816 |              0.821  0.830  0.834  0.834  0.064  0.827  0.832 |         40.6  32.3  32.3  99.1  40.8  33.3 | ar2        ar2 (32.3 %)
+  CAMELS-CL        380   351 |              0.872  0.869  0.874  0.874 -0.032  0.868  0.875 |         42.2  42.7  42.7  98.3  44.7  41.3 | blend      blend (41.3 %)
+  CAMELS-AUS       558   558 |              0.609  0.520  0.500  0.500 -0.005  0.504  0.562 |         54.8  57.9  57.9  95.0  55.2  52.9 | blend      blend (52.9 %)
+  LamaH-CE         880   859 |              0.674  0.704  0.702  0.702  0.001  0.703  0.705 |         38.2  27.1  27.1 100.0  38.9  21.8 | blend      blend (21.8 %)
+  CAMELS-IND       219   209 |              0.645  0.633  0.619  0.619  0.081  0.616  0.658 |         45.9  47.4  47.4  95.7  48.3  37.8 | blend      blend (37.8 %)
+
+LEAD 3 d  by dataset   n = basins with every reference finite (n_all = all basins in the bin)
+  bin            n_all     n | median NSE:    TFM   pers  AR2it   AR2d   clim   anom  blend | %TFM>:  pers AR2it  AR2d  clim  anom blend | strongest(median) hardest-to-beat
+  CAMELS-US        670   670 |              0.224 -0.064  0.085  0.112  0.038 -0.080  0.204 |         79.9  71.0  63.3  81.6  80.9  49.0 | blend      blend (49.0 %)
+  CAMELS-BR       3764  2816 |              0.508  0.463  0.480  0.498  0.067  0.461  0.517 |         62.5  49.2  42.5  94.7  60.4  43.5 | blend      ar2d (42.5 %)
+  CAMELS-CL        380   351 |              0.666  0.581  0.598  0.600 -0.047  0.572  0.623 |         59.8  61.8  57.0  96.0  62.7  50.1 | blend      blend (50.1 %)
+  CAMELS-AUS       558   558 |              0.156 -0.009  0.025  0.082  0.004 -0.016  0.085 |         75.4  74.6  62.4  80.3  76.7  52.9 | blend      blend (52.9 %)
+  LamaH-CE         880   859 |              0.422  0.313  0.381  0.400 -0.004  0.314  0.420 |         82.2  58.8  51.3  93.8  82.5  40.0 | blend      blend (40.0 %)
+  CAMELS-IND       219   209 |              0.316  0.182  0.199  0.240  0.071  0.145  0.295 |         66.5  65.6  56.5  81.8  67.9  49.3 | blend      blend (49.3 %)
+
+LEAD 7 d  by dataset   n = basins with every reference finite (n_all = all basins in the bin)
+  bin            n_all     n | median NSE:    TFM   pers  AR2it   AR2d   clim   anom  blend | %TFM>:  pers AR2it  AR2d  clim  anom blend | strongest(median) hardest-to-beat
+  CAMELS-US        670   670 |              0.069 -0.418  0.002  0.031  0.038 -0.449  0.099 |         86.3  75.2  60.4  59.1  87.6  42.7 | blend      blend (42.7 %)
+  CAMELS-BR       3764  2816 |              0.269  0.130  0.187  0.258  0.065  0.122  0.313 |         77.3  62.0  41.6  75.7  74.1  38.0 | blend      blend (38.0 %)
+  CAMELS-CL        380   351 |              0.392  0.300  0.298  0.362 -0.053  0.257  0.390 |         74.1  76.4  64.4  89.5  76.1  53.6 | blend      blend (53.6 %)
+  CAMELS-AUS       558   558 |              0.054 -0.382 -0.011  0.007  0.001 -0.464  0.030 |         89.4  81.2  67.6  61.6  91.6  53.0 | blend      blend (53.0 %)
+  LamaH-CE         880   859 |              0.227 -0.007  0.128  0.191 -0.001 -0.025  0.237 |         92.5  65.2  46.9  67.4  92.2  28.4 | blend      blend (28.4 %)
+  CAMELS-IND       219   209 |              0.129 -0.170  0.038  0.089  0.076 -0.225  0.149 |         90.0  74.6  63.6  54.1  91.9  44.0 | blend      blend (44.0 %)

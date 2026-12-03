@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Rainfall-correction ablation on the 1,230 CAMELS-US and CAMELS-AUS basins with daily precipitation (every-day TimesFM points; linear corrections of the mean-flow-normalised residual fitted on the first half of each basin's days and scored on the second half; medians of per-basin values; Q1 = flashiest $\rho_1$ quartile of the subset). Top: held-out reduction of the mean squared residual (\%) for the context-only model M0 (day-of-year harmonics, $Q_{t-1}$, $Q_{t-1}-Q_{t-2}$), M1 = M0 + rainfall to $t-1$, M2 = M0 + forecast-day rainfall $P_t$, M3 = M0 + both; the increments M2$-$M0 and M3$-$M1 isolate $P_t$; the two null columns give M3 with $P_t$ replaced by an unrestricted shuffle and by a within-month block shuffle. Bottom: share of scored days with $P_t>1$\,mm, share of each forecaster's squared error on those days, and the concentration factor (error share / day share).}
+\label{tab:rain_ablation}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Bin & $n$ & $\rho_1$ & M0 & M1 & M2 & M3 & M2$-$M0 & M3$-$M1 & M3 shuf.\ & M3 block \\
+\midrule
+Q1 & 308 & 0.468 & -2.2 & -1.4 & 6.5 & 9.2 & 10.8 & 9.6 & -1.4 & -1.6 \\
+Q2 & 307 & 0.667 & 3.1 & 5.8 & 18.2 & 22.9 & 14.8 & 9.7 & 5.6 & 5.7 \\
+Q3 & 307 & 0.803 & 6.9 & 9.5 & 21.8 & 26.2 & 11.7 & 7.8 & 9.4 & 9.4 \\
+Q4 & 308 & 0.953 & 6.4 & 10.5 & 13.5 & 16.2 & 1.9 & 0.9 & 10.5 & 10.4 \\
+All & 1230 & 0.737 & 2.8 & 4.5 & 15.7 & 18.0 & 7.6 & 5.3 & 4.4 & 4.5 \\
+\midrule
+\multicolumn{11}{l}{\emph{Rain-day frequency (\% of days), error share (\%) and concentration factor: TimesFM / persistence / AR(2)}} \\
+Bin & $n$ & $P_t>1$ & $P_t\le0.1$ & \multicolumn{3}{c}{SSE share, rain days} & \multicolumn{3}{c}{concentration} & \\
+\midrule
+Q1 & 308 & 25.4 & 64.1 & \multicolumn{3}{c}{97.0 / 81.2 / 89.0} & \multicolumn{3}{c}{3.66 / 2.86 / 2.99} & \\
+Q2 & 307 & 30.4 & 57.5 & \multicolumn{3}{c}{95.8 / 81.3 / 88.7} & \multicolumn{3}{c}{2.97 / 2.50 / 2.59} & \\
+Q3 & 307 & 32.4 & 56.2 & \multicolumn{3}{c}{93.9 / 81.2 / 86.6} & \multicolumn{3}{c}{2.56 / 2.28 / 2.30} & \\
+Q4 & 308 & 30.7 & 62.5 & \multicolumn{3}{c}{64.2 / 63.9 / 66.0} & \multicolumn{3}{c}{2.01 / 2.00 / 2.05} & \\
+All & 1230 & 29.7 & 60.4 & \multicolumn{3}{c}{93.8 / 77.3 / 84.6} & \multicolumn{3}{c}{2.80 / 2.41 / 2.48} & \\
+\bottomrule
+\end{tabular}
+\end{table}
