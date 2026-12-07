@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Equal-weight blends with and without a foundation model, every day scored (6,569 basins, identical targets, pooled $\rho_1$ quartiles, Q1 = flashiest). Median NSE of the single forecasts and of the 50/50 averages named (AR2+Pers+R3 is the three-way mean and contains no foundation model); the last two columns give the share of basins in which AR2+Pers, respectively AR2+Pers+R3, has a higher NSE than TFM+Pers.}
+\label{tab:blend_controls}
+\begin{tabular}{lrccccccccccccc}
+\toprule
+ & & \multicolumn{4}{c}{Single} & \multicolumn{7}{c}{Equal-weight blends} & \multicolumn{2}{c}{$>$TFM+Pers (\%)} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-13}\cmidrule(lr){14-15}
+Quartile & $n$ & TFM & Pers. & AR(2) & R3 & TFM+Pers & TFM+AR2 & TFM+R3 & AR2+Pers & AR2+R3 & Pers+R3 & AR2+Pers+R3 & AR2+Pers & AR2+Pers+R3 \\
+\midrule
+Q1 & 1,643 & 0.335 & 0.197 & 0.262 & 0.209 & 0.350 & 0.328 & 0.350 & 0.255 & 0.259 & 0.204 & 0.241 & 3.7 & 2.5 \\
+Q2 & 1,642 & 0.611 & 0.605 & 0.612 & 0.609 & 0.649 & 0.638 & 0.649 & 0.619 & 0.621 & 0.609 & 0.620 & 12.6 & 12.1 \\
+Q3 & 1,642 & 0.804 & 0.818 & 0.822 & 0.823 & 0.827 & 0.827 & 0.827 & 0.825 & 0.827 & 0.821 & 0.826 & 46.0 & 48.9 \\
+Q4 & 1,642 & 0.951 & 0.959 & 0.963 & 0.961 & 0.958 & 0.961 & 0.959 & 0.963 & 0.964 & 0.961 & 0.963 & 81.4 & 85.1 \\
+All & 6,569 & 0.715 & 0.726 & 0.722 & 0.732 & 0.746 & 0.742 & 0.746 & 0.733 & 0.735 & 0.732 & 0.736 & 35.9 & 37.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

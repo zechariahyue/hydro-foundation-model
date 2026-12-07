@@ -11,6 +11,12 @@ Outputs (experiments/results/):
   chronos_stride1_subset.csv          per basin: ac1, quartile, nse_chr_s1, nse_chr_s7 (offset 0),
                                       nse_chr_csv (shipped seventh-day value, different sample draw)
 Usage (repo root, venv python, GPU): python experiments/models/run_chronos_stride1_subset.py [--n_per_q 25]
+         [--seed S] [--out_suffix _tag]
+  --seed       torch seed for the Chronos sampling draw. The original run (2026-11-21) set NO torch seed,
+               so the default (None) keeps that behaviour; the basin selection uses its own fixed seed
+               (SEED) and is the same 600 basins whatever --seed is.
+  --out_suffix appended to the per-day npz and CSV names (e.g. _seed2) so a re-draw does not overwrite
+               the original outputs.
 """
 import os
 import argparse
@@ -38,7 +44,11 @@ def nse(o, s):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n_per_q", type=int, default=25)
+    ap.add_argument("--seed", type=int, default=None, help="torch seed for the sampling draw (default: unseeded, as the original run)")
+    ap.add_argument("--out_suffix", default="", help="suffix for the output file names (default: none)")
     a = ap.parse_args()
+    if a.seed is not None:
+        torch.manual_seed(a.seed)
     per = pd.read_csv(RESULTS_DIR / "stride1_per_basin.csv", dtype={"basin_id": str}).dropna(subset=["tfm_csv", "pers_csv"])
     rng = np.random.default_rng(SEED)
     pick = []
@@ -49,12 +59,12 @@ def main():
             ids = g.loc[g.q_arch == q, "basin_id"].values
             pick.extend((ds, b, q) for b in rng.choice(ids, size=min(a.n_per_q, len(ids)), replace=False))
     pick = pd.DataFrame(pick, columns=["dataset", "basin_id", "q_arch"])
-    pick.to_csv(RESULTS_DIR / "chronos_stride1_subset_basins.csv", index=False)
+    pick.to_csv(RESULTS_DIR / f"chronos_stride1_subset_basins{a.out_suffix}.csv", index=False)
     print(f"subset: {len(pick)} basins", flush=True)
 
     from chronos import ChronosPipeline
     pipe = ChronosPipeline.from_pretrained("amazon/chronos-t5-large", device_map=DEVICE, torch_dtype=torch.float32)
-    out_csv = RESULTS_DIR / "chronos_stride1_subset.csv"
+    out_csv = RESULTS_DIR / f"chronos_stride1_subset{a.out_suffix}.csv"
     rows = []
     for ds in DS:
         want = pick[pick.dataset == ds].set_index("basin_id")
@@ -87,7 +97,7 @@ def main():
                              nse_chr_csv=float(shipped.get(bid, np.nan))))
             pd.DataFrame(rows).to_csv(out_csv, index=False)      # checkpoint after every basin
             print(f"  {ds} {k + 1}/{len(want)}  {time.time() - t0:.0f}s", flush=True)
-        np.savez_compressed(RESULTS_DIR / f"chronos_s1_subset_{ds}_perday.npz", **sims)
+        np.savez_compressed(RESULTS_DIR / f"chronos_s1_subset_{ds}{a.out_suffix}_perday.npz", **sims)
         print(f"[OK] {ds}: {len(sims) // 2} basins in {time.time() - t0:.0f}s", flush=True)
     print("[DONE]", flush=True)
 

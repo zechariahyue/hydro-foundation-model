@@ -1,0 +1,120 @@
+REVIEW 6 -- TimesFM with a causal whole-context normalisation (scaled) vs the original run (native units)
+Every day, identical targets, n = 6569 basins (stride1_per_basin.csv join). Scaled = each 512-day context divided by its std
+(|mean| if std = 0, else 1), forecast multiplied back; only contexts whose first 32 values are constant can change.
+Consistency: recomputed every-day NSE vs stride1_per_basin.csv, max |diff| TimesFM 8.9e-16, persistence 2.2e-16
+Matmul precision is TF32 in both runs (the package default; the original run is reproduced bit for bit), so unflagged
+forecasts differ by TF32 rounding only: the self-check basin (CAMELS-US 01013500, no flagged context) gave median 1e-6,
+max 2.6e-2 relative where the forecast is small against the first-patch mean, |dNSE| 7e-7; with TF32 off the two agree to 5e-5.
+
+=== (1) Flagged contexts (first 32 values constant, std < 1e-6 in float32) ===
+archive     basins  targets | flag orig      % | flag scaled      % | basins >=1 flag      %
+CAMELS-US      671   838225 |     23016   2.75 |       23016   2.75 |             111   16.5
+CAMELS-BR     3836  4348292 |    123537   2.84 |      123564   2.84 |             523   13.6
+CAMELS-CL      394   373569 |      8947   2.40 |        8940   2.39 |              73   18.5
+CAMELS-AUS     560   724568 |    108212  14.93 |      108088  14.92 |             291   52.0
+LamaH-CE       880  1152768 |       866   0.08 |         866   0.08 |              13    1.5
+CAMELS-IND     228   238163 |     51435  21.60 |       51435  21.60 |             142   62.3
+All           6569  7675585 |    316013   4.12 |      315909   4.12 |            1153   17.6
+A constant first patch stays constant after dividing by the context std (a zero patch is zero in any unit), so the fallback
+still fires on the scaled contexts; the difference is that the scaled context is unit-free, which is what the comparison tests.
+
+=== (2) Per-day forecast differences, scaled - original ===
+archive     unflagged n   max |d|   max rel   med rel   p99 rel p99 |d|/sd | flagged n   med rel   p90 rel   max rel med |d|/sd p90 |d|/sd max |d|/sd
+CAMELS-US        815209      42.6  1.82e+02  4.79e-07  5.45e-03   6.55e-04 |     23016  9.69e-01  2.75e+01  1.64e+05   8.43e-03   7.11e-02   8.01e+00
+CAMELS-BR       4224755       833  2.62e+04  7.87e-07  1.83e-03   8.79e-04 |    123537  3.56e-01  6.64e+00  6.80e+04   1.07e-02   1.35e-01   5.15e+01
+CAMELS-CL        364622      0.16  7.74e+00  3.53e-06  3.47e-03   9.75e-04 |      8947  1.01e+00  2.55e+00  3.47e+03   1.20e-01   1.11e+01   1.21e+02
+CAMELS-AUS       616356      3.59  3.04e+01  8.93e-07  1.51e-02   4.90e-04 |    108212  7.57e-01  1.69e+00  1.55e+05   2.32e-02   1.86e-01   3.23e+02
+LamaH-CE        1151902      3.62  6.10e+01  1.55e-06  1.83e-03   1.10e-03 |       866  1.46e-01  1.14e+00  8.86e+02   1.03e-01   3.90e-01   3.55e+00
+CAMELS-IND       186728      12.6  1.18e+02  1.73e-06  2.35e-02   6.75e-04 |     51435  5.02e-01  2.63e+01  9.72e+05   1.54e-02   1.89e-01   1.19e+01
+rel = |d| / max(|original forecast|, 1e-6) (huge where the original forecast is ~0); |d|/sd = difference over the basin's std(obs).
+
+=== (3) Every-day NSE, original vs scaled ===
+group                      n  med orig  med scal  med dNSE mean dNSE |d|>0.01 % |d|>0.05 %   max |d|            worst basin
+CAMELS-US                671     0.524     0.522   -0.0000   +0.0001        3.9        1.3     0.133     CAMELS-US 08202700
+CAMELS-BR               3836     0.777     0.778   +0.0000   +0.1526        2.9        0.6   556.475     CAMELS-BR 54548000
+CAMELS-CL                394     0.815     0.818   +0.0000  +33.9749        6.1        3.6 12541.805      CAMELS-CL 5221002
+CAMELS-AUS               560     0.477     0.483   +0.0000  +64.7891       18.4        7.3 36247.003    CAMELS-AUS A5050517
+LamaH-CE                 880     0.686     0.686   -0.0000   +0.0000        0.2        0.0     0.027        LamaH-CE ID_845
+CAMELS-IND               228     0.548     0.577   +0.0000   +0.0062       32.0       13.2     1.311        CAMELS-IND 3024
+pooled Q1               1643     0.335     0.338   -0.0000  +22.4021       10.3        3.7 36247.003    CAMELS-AUS A5050517
+pooled Q2               1642     0.611     0.613   +0.0000   +0.0067        5.5        1.6     8.269      CAMELS-CL 3041003
+pooled Q3               1642     0.804     0.804   +0.0000   +0.2150        3.1        1.4   288.393      CAMELS-CL 3041004
+pooled Q4               1642     0.951     0.952   +0.0000   +7.9685        1.8        0.5 12541.805      CAMELS-CL 5221002
+pooled                  6569     0.715     0.716   +0.0000   +7.6503        5.2        1.8 36247.003    CAMELS-AUS A5050517
+affected basins         1153     0.530     0.547   +0.0000  +43.5881       29.1       10.1 36247.003    CAMELS-AUS A5050517
+unaffected basins       5416     0.746     0.746   +0.0000   -0.0004        0.1        0.0     2.251     CAMELS-BR 53091000
+largest per-basin change: CAMELS-AUS A5050517: NSE -66258.203 -> -30011.200 (dNSE +36247.003); persistence -1.004; 1035 of 1304 contexts flagged; zero-flow share 99.8 %; quartile Q1
+ten largest |dNSE|:
+  CAMELS-AUS    A5050517 Q1  NSE -66258.203 -> -30011.200  pers   -1.004  flagged 1035/1304  zero  99.8 %
+  CAMELS-CL      5221002 Q4  NSE -12540.816 ->    0.989  pers    0.994  flagged  685/685  zero   0.0 %
+  CAMELS-BR     54548000 Q1  NSE -1468.115 -> -911.639  pers   -1.002  flagged 1149/1314  zero  99.9 %
+  CAMELS-CL      2120001 Q4  NSE -425.764 ->    0.969  pers    0.983  flagged   35/388  zero   0.0 %
+  CAMELS-CL      3041004 Q3  NSE -287.505 ->    0.888  pers    0.905  flagged   80/520  zero   0.0 %
+  CAMELS-CL      4400001 Q4  NSE  -65.039 ->    0.366  pers    0.561  flagged  807/1044  zero   0.0 %
+  CAMELS-BR     37145910 Q3  NSE  -64.768 ->   -2.930  pers   -0.979  flagged  137/271  zero  90.8 %
+  CAMELS-CL      2113001 Q4  NSE  -46.805 ->    0.975  pers    0.984  flagged  414/823  zero   0.0 %
+  CAMELS-BR     37490000 Q3  NSE   -6.353 ->  -39.293  pers    0.868  flagged 1264/1314  zero  98.5 %
+  CAMELS-AUS    A2390531 Q3  NSE  -55.899 ->  -29.584  pers    0.648  flagged  995/1246  zero  96.7 %
+
+=== (4) Win rates (%), every day, strict NSE comparison; pooled rho_1 quartiles (Q1 = flashiest) ===
+all basins (n Q1-Q4, all: 1643, 1642, 1642, 1642, 6569)
+  TFM>pers orig     92.3  61.6  27.9  10.1  48.0
+  TFM>pers scaled   93.3  62.5  28.7  10.2  48.7
+  TFM>AR2 orig      76.3  47.4  28.4  10.5  40.7
+  TFM>AR2 scaled    77.2  48.4  29.5  10.8  41.5
+CAMELS-IND (n Q1-Q4, all: 85, 82, 56, 5, 228)
+  TFM>pers orig     85.9  54.9  16.1   0.0  55.7
+  TFM>pers scaled   91.8  61.0  25.0   0.0  62.3
+  TFM>AR2 orig      82.4  61.0  23.2   0.0  58.3
+  TFM>AR2 scaled    87.1  67.1  33.9   0.0  64.9
+CAMELS-AUS (n Q1-Q4, all: 281, 153, 88, 38, 560)
+  TFM>pers orig     84.3  50.3  13.6   0.0  58.2
+  TFM>pers scaled   85.1  54.2  17.0   2.6  60.4
+  TFM>AR2 orig      86.8  60.8  36.4  10.5  66.6
+  TFM>AR2 scaled    89.0  62.1  39.8  13.2  68.8
+affected basins only (n Q1-Q4, all: 496, 286, 212, 159, 1153)
+  TFM>pers orig     87.9  54.9  19.3   8.8  56.2
+  TFM>pers scaled   91.3  60.1  25.9   9.4  60.3
+  TFM>AR2 orig      84.9  66.4  33.5  17.6  61.6
+  TFM>AR2 scaled    87.9  71.7  42.0  20.8  66.2
+per archive, all basins: TFM>pers orig / scaled | TFM>AR2 orig / scaled (n)
+  CAMELS-US    62.0 /  62.4 |  52.5 /  52.8  (n=671)
+  CAMELS-BR    39.1 /  39.4 |  31.5 /  31.9  (n=3836)
+  CAMELS-CL    43.7 /  44.7 |  44.4 /  46.7  (n=394)
+  CAMELS-AUS   58.2 /  60.4 |  66.6 /  68.8  (n=560)
+  LamaH-CE     69.2 /  69.3 |  49.1 /  49.1  (n=880)
+  CAMELS-IND   55.7 /  62.3 |  58.3 /  64.9  (n=228)
+Partition check: pooled TFM>pers every day  92.3  61.6  27.9  10.1 (original; published 92.3/61.6/27.9/10.1) ->  93.3  62.5  28.7  10.2 (scaled); max change 1.0 points; monotone decreasing yes; majority only in Q1, Q2.
+
+=== (5) Ephemeral basins (zero-flow days > 5 % of the window targets) ===
+archive     n ephem % of arch | med NSE orig med NSE scal  med dNSE | TFM>pers orig  scaled | TFM>AR2 orig  scaled | med NSE pers
+CAMELS-US        93      13.9 |        0.220        0.225   -0.0000 |          79.6    82.8 |         81.7    83.9 |       -0.023
+CAMELS-BR       290       7.6 |        0.609        0.620   +0.0000 |          50.7    53.1 |         56.6    61.0 |        0.644
+CAMELS-CL         5       1.3 |        0.911        0.917   +0.0001 |          20.0    20.0 |         60.0    60.0 |        0.964
+CAMELS-AUS      280      50.0 |        0.392        0.396   +0.0005 |          64.3    68.9 |         74.6    78.9 |        0.349
+LamaH-CE          4       0.5 |        0.776        0.777   +0.0002 |          50.0    50.0 |         25.0    25.0 |        0.768
+CAMELS-IND      144      63.2 |        0.523        0.553   +0.0033 |          58.3    68.8 |         63.2    72.9 |        0.524
+All             816      12.4 |        0.472        0.481   +0.0001 |          59.8    64.5 |         66.7    71.7 |        0.462
+ephemeral by pooled quartile (n): Q1 401, Q2 214, Q3 133, Q4 68; non-ephemeral TFM>pers orig 46.3 -> scaled 46.4
+
+=== (6) Extreme failures ===
+archive     NSE<-1 orig NSE<-1 scal | NSE<0 orig NSE<0 scal | fc |err|>10sd orig   scaled | basins w/ such fc orig   scaled
+CAMELS-US             0           0 |          9         10 |                666      667 |                    383      383
+CAMELS-BR            11          11 |         40         40 |               2761     2302 |                    795      795
+CAMELS-CL             9           1 |         12          3 |               1564      112 |                     81       76
+CAMELS-AUS            3           2 |         11          9 |               1906     1313 |                    403      403
+LamaH-CE              0           0 |          0          0 |                344      344 |                    255      255
+CAMELS-IND            1           1 |          6          7 |                197      191 |                    126      125
+All                  24          15 |         78         69 |               7438     4929 |                   2043     2037
+persistence for reference: NSE<-1 in 5 basins, NSE<0 in 437
+
+=== (7) Spearman(rho_1, every-day NSE_TimesFM) ===
+all basins: original +0.9557, scaled +0.9617 (n=6569); persistence +0.9695
+  CAMELS-US   original +0.950  scaled +0.952  (n=671)
+  CAMELS-BR   original +0.964  scaled +0.964  (n=3836)
+  CAMELS-CL   original +0.860  scaled +0.930  (n=394)
+  CAMELS-AUS  original +0.907  scaled +0.920  (n=560)
+  LamaH-CE    original +0.963  scaled +0.963  (n=880)
+  CAMELS-IND  original +0.852  scaled +0.862  (n=228)
+affected basins only: original +0.876, scaled +0.919 (n=1153)
+Spearman(NSE original, NSE scaled) across basins +0.99448; basins whose TimesFM-vs-persistence sign flips: 63 of 6569 (63 affected)

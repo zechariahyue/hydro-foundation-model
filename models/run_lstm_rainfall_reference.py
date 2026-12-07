@@ -124,9 +124,13 @@ def infer(model, X, bs=2048):
     return np.concatenate([model(X[i:i + bs].to(DEVICE)).cpu().numpy() for i in range(0, len(X), bs)])
 
 
+RESIDUAL = False   # --residual: predict z(Q_t) - z(Q_{t-1}) and add z(Q_{t-1}) back at inference
+
+
 def windows(Z, y, starts):
     idx = starts[:, None] + np.arange(LOOKBACK)[None, :]
-    return Z[idx], y[starts + LOOKBACK]
+    t = starts + LOOKBACK
+    return Z[idx], (y[t] - y[t - 1] if RESIDUAL else y[t])
 
 
 def train(ds, basins, variant, max_windows, epochs, seed, a_batch=2048, lr=2e-3):
@@ -176,7 +180,7 @@ def train(ds, basins, variant, max_windows, epochs, seed, a_batch=2048, lr=2e-3)
 
 
 def main():
-    global DEVICE
+    global DEVICE, RESIDUAL
     ap = argparse.ArgumentParser()
     ap.add_argument("--datasets", nargs="+", default=["CAMELS-US", "CAMELS-AUS"])
     ap.add_argument("--epochs", type=int, default=15)
@@ -185,8 +189,14 @@ def main():
     ap.add_argument("--max_windows", type=int, default=120000)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--device", default=DEVICE)
+    ap.add_argument("--out_suffix", default="", help="appended to the npz/summary file names (e.g. _seed1)")
+    ap.add_argument("--residual", action="store_true",
+                    help="residual parameterisation Qhat_t = Q_{t-1} + f(X_t) (z-space); output names carry _res")
     a = ap.parse_args()
     DEVICE = a.device
+    RESIDUAL = a.residual
+    if RESIDUAL:
+        a.out_suffix = "_res" + a.out_suffix
     torch.set_num_threads(16)
     summary = []
     for ds in a.datasets:
@@ -202,18 +212,19 @@ def main():
                 Z = features(q, b["f_te"], b, v)
                 st = idx - LOOKBACK
                 Xw = torch.from_numpy(Z[st[:, None] + np.arange(LOOKBACK)[None, :]])
-                rec[v] = infer(model, Xw) * b["sd_q"] + b["mu_q"]
+                pred_z = infer(model, Xw) + (Z[idx - 1, 0] if RESIDUAL else 0.0)
+                rec[v] = pred_z * b["sd_q"] + b["mu_q"]
             store[bid] = rec
             row = {"dataset": ds, "basin_id": bid, "n": len(idx)}
             for v in ("uni", "lagged", "sameday"):
                 row.update({f"{k}_{v}": val for k, val in compute_all_metrics(rec["obs"], rec[v]).items() if k in ("NSE", "KGE", "PBIAS")})
             row["NSE_pers"] = compute_all_metrics(rec["obs"], rec["pers"])["NSE"]
             summary.append(row)
-        np.savez_compressed(RES / f"lstm_rainref_{ds}_perday.npz",
+        np.savez_compressed(RES / f"lstm_rainref_{ds}_perday{a.out_suffix}.npz",
                             **{f"{bid}__{k}": v for bid, rec in store.items() for k, v in rec.items()})
         print(f"  saved per-day forecasts for {len(store)} basins", flush=True)
     df = pd.DataFrame(summary)
-    df.to_csv(RES / "lstm_rainref_summary.csv", index=False)
+    df.to_csv(RES / f"lstm_rainref_summary{a.out_suffix}.csv", index=False)
     print(df.groupby("dataset")[["NSE_pers", "NSE_uni", "NSE_lagged", "NSE_sameday"]].median().round(3))
 
 

@@ -1,0 +1,69 @@
+=== TARGETS PER BASIN (6569 basins; every day = stride 1; seventh day = offset 0 of the same targets) ===
+seventh-day n_s7  : mean   167.3  median    187  IQR [168, 188]  min 2  max 188  total 1,099,036
+every-day n_s1    : mean  1168.5  median   1304  IQR [1172, 1314]  min 9  max 1315  total 7,675,585
+(seventh-day total vs the 1,100,174 seventh-day contexts of the scale check: 1,099,036; 'approximately 185 per basin' refers to the median/mean of a full 5-year window 1,826/7 = 261 only when no day is missing; the actual numbers above are after the loader's dropna() and the 512-day context.)
+
+CAMELS-US: 671 basins (100 in the Chronos every-day subset)
+CAMELS-BR: 3836 basins (100 in the Chronos every-day subset)
+CAMELS-CL: 394 basins (100 in the Chronos every-day subset)
+CAMELS-AUS: 560 basins (100 in the Chronos every-day subset)
+LamaH-CE: 880 basins (100 in the Chronos every-day subset)
+CAMELS-IND: 228 basins (100 in the Chronos every-day subset)
+
+Total 6569 basins, every-day targets; pooled rho_1 quartiles from stride1_per_basin.csv (Q1 = flashiest)
+Blend = equal-weight average of the forecasts named; b_3nofm = (AR(2) + persistence + R3)/3, no foundation model.
+
+=== Median NSE by quartile ===
+unit     n          TFM        Pers.        AR(2)           R3     TFM+Pers      TFM+AR2       TFM+R3     AR2+Pers       AR2+R3      Pers+R3  AR2+Pers+R3
+  Q1  1643        0.335        0.197        0.262        0.209        0.350        0.328        0.350        0.255        0.259        0.204        0.241
+  Q2  1642        0.611        0.605        0.612        0.609        0.649        0.638        0.649        0.619        0.621        0.609        0.620
+  Q3  1642        0.804        0.818        0.822        0.823        0.827        0.827        0.827        0.825        0.827        0.821        0.826
+  Q4  1642        0.951        0.959        0.963        0.961        0.958        0.961        0.959        0.963        0.964        0.961        0.963
+ All  6569        0.715        0.726        0.722        0.732        0.746        0.742        0.746        0.733        0.735        0.732        0.736
+
+=== Share of basins (%) where the forecast beats persistence ===
+unit          TFM        Pers.        AR(2)           R3     TFM+Pers      TFM+AR2       TFM+R3     AR2+Pers       AR2+R3      Pers+R3  AR2+Pers+R3
+  Q1         92.3          0.0         73.8         75.8         98.3         85.3         98.1         80.3         80.4         82.7         82.5
+  Q2         61.6          0.0         73.0         79.8         96.4         87.9         96.8         84.2         85.1         87.8         88.1
+  Q3         27.9          0.0         68.4         77.5         83.4         82.1         84.0         84.8         85.8         88.4         90.5
+  Q4         10.1          0.0         71.2         84.7         58.7         70.9         66.8         83.8         85.4         94.3         90.6
+ All         48.0          0.0         71.6         79.5         84.2         81.6         86.4         83.3         84.2         88.3         87.9
+
+=== Share of basins (%) where the forecast beats TFM+Pers | median paired dNSE vs TFM+Pers ===
+unit                TFM              Pers.              AR(2)                 R3            TFM+AR2             TFM+R3           AR2+Pers             AR2+R3            Pers+R3        AR2+Pers+R3
+  Q1   48.8 |   -0.0014    1.7 |   -0.1525   19.2 |   -0.0349    2.6 |   -0.1433   53.4 |   +0.0028   51.6 |   +0.0001    3.7 |   -0.0564    4.4 |   -0.0544    2.2 |   -0.1457    2.5 |   -0.0855
+  Q2   10.8 |   -0.0313    3.6 |   -0.0446   12.2 |   -0.0237    9.1 |   -0.0371   33.2 |   -0.0044   54.3 |   +0.0003   12.6 |   -0.0235   15.5 |   -0.0215    6.0 |   -0.0389   12.1 |   -0.0261
+  Q3    6.0 |   -0.0205   16.6 |   -0.0092   38.4 |   -0.0041   38.7 |   -0.0034   55.4 |   +0.0007   62.5 |   +0.0006   46.0 |   -0.0012   49.5 |   -0.0002   32.8 |   -0.0042   48.9 |   -0.0003
+  Q4    0.9 |   -0.0058   41.3 |   -0.0002   72.8 |   +0.0018   71.1 |   +0.0009   75.6 |   +0.0012   79.7 |   +0.0005   81.4 |   +0.0020   83.9 |   +0.0025   67.9 |   +0.0007   85.1 |   +0.0022
+ All   16.6 |   -0.0140   15.8 |   -0.0210   35.7 |   -0.0082   30.3 |   -0.0142   54.4 |   +0.0004   62.0 |   +0.0004   35.9 |   -0.0099   38.3 |   -0.0084   27.2 |   -0.0152   37.1 |   -0.0102
+
+=== Basin-bootstrap 95 % CI (B=2000) on the paired median NSE(blend) - NSE(TFM+Pers) ===
+      AR2+Pers vs TFM+Pers, All (n=6569): -0.0099 [-0.0109, -0.0089]
+      AR2+Pers vs TFM+Pers,  Q1 (n=1643): -0.0564 [-0.0592, -0.0538]
+        AR2+R3 vs TFM+Pers, All (n=6569): -0.0084 [-0.0094, -0.0074]
+        AR2+R3 vs TFM+Pers,  Q1 (n=1643): -0.0544 [-0.0579, -0.0514]
+   AR2+Pers+R3 vs TFM+Pers, All (n=6569): -0.0102 [-0.0116, -0.0089]
+   AR2+Pers+R3 vs TFM+Pers,  Q1 (n=1643): -0.0855 [-0.0888, -0.0809]
+
+=== Error decomposition of the two blends (per-basin medians; all MSE terms divided by Var(obs)) ===
+MSE_blend = (MSE_1 + MSE_2 + 2 E[e1 e2]) / 4 (asserted on the first basin). 1 = first member, 2 = second member.
+unit | TFM+Pers: MSE_TFM  MSE_pers   E[e1e2]   corr MSE_blend | AR2+Pers: MSE_AR2  MSE_pers   E[e1e2]   corr MSE_blend
+  Q1 |             0.665     0.803     0.567  0.799     0.650 |             0.738     0.803     0.683  0.889     0.745
+  Q2 |             0.389     0.395     0.310  0.812     0.351 |             0.388     0.395     0.361  0.931     0.381
+  Q3 |             0.196     0.182     0.154  0.841     0.173 |             0.178     0.182     0.167  0.943     0.175
+  Q4 |             0.049     0.041     0.037  0.821     0.042 |             0.037     0.041     0.034  0.897     0.037
+ All |             0.285     0.274     0.224  0.815     0.254 |             0.278     0.274     0.250  0.916     0.267
+
+=== Chronos every-day subset (600 basins; same pooled quartiles): median NSE | share beating persistence (%) ===
+unit    n              TFM            Pers.          Chronos         TFM+Pers      TFM+Chronos     Chronos+Pers         AR2+Pers
+  Q1  184   0.310 |  88.0   0.180 |   0.0   0.296 |  85.3   0.329 |  98.4   0.322 |  94.0   0.323 |  96.7   0.228 |  72.3
+  Q2  170   0.597 |  65.9   0.587 |   0.0   0.586 |  51.8   0.635 |  94.7   0.617 |  80.0   0.619 |  88.8   0.592 |  78.2
+  Q3  143   0.802 |  32.9   0.815 |   0.0   0.809 |  49.0   0.822 |  86.0   0.817 |  65.7   0.824 |  77.6   0.818 |  81.1
+  Q4  103   0.950 |  12.6   0.956 |   0.0   0.959 |  70.9   0.957 |  54.4   0.957 |  55.3   0.960 |  84.5   0.959 |  81.6
+ All  600   0.640 |  55.7   0.640 |   0.0   0.619 |  64.7   0.672 |  86.8   0.651 |  76.7   0.662 |  87.8   0.641 |  77.7
+Share (%) beating TFM+Pers on the subset: TFM+Chronos 46.3, Chronos+Pers 50.0, AR2+Pers 25.3
+
+=== KEY QUESTION: does the averaging gain require a foundation model? ===
+Pooled median NSE: TFM+Pers 0.746 vs AR2+Pers 0.733 (paired median dNSE -0.0099; AR2+Pers higher in 35.9 % of basins); persistence alone 0.726, AR(2) alone 0.722.
+Q1 (flashiest) median NSE: TFM+Pers 0.350 vs AR2+Pers 0.255 (paired -0.0564; AR2+Pers higher in 3.7 %); persistence 0.197, AR(2) 0.262, TFM 0.335.
+Beats persistence: TFM+Pers 84.2 % pooled / 98.3 % Q1; AR2+Pers 83.3 % / 80.3 %; AR2+Pers+R3 87.9 % / 82.5 %.

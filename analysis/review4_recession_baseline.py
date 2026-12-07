@@ -15,7 +15,7 @@ persistence q[idx-1] and the context AR(2) (stride1_check_lib.ar2_all) recompute
 and once more at the seventh-day benchmark targets (offset 0) for comparability with Tables 1-2.
 Second part: on the 1,230 CAMELS-US / CAMELS-AUS precipitation basins (timesfm_rainref_<DS>_perday.npz,
 precipitation joined as in rainfall_ceiling_test_v2.load_with_precip) the per-basin MAE ratio of
-TimesFM to R1 / R3 / persistence on dry days (P <= 0.1 mm), rain days (P > 1 mm), rise days
+TimesFM to R1 / R2 / R3 / persistence / AR(2) on dry days (P <= 0.1 mm), rain days (P > 1 mm), rise days
 (obs > yesterday) and recession days (obs < yesterday), plus the post-peak recession days of
 rain_event_validation.py (two days after a local maximum above the 95th percentile).
 
@@ -42,6 +42,7 @@ import rainfall_ceiling_test_v2 as v2  # noqa: E402
 RES = HERE.parent / "results"
 DS = ["CAMELS-US", "CAMELS-BR", "CAMELS-CL", "CAMELS-AUS", "LamaH-CE", "CAMELS-IND"]
 CTX, MIN_FALL = 512, 10
+RAIN_REFS = ["pers", "r1", "r2", "r3", "ar2"]       # references in the rain-subset day-type table (R2 added, review 6)
 L = []
 
 
@@ -195,12 +196,12 @@ def main():
             post &= ~peak & ~(dq > 0.5 * mu)
             days = dict(dry=pt <= 0.1, rain=pt > 1.0, rise=dq > 0, recess=dq < 0, dryrecess=(pt <= 0.1) & (dq < 0), postpeak=post)
             r = dict(dataset=ds, basin_id=bid, n=len(idx), ac1=float(pd.Series(q).autocorr(1)))
-            ae = dict(tfm=np.abs(obs - tfm), pers=np.abs(obs - pers), r1=np.abs(obs - r1), r3=np.abs(obs - r3), ar2=np.abs(obs - ar2_all(q, idx)))
+            ae = dict(tfm=np.abs(obs - tfm), pers=np.abs(obs - pers), r1=np.abs(obs - r1), r2=np.abs(obs - r2), r3=np.abs(obs - r3), ar2=np.abs(obs - ar2_all(q, idx)))
             for dn, m in days.items():
                 r[f"n_{dn}"] = int(m.sum())
                 if m.sum() < 20:
                     continue
-                for ref in ["pers", "r1", "r3", "ar2"]:
+                for ref in RAIN_REFS:
                     d = ae[ref][m].mean()
                     r[f"ratio_{ref}_{dn}"] = ae["tfm"][m].mean() / d if d > 0 else np.nan
             rrows.append(r)
@@ -215,10 +216,10 @@ def main():
                       ("recess", "RECESSION days (obs < yesterday)"), ("dryrecess", "DRY and RECESSION days"),
                       ("postpeak", "POST-PEAK recession days (two days after a >p95 local maximum)")]:
         say(f"\n-- {label} --")
-        say(f"{'bin':4s} " + " ".join(f"{'TFM/' + ref:>24s}" for ref in ["pers", "r1", "r3", "ar2"]))
+        say(f"{'bin':4s} " + " ".join(f"{'TFM/' + ref:>24s}" for ref in RAIN_REFS))
         for b, g in list(rd.groupby("q", observed=True)) + [("All", rd)]:
             cells = []
-            for ref in ["pers", "r1", "r3", "ar2"]:
+            for ref in RAIN_REFS:
                 v = g[f"ratio_{ref}_{dn}"].dropna()
                 cells.append(f"{v.median():6.3f} ({100 * (v < 1).mean():4.1f}) [{len(v):4d}]" if len(v) else f"{'--':>24s}")
             say(f"{str(b):4s} " + " ".join(f"{c:>24s}" for c in cells))

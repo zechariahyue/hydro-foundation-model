@@ -1,0 +1,97 @@
+Seeds found (both archives): 42 (suffix '')
+CAMELS-US: seed-42 basins 670, with TimesFM 670, in every seed 670
+CAMELS-AUS: seed-42 basins 561, with TimesFM 561, in every seed 561
+  CAMELS-AUS: 1 basins skipped (day mismatch or v3 rain/dry-day filter)
+
+Basins scored: 1230 ({'CAMELS-AUS': 560, 'CAMELS-US': 670}); without a pooled quartile in stride1_per_basin.csv: 0
+
+REPRODUCTION CHECK vs RAINFALL_CEILING_V3.txt (seed 42, quartiles cut within the 1230-basin subset)
+bin        n |      tfm     pers      uni   lagged  sameday
+Q1       308 |    0.209   -0.031    0.227    0.271    0.521
+Q2       307 |    0.406    0.342    0.488    0.518    0.694
+Q3       307 |    0.596    0.606    0.672    0.704    0.771
+Q4       308 |    0.890    0.907    0.922    0.899    0.879
+ALL     1230 |    0.495    0.486    0.580    0.617    0.727
+  expected (v3): Q1 0.209 -0.031 0.227 0.271 0.521; Q4 0.890 0.907 0.922 0.899 0.879; ALL 0.495 0.486 0.580 0.617 0.727
+
+
+MEDIAN NSE BY POOLED rho_1 QUARTILE (stride1_per_basin.csv q; Q1 flashiest), stride 1, last five years
+reference: tfm / pers are seed-independent
+bin        n |     tfm    pers
+Q1       578 |   0.295   0.173
+Q2       322 |   0.580   0.578
+Q3       162 |   0.767   0.795
+Q4       168 |   0.953   0.963
+ALL     1230 |   0.495   0.486
+
+  uni: per seed, pooled over basin x seed rows, seed-ensemble mean forecast, across-seed range
+  bin    |     s42 |  pooled     ens |     min     max  range
+  Q1     |   0.359 |   0.359   0.359 |   0.359   0.359  0.000
+  Q2     |   0.651 |   0.651   0.651 |   0.651   0.651  0.000
+  Q3     |   0.825 |   0.825   0.825 |   0.825   0.825  0.000
+  Q4     |   0.968 |   0.968   0.968 |   0.968   0.968  0.000
+  ALL    |   0.580 |   0.580   0.580 |   0.580   0.580  0.000
+
+  lagged: per seed, pooled over basin x seed rows, seed-ensemble mean forecast, across-seed range
+  bin    |     s42 |  pooled     ens |     min     max  range
+  Q1     |   0.399 |   0.399   0.399 |   0.399   0.399  0.000
+  Q2     |   0.688 |   0.688   0.688 |   0.688   0.688  0.000
+  Q3     |   0.827 |   0.827   0.827 |   0.827   0.827  0.000
+  Q4     |   0.956 |   0.956   0.956 |   0.956   0.956  0.000
+  ALL    |   0.617 |   0.617   0.617 |   0.617   0.617  0.000
+
+  sameday: per seed, pooled over basin x seed rows, seed-ensemble mean forecast, across-seed range
+  bin    |     s42 |  pooled     ens |     min     max  range
+  Q1     |   0.601 |   0.601   0.601 |   0.601   0.601  0.000
+  Q2     |   0.769 |   0.769   0.769 |   0.769   0.769  0.000
+  Q3     |   0.823 |   0.823   0.823 |   0.823   0.823  0.000
+  Q4     |   0.922 |   0.922   0.922 |   0.922   0.922  0.000
+  ALL    |   0.727 |   0.727   0.727 |   0.727   0.727  0.000
+
+
+PAIRED dNSE (median; basin-bootstrap 95 % CI, B = 2000; per seed, pooled over basin x seed, ensemble)
+
+  sameday - uni
+  bin    |                    seed 42 |                     pooled |                   ensemble
+  Q1     |    +0.249 [+0.228, +0.261] |    +0.249 [+0.227, +0.262] |    +0.249 [+0.229, +0.261]
+  Q2     |    +0.100 [+0.087, +0.116] |    +0.100 [+0.084, +0.116] |    +0.100 [+0.087, +0.116]
+  Q3     |    -0.009 [-0.025, +0.000] |    -0.009 [-0.025, -0.000] |    -0.009 [-0.025, +0.000]
+  Q4     |    -0.040 [-0.046, -0.024] |    -0.040 [-0.047, -0.024] |    -0.040 [-0.047, -0.024]
+  ALL    |    +0.100 [+0.083, +0.117] |    +0.100 [+0.083, +0.117] |    +0.100 [+0.083, +0.117]
+
+  sameday - lagged
+  bin    |                    seed 42 |                     pooled |                   ensemble
+  Q1     |    +0.183 [+0.168, +0.200] |    +0.183 [+0.168, +0.200] |    +0.183 [+0.168, +0.201]
+  Q2     |    +0.055 [+0.044, +0.071] |    +0.055 [+0.044, +0.070] |    +0.055 [+0.044, +0.069]
+  Q3     |    -0.010 [-0.021, +0.006] |    -0.010 [-0.021, +0.006] |    -0.010 [-0.022, +0.006]
+  Q4     |    -0.018 [-0.022, -0.012] |    -0.018 [-0.022, -0.012] |    -0.018 [-0.023, -0.012]
+  ALL    |    +0.057 [+0.046, +0.073] |    +0.057 [+0.046, +0.071] |    +0.057 [+0.046, +0.073]
+
+  lagged - uni
+  bin    |                    seed 42 |                     pooled |                   ensemble
+  Q1     |    +0.024 [+0.017, +0.028] |    +0.024 [+0.017, +0.028] |    +0.024 [+0.017, +0.028]
+  Q2     |    +0.025 [+0.019, +0.028] |    +0.025 [+0.019, +0.028] |    +0.025 [+0.019, +0.028]
+  Q3     |    +0.001 [-0.007, +0.008] |    +0.001 [-0.007, +0.008] |    +0.001 [-0.007, +0.008]
+  Q4     |    -0.005 [-0.011, -0.004] |    -0.005 [-0.011, -0.004] |    -0.005 [-0.011, -0.004]
+  ALL    |    +0.011 [+0.009, +0.014] |    +0.011 [+0.009, +0.014] |    +0.011 [+0.009, +0.014]
+
+
+SHARE OF BASINS WHERE sameday > uni (and sameday > lagged), per seed and for the ensemble
+
+  sameday > uni
+  bin    |     s42 |  pooled     ens
+  Q1     |   83.2% |   83.2%   83.2%
+  Q2     |   81.7% |   81.7%   81.7%
+  Q3     |   42.6% |   42.6%   42.6%
+  Q4     |    9.5% |    9.5%    9.5%
+  ALL    |   67.4% |   67.4%   67.4%
+
+  sameday > lagged
+  bin    |     s42 |  pooled     ens
+  Q1     |   80.1% |   80.1%   80.1%
+  Q2     |   69.6% |   69.6%   69.6%
+  Q3     |   44.4% |   44.4%   44.4%
+  Q4     |   15.5% |   15.5%   15.5%
+  ALL    |   63.8% |   63.8%   63.8%
+
+(only one seed present: across-seed spread, pooled and ensemble columns equal the seed-42 values)

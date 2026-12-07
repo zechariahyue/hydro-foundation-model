@@ -99,6 +99,12 @@ analysis/
   rainfall_ceiling_test_v2.py, rainfall_ceiling_chronos.py, figure_rainfall_ceiling.py
   review4_recession_baseline.py  context-fitted recession references R1/R2/R3 vs TimesFM, every day; dry/recession-day MAE ratios
   review5_recession_blend.py  equal-weight averages of TimesFM with persistence, R1, R3, AR(2) and a three-way mean, every day (does averaging with a recession reference beat averaging with persistence?)
+  review6_blend_controls.py   blends with and without a foundation model on identical every-day targets (AR2+pers, AR2+R3, pers+R3, three-way; error decomposition; Chronos subset)
+  review6_regimes.py          the memory gradient inside hydrological regime groups (snow, arid, intermittent, baseflow, regulated); rebuilds PET/P
+  review6_timesfm_scaled.py   compares the native-unit TimesFM run with models/run_timesfm_stride1_scaled.py (context divided by its own std)
+  review6_rain_lstm_seeds.py  scores the rainfall-reference LSTMs over training seeds (lstm_rainref_*_seed*.npz)
+  review6_skill_map.py        map of the paired every-day TimesFM - persistence NSE at gauge coordinates
+  review6_blend_figure.py     combination figure (median NSE and win share by quartile)
   review4_rain_ablation.py   matched rainfall corrections (context / +history / +forecast-day P / both), block-shuffled nulls, rain-day frequency
   review4_lead_references.py direct AR(2)_h, day-of-year climatology, anomaly persistence and a pers/clim blend at leads 1/3/7 on the lead-time targets
   normalise_tail_rmse.py, physical_diagnostics.py, br_quality_subset_check.py, sensitivity_analysis.py
@@ -189,6 +195,10 @@ python models/run_context_sweep.py        # TimesFM context 90/180/365/512 d on 
 python models/run_chronos_stride1_subset.py && python analysis/chronos_stride1_subset_check.py   # Chronos every day, 600-basin stratified subset (GPU, ~7 h)
 python analysis/review4_recession_baseline.py   # exponential / nonlinear recession and hybrid references on identical every-day targets (CPU)
 python analysis/review5_recession_blend.py   # TimesFM averaged with persistence / recession references on the same targets (CPU)
+python models/run_timesfm_stride1_scaled.py  # TimesFM every day with a unit-free context normalisation (GPU, ~17 min)
+python analysis/review6_timesfm_scaled.py    # native-unit vs unit-free TimesFM run (CPU)
+python analysis/review6_blend_controls.py    # foundation-model-free blend controls (CPU, ~10 min)
+python analysis/review6_regimes.py           # memory gradient within regime groups (CPU)
 python models/review4_scale_check.py           # f(cQ) = c f(Q) check of both pipelines, 10 (TimesFM) / 3 (Chronos) basins per archive (GPU, minutes)
 python analysis/review4_prospective_predictors.py && python analysis/review4_policies.py   # prospective predictors beyond rho_1; policies with regret + continuous blend (CPU, minutes; needs the stride-1 npz)
 python models/run_attribute_ablation.py

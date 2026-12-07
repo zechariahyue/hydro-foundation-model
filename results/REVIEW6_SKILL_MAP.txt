@@ -1,0 +1,14 @@
+CAMELS-US    mapped   669 /   671 scored basins
+CAMELS-BR    mapped  3836 /  3836 scored basins
+CAMELS-CL    mapped   394 /   394 scored basins
+CAMELS-AUS   mapped   560 /   560 scored basins
+LamaH-CE     mapped   880 /   880 scored basins
+CAMELS-IND   mapped   228 /   228 scored basins
+TOTAL mapped 6567 of 6569 basins with every-day scores
+dNSE = NSE_TimesFM - NSE_persistence (every day): > +0.05: 26.7 %; < -0.05: 6.6 %; within +/-0.05: 66.7 %; clipped to [-0.3, +0.3] on the map: 6.0 % of gauges (below -0.3: 0.6 %, above +0.3: 5.4 %)
+  CAMELS-AUS   > +0.05:  39.1 %  < -0.05:  14.5 %  median dNSE +0.0147
+  CAMELS-BR    > +0.05:  20.8 %  < -0.05:   5.9 %  median dNSE -0.0029
+  CAMELS-CL    > +0.05:  12.4 %  < -0.05:   9.1 %  median dNSE -0.0026
+  CAMELS-IND   > +0.05:  38.6 %  < -0.05:  19.3 %  median dNSE +0.0143
+  CAMELS-US    > +0.05:  44.7 %  < -0.05:   6.6 %  median dNSE +0.0267
+  LamaH-CE     > +0.05:  34.0 %  < -0.05:   0.2 %  median dNSE +0.0184

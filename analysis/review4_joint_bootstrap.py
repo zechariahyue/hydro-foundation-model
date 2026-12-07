@@ -23,8 +23,12 @@ Schemes
   (iii) the existing independent-per-basin scheme, read from day_block_bootstrap.csv.
 Statistics per replicate, per archive / pooled rho_1 quartile / pooled: % basins TimesFM >
 persistence, % TimesFM > AR(2) (strict >, non-finite excluded), median paired dNSE
-(TimesFM - persistence), pooled PSS = 1 - sum SSE_TimesFM / sum SSE_persistence over basins, and
-the number of basins contributing. 2.5-97.5 percentile RANGES with the full-series point. These
+(TimesFM - persistence), the NORMALISED pooled PSS = 1 - sum_i (1 - NSE_TimesFM,i) / sum_i (1 - NSE_pers,i)
+(unit-free: every basin's SSE weighted by 1/(n_i sigma_i^2); NSE floored at -1 as for the Table 5 regret, the
+unfloored value is kept as pss_norm_raw; also vs AR(2), and an equal-archive-weighted variant in which each
+archive's sum of (1 - NSE) is divided by its basin count first; review 6), the
+native-unit pooled PSS = 1 - sum SSE_TimesFM / sum SSE_persistence (mixed ft3/s, m3/s, mm/d -- kept for
+the record only), and the number of basins contributing. 2.5-97.5 percentile RANGES with the full-series point. These
 are ranges, not confidence intervals, for the win rates: block resampling attenuates per-basin
 NSE toward the sample mean, so win-rate ranges can exclude the point.
 
@@ -60,7 +64,14 @@ DS = ["CAMELS-US", "CAMELS-BR", "CAMELS-CL", "CAMELS-AUS", "LamaH-CE", "CAMELS-I
 B, LENGTHS, SEED, CELLS = 1000, [30, 90], 20261202, [10.0, 2.0]
 N_KEEP = int(5 * 365.25)
 ANCHOR = np.datetime64("1900-01-01", "D")
-STATS = ["win_pers", "win_ar2", "dnse_med", "pss_pooled"]
+# pss_norm = 1 - sum_i (1 - NSE_model,i) / sum_i (1 - NSE_pers,i): unit-free pooled PSS (equal basin weights; each basin's
+# SSE enters as SSE_i / (n_i sigma_i^2)). pss_norm_arch: the same with each archive's sum of (1 - NSE) divided by its basin
+# count before archives are summed (equal archive weights). pss_pooled = native-unit sum of SSE (ft3/s, m3/s, mm/d mixed) -- record only.
+# The headline pss_norm floors every basin's NSE at FLOOR = -1 (the floor already used for the regret in Table 5): without it the
+# 27 basins with NSE < -1 for TimesFM or persistence (down to -10^3) dominate the sums (pss_norm_raw, kept for the record).
+STATS = ["win_pers", "win_ar2", "dnse_med", "pss_norm", "pss_norm_ar2", "pss_norm_arch", "pss_norm_raw", "pss_pooled"]
+SIGNED = ["dnse_med", "pss_norm", "pss_norm_ar2", "pss_norm_arch", "pss_norm_raw", "pss_pooled"]
+FLOOR = -1.0
 L = []
 t0 = time.time()
 
@@ -188,16 +199,44 @@ for C in CELLS:
 
 groups = [(ds, (order.dataset == ds).values) for ds in DS] + \
          [(f"pooled {qq}", (order.q == qq).values) for qq in ["Q1", "Q2", "Q3", "Q4"]] + [("pooled all", np.ones(n, bool))]
+ARCH = pd.factorize(order.dataset)[0]
+_nneg = int((np.nanmin(P_NSE[:, :2], 1) < -1).sum())
+say(f"\nNormalised pooled PSS = 1 - sum(1-NSE_model) / sum(1-NSE_pers) over basins with finite NSE for both (equal basin weights;"
+    f" equivalent to weighting SSE_i by 1/(n_i sigma_i^2)), with every basin's NSE floored at {FLOOR:g} (the Table 5 regret floor):"
+    f" {_nneg} basins have NSE < -1 for TimesFM or persistence (min {np.nanmin(P_NSE[:, :2]):.0f}) and dominate the unfloored sums,"
+    f" which are kept as 'PSSn raw'. 'arch' = each archive's sum of (1-NSE) divided by its basin count before archives are summed."
+    f" Native-unit PSS (mixed ft3/s, m3/s, mm/d) kept for the record only.")
 
 
-def rep_stats(T, P, A, ST, SP, W):
-    """Per-replicate statistics over the basins of one group. T, P, A: NSE (nm, B); ST, SP: SSE (nm, B); W: weights (nm, B)."""
+def pss_norm_pair(wx, lx, ly, G=None):
+    """1 - sum w (1-NSE_x) / sum w (1-NSE_y); with G (archive code per basin) each archive's sums are divided by its
+    (weighted) basin count first, so archives enter with equal weight."""
+    if G is None:
+        return 1 - (wx * lx).sum(0) / (wx * ly).sum(0)
+    num = den = 0.0
+    for a in np.unique(G):
+        s = G == a
+        cnt = wx[s].sum(0)
+        num = num + (wx[s] * lx[s]).sum(0) / cnt
+        den = den + (wx[s] * ly[s]).sum(0) / cnt
+    return 1 - num / den
+
+
+def rep_stats(T, P, A, ST, SP, W, G):
+    """Per-replicate statistics over the basins of one group. T, P, A: NSE (nm, B); ST, SP: SSE (nm, B); W: weights (nm, B);
+    G: archive code per basin (nm,)."""
     vp, va = np.isfinite(T) & np.isfinite(P), np.isfinite(T) & np.isfinite(A)
     wp, wa = W * vp, W * va
+    def loss(v, x):                     # 1 - NSE with NSE floored at FLOOR, zero where not finite
+        return np.where(v, np.minimum(1 - x, 1 - FLOOR), 0.0)
+    lt, lp, lta, la = loss(vp, T), loss(vp, P), loss(va, T), loss(va, A)
+    ltr, lpr = np.where(vp, 1 - T, 0.0), np.where(vp, 1 - P, 0.0)        # unfloored
     with np.errstate(divide="ignore", invalid="ignore"):
         win_p = 100 * (wp * (T > P)).sum(0) / wp.sum(0)
         win_a = 100 * (wa * (T > A)).sum(0) / wa.sum(0)
         pss = 1 - (wp * ST).sum(0) / (wp * SP).sum(0)
+        pss_n, pss_na, pss_arch = pss_norm_pair(wp, lt, lp), pss_norm_pair(wa, lta, la), pss_norm_pair(wp, lt, lp, G)
+        pss_raw = pss_norm_pair(wp, ltr, lpr)
     d = np.where(vp, T - P, np.nan)
     if np.all(W == 1):
         dmed = np.nanmedian(d, 0)
@@ -207,14 +246,17 @@ def rep_stats(T, P, A, ST, SP, W):
             sel = wp[:, b] > 0
             if sel.any():
                 dmed[b] = np.median(np.repeat(d[sel, b], wp[sel, b].astype(int)))
-    return dict(win_pers=win_p, win_ar2=win_a, dnse_med=dmed, pss_pooled=pss, n_contrib=(wp > 0).sum(0))
+    return dict(win_pers=win_p, win_ar2=win_a, dnse_med=dmed, pss_norm=pss_n, pss_norm_ar2=pss_na, pss_norm_arch=pss_arch,
+                pss_norm_raw=pss_raw, pss_pooled=pss, n_contrib=(wp > 0).sum(0))
 
 
 def point_stats(m):
     T, P, A = P_NSE[m, 0], P_NSE[m, 1], P_NSE[m, 2]
     vp, va = np.isfinite(T) & np.isfinite(P), np.isfinite(T) & np.isfinite(A)
-    return dict(win_pers=100 * (T[vp] > P[vp]).mean(), win_ar2=100 * (T[va] > A[va]).mean(),
-                dnse_med=np.median((T - P)[vp]), pss_pooled=1 - P_SSE[m, 0][vp].sum() / P_SSE[m, 1][vp].sum(), n=int(vp.sum()))
+    r = rep_stats(T[:, None], P[:, None], A[:, None], P_SSE[m, 0][:, None], P_SSE[m, 1][:, None], np.ones((m.sum(), 1)), ARCH[m])
+    out = {k: float(v[0]) for k, v in r.items()}
+    out["n"] = int(vp.sum())
+    return out
 
 
 rng = np.random.default_rng(SEED)
@@ -249,9 +291,10 @@ for Lb in LENGTHS:
         W = np.ones((n, B)) if sk == "sync" else W_cell[float(sk[5:])]
         say(f"\n=== block {Lb} d, scheme: {sname} (B={B}); point = every-day full-series value; [2.5, 97.5] percentile RANGE ===")
         say(f"{'unit':12s} {'n':>5s} {'nrep':>5s} | {'TFM>pers %':>10s} {'range':>13s} | {'TFM>AR2 %':>10s} {'range':>13s} | "
-            f"{'med dNSE':>8s} {'range':>16s} | {'PSS pooled':>10s} {'range':>16s}")
+            f"{'med dNSE':>8s} {'range':>16s} | {'PSSn v pers':>11s} {'range':>16s} | {'PSSn v AR2':>10s} {'range':>16s} | "
+            f"{'PSSn arch':>9s} {'range':>16s} | {'PSSn raw':>9s} {'range':>20s} | {'PSS native-unit (record only)':>29s} {'range':>16s}")
         for name, m in groups:
-            r = rep_stats(NSE[m, :, 0], NSE[m, :, 1], NSE[m, :, 2], SSE[m, :, 0], SSE[m, :, 1], W[m])
+            r = rep_stats(NSE[m, :, 0], NSE[m, :, 1], NSE[m, :, 2], SSE[m, :, 0], SSE[m, :, 1], W[m], ARCH[m])
             pt = point_stats(m)
             nrep = int(np.median(r["n_contrib"]))
             out = {}
@@ -263,7 +306,11 @@ for Lb in LENGTHS:
             say(f"{name:12s} {pt['n']:5d} {nrep:5d} | {pt['win_pers']:10.1f} [{out['win_pers'][0]:5.1f},{out['win_pers'][1]:5.1f}] | "
                 f"{pt['win_ar2']:10.1f} [{out['win_ar2'][0]:5.1f},{out['win_ar2'][1]:5.1f}] | "
                 f"{pt['dnse_med']:+8.3f} [{out['dnse_med'][0]:+6.3f},{out['dnse_med'][1]:+6.3f}] | "
-                f"{pt['pss_pooled']:+10.3f} [{out['pss_pooled'][0]:+6.3f},{out['pss_pooled'][1]:+6.3f}]")
+                f"{pt['pss_norm']:+11.3f} [{out['pss_norm'][0]:+6.3f},{out['pss_norm'][1]:+6.3f}] | "
+                f"{pt['pss_norm_ar2']:+10.3f} [{out['pss_norm_ar2'][0]:+6.3f},{out['pss_norm_ar2'][1]:+6.3f}] | "
+                f"{pt['pss_norm_arch']:+9.3f} [{out['pss_norm_arch'][0]:+6.3f},{out['pss_norm_arch'][1]:+6.3f}] | "
+                f"{pt['pss_norm_raw']:+9.2f} [{out['pss_norm_raw'][0]:+8.2f},{out['pss_norm_raw'][1]:+8.2f}] | "
+                f"{pt['pss_pooled']:+29.3f} [{out['pss_pooled'][0]:+6.3f},{out['pss_pooled'][1]:+6.3f}]")
     del NSE, SSE
 res = pd.DataFrame(rows)
 
@@ -315,13 +362,13 @@ for Lb in LENGTHS:
 
 # ---------------------------------------------------------------- centring
 say("\n=== Is the point inside its own range? (share of the 11 units; median of replicate-median minus point) ===")
-say(f"{'block':>5s} {'scheme':34s} {'stat':10s} {'inside':>8s} {'med(rep-pt)':>12s} {'sign dNSE/PSS flips':>20s}")
+say(f"{'block':>5s} {'scheme':34s} {'stat':13s} {'inside':>8s} {'med(rep-pt)':>12s} {'sign dNSE/PSS flips':>20s}")
 for Lb in LENGTHS:
     for s in SCHEMES.values():
         for st in STATS:
             r = res[(res.block_len == Lb) & (res.scheme == s) & (res.stat == st)]
-            flips = int(((r.lo < 0) & (r.hi > 0)).sum()) if st in ["dnse_med", "pss_pooled"] else int(((r.lo < 50) & (r.hi > 50)).sum())
-            say(f"{Lb:5d} {s:34s} {st:10s} {int(r.point_in_range.sum()):4d}/{len(r):<3d} {np.median(r.rep_median - r.point):+12.4f} {flips:20d}")
+            flips = int(((r.lo < 0) & (r.hi > 0)).sum()) if st in SIGNED else int(((r.lo < 50) & (r.hi > 50)).sum())
+            say(f"{Lb:5d} {s:34s} {st:13s} {int(r.point_in_range.sum()):4d}/{len(r):<3d} {np.median(r.rep_median - r.point):+12.4f} {flips:20d}")
 say("(for win rates 'flips' = ranges straddling 50 %; for dNSE / PSS = ranges straddling 0)")
 
 # ---------------------------------------------------------------- LaTeX table (block 30 d)
@@ -331,7 +378,7 @@ def pick(scheme, unit, st):
     return r
 tex = [r"\footnotesize\setlength{\tabcolsep}{1.5pt}",
        r"\begin{tabular}{lrrcccrcrc}", r"\toprule",
-       r"Unit & $n$ & \multicolumn{4}{c}{TimesFM $>$ persistence (\%)} & \multicolumn{2}{c}{Median $\Delta$NSE} & \multicolumn{2}{c}{Pooled PSS} \\",
+       r"Unit & $n$ & \multicolumn{4}{c}{TimesFM $>$ persistence (\%)} & \multicolumn{2}{c}{Median $\Delta$NSE} & \multicolumn{2}{c}{Normalised pooled PSS} \\",
        r"\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}",
        r" & & point & sync. & $+10^\circ$ cells & $+2^\circ$ cells & point & sync. & point & sync. \\", r"\midrule"]
 def lab(u):
@@ -342,7 +389,7 @@ for name, _ in groups:
     if name == "pooled Q1":
         tex.append(r"\midrule")
     a = pick("synchronised days", name, "win_pers"); c = pick("synchronised days + 10-deg cells", name, "win_pers"); c2 = pick("synchronised days + 2-deg cells", name, "win_pers")
-    d = pick("synchronised days", name, "dnse_med"); e = pick("synchronised days", name, "pss_pooled")
+    d = pick("synchronised days", name, "dnse_med"); e = pick("synchronised days", name, "pss_norm")
     tex.append(f"{lab(name)} & {a.n:,} & {a.point:.1f} & {rg(a)} & {rg(c)} & {rg(c2)} & "
                f"${d.point:+.3f}$ & {rg(d, '+.3f')} & ${e.point:+.3f}$ & {rg(e, '+.3f')} \\\\")
 tex += [r"\bottomrule", r"\end{tabular}"]
@@ -354,7 +401,9 @@ say("\nMethods paragraph (two sentences): Uncertainty from the days scored was e
     "re-weighted together, gauges whose records do not cover a drawn block were untouched, and per-basin NSE was recomputed "
     "exactly from the resampled sums (B = 1,000). A joint spatiotemporal variant additionally resampled 10-degree (and 2-degree) gauge cells "
     "within each archive on the same day draw; we report 2.5-97.5 percentile ranges of the win rates (which block resampling "
-    "attenuates toward 50 %, so they are ranges, not confidence intervals), of the median paired dNSE and of the pooled PSS.")
+    "attenuates toward 50 %, so they are ranges, not confidence intervals), of the median paired dNSE and of the normalised pooled PSS "
+    "1 - sum_i(1 - NSE_TimesFM,i) / sum_i(1 - NSE_pers,i) with NSE floored at -1, which weights every basin's squared error by "
+    "1/(n_i sigma_i^2) and so does not depend on the archives' discharge units.")
 say(f"\n[done in {time.time() - t0:.0f} s]")
 (RES / "REVIEW4_JOINT_BOOTSTRAP.txt").write_text("\n".join(L), encoding="utf-8")
 print("[OK] wrote REVIEW4_JOINT_BOOTSTRAP.txt, review4_joint_bootstrap.csv, table_joint_bootstrap.tex")

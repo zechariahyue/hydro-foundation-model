@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Seed dependence of the perfect-precipitation experiment. Three global LSTMs per archive (discharge only; + forcings to $t-1$; + forcings including the forecast day's rainfall) were trained with seeds 42 and scored on the identical stride-1 days of the 1,230 CAMELS-US / CAMELS-AUS basins with daily precipitation. Medians are pooled over basin $\times$ seed rows, with the range of the per-seed medians in parentheses; $\Delta$NSE is the paired median difference with a basin-bootstrap 95\,\% interval ($B=2000$); the last column is the share of basins where the rainfall-informed LSTM beats the discharge-only LSTM (mean over seeds / seed-ensemble mean forecast). Quartiles are the pooled $\rho_1$ quartiles of the benchmark (Q1 flashiest).}
+\label{tab:rain_lstm_seeds}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrlllllr}
+\toprule
+Quartile & $n$ & LSTM & +forcing($t-1$) & +forcing($t$) & $\Delta$ +forcing($t$) $-$ LSTM & $\Delta$ +forcing($t$) $-$ +forcing($t-1$) & rain $>$ LSTM (\%) \\
+\midrule
+Q1 & 578 & 0.359 & 0.399 & 0.601 & +0.249 [+0.227, +0.262] & +0.183 [+0.168, +0.200] & 83 / 83 \\
+Q2 & 322 & 0.651 & 0.688 & 0.769 & +0.100 [+0.084, +0.116] & +0.055 [+0.044, +0.070] & 82 / 82 \\
+Q3 & 162 & 0.825 & 0.827 & 0.823 & -0.009 [-0.025, -0.000] & -0.010 [-0.021, +0.006] & 43 / 43 \\
+Q4 & 168 & 0.968 & 0.956 & 0.922 & -0.040 [-0.047, -0.024] & -0.018 [-0.022, -0.012] & 10 / 10 \\
+All & 1,230 & 0.580 & 0.617 & 0.727 & +0.100 [+0.083, +0.117] & +0.057 [+0.046, +0.071] & 67 / 67 \\
+\bottomrule
+\end{tabular}
+\end{table}

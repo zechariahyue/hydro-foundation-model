@@ -1,0 +1,25 @@
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Group & $n$ & \multicolumn{2}{c}{Median NSE} & Median & $|\Delta|>0.01$ & \multicolumn{2}{c}{TimesFM $>$ persistence (\%)} \\
+ & & native & scaled & $\Delta$NSE & (\% basins) & native & scaled \\
+\midrule
+Pooled Q1 & 1,643 & 0.335 & 0.338 & -0.0000 & 10.3 & 92.3 & 93.3 \\
+Pooled Q2 & 1,642 & 0.611 & 0.613 & +0.0000 & 5.5 & 61.6 & 62.5 \\
+Pooled Q3 & 1,642 & 0.804 & 0.804 & +0.0000 & 3.1 & 27.9 & 28.7 \\
+Pooled Q4 & 1,642 & 0.951 & 0.952 & +0.0000 & 1.8 & 10.1 & 10.2 \\
+Pooled & 6,569 & 0.715 & 0.716 & +0.0000 & 5.2 & 48.0 & 48.7 \\
+\addlinespace
+CAMELS-US & 671 & 0.524 & 0.522 & -0.0000 & 3.9 & 62.0 & 62.4 \\
+CAMELS-BR & 3,836 & 0.777 & 0.778 & +0.0000 & 2.9 & 39.1 & 39.4 \\
+CAMELS-CL & 394 & 0.815 & 0.818 & +0.0000 & 6.1 & 43.7 & 44.7 \\
+CAMELS-AUS & 560 & 0.477 & 0.483 & +0.0000 & 18.4 & 58.2 & 60.4 \\
+LamaH-CE & 880 & 0.686 & 0.686 & -0.0000 & 0.2 & 69.2 & 69.3 \\
+CAMELS-IND & 228 & 0.548 & 0.577 & +0.0000 & 32.0 & 55.7 & 62.3 \\
+\addlinespace
+Affected basins ($\geq$1 flagged context) & 1,153 & 0.530 & 0.547 & +0.0000 & 29.1 & 56.2 & 60.3 \\
+Ephemeral ($>$5\% zero-flow days) & 816 & 0.472 & 0.481 & +0.0001 & -- & 59.8 & 64.5 \\
+\bottomrule
+\end{tabular}
+\caption{TimesFM every-day NSE with the archive's native discharge unit (as in all other tables) and with a causal whole-context normalisation (each 512-day context divided by its own standard deviation, the forecast multiplied back), identical targets, $n=6,569$ basins. Only contexts whose first 32 values are constant can change (316,013 of 7,675,585 every-day contexts, 4.12\%; 1,153 basins). Spearman$(\rho_1,\mathrm{NSE})$ +0.956 native, +0.962 scaled; basins with NSE$<-1$: 24 native, 15 scaled. TimesFM $>$ AR(2) pooled Q1--Q4: 76.3/47.4/28.4/10.5 native, 77.2/48.4/29.5/10.8 scaled.}
+\label{tab:tfm_scaled}
