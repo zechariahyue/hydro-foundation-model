@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{The memory gradient inside hydrological regime groups, every day scored. Groups are not mutually exclusive; snow fraction, aridity (PET/P) and regulation are archive attributes (available for 3,602 basins), zero-flow share and BFI are flow signatures (all basins). Columns: basins, median $\rho_1$, share of basins with TimesFM NSE above persistence by pooled $\rho_1$ quartile (Q1 = flashiest) and overall, by $\rho_1$ tercile within the group (T1 = flashiest third), median paired $\Delta$NSE and the Spearman correlations of $\rho_1$ with TimesFM NSE and with $\Delta$NSE.}
+\label{tab:regimes}
+\begin{tabular}{lrrccccccccrrr}
+\toprule
+ & & & \multicolumn{5}{c}{TimesFM $>$ pers. (\%), pooled quartile} & \multicolumn{3}{c}{within-group tercile} & & \multicolumn{2}{c}{Spearman($\rho_1,\cdot$)} \\
+\cmidrule(lr){4-8}\cmidrule(lr){9-11}\cmidrule(lr){13-14}
+Group & $n$ & med.\ $\rho_1$ & Q1 & Q2 & Q3 & Q4 & All & T1 & T2 & T3 & med.\ $\Delta$NSE & NSE & $\Delta$NSE \\
+\midrule
+Snow-dominated ($f_{\mathrm{snow}}\geq0.3$) & 326 & 0.954 & 100.0 & 73.1 & 77.5 & 23.4 & 48.5 & 80.7 & 55.6 & 9.2 & $-0.001$ & $+0.94$ & $-0.59$ \\
+Arid (PET/P $\geq 2$) & 324 & 0.813 & 86.4 & 55.9 & 30.5 & 10.1 & 51.2 & 88.0 & 50.0 & 15.7 & $+0.002$ & $+0.79$ & $-0.63$ \\
+Intermittent (zero-flow days $>5$\,\%) & 823 & 0.728 & 87.8 & 50.9 & 15.4 & 6.7 & 59.2 & 93.8 & 65.0 & 18.6 & $+0.026$ & $+0.87$ & $-0.73$ \\
+Baseflow-dominated (BFI $\geq0.6$) & 3,743 & 0.915 & 96.8 & 69.4 & 35.4 & 10.8 & 42.0 & 81.3 & 34.6 & 10.1 & $-0.002$ & $+0.96$ & $-0.50$ \\
+Regulated (upper quartile of archive index) & 513 & 0.878 & 85.8 & 50.8 & 19.6 & 10.6 & 40.4 & 78.4 & 29.2 & 13.5 & $-0.004$ & $+0.88$ & $-0.47$ \\
+Rain-dominated perennial unregulated & 1,042 & 0.753 & 93.4 & 59.9 & 15.3 & 2.9 & 63.0 & 95.7 & 74.4 & 18.7 & $+0.027$ & $+0.94$ & $-0.80$ \\
+All basins & 6,569 & 0.867 & 92.3 & 61.6 & 27.9 & 10.1 & 48.0 & 88.4 & 43.4 & 12.1 & $-0.001$ & $+0.96$ & $-0.59$ \\
+\bottomrule
+\end{tabular}
+\end{table}

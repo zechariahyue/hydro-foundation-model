@@ -2,10 +2,11 @@
 
 Every-day NSE (stride1_per_basin.csv: tfm_s1, pers_s1, pooled rho_1 quartile `q`, Q1 = flashiest) joined to
 basin_attributes.csv (flow signatures for all basins; archive attributes for ~3,600). Join key = normalised id
-(leading zeros stripped, LamaH `ID_` prefix dropped), the count is asserted. Aridity is made PET/P in every
-archive before thresholding: basin_attributes.csv stores a z-scored value for CAMELS-US (raw camels_clim.txt
-aridity = PET/P is read instead) and P/PET for CAMELS-IND (aridity_p_pet; inverted here); BR / CL / AUS /
-LamaH-CE already ship PET/P.
+(leading zeros stripped, LamaH `ID_` prefix dropped), the count is asserted. Aridity is PET/P in every archive
+of basin_attributes.csv since 2026-12-12 (build_basin_attributes.py: CAMELS-US from the raw camels_clim.txt,
+CAMELS-IND = 1/aridity_p_pet), so the column is used as is. Until 2026-12-12 this script did that conversion
+itself (the table then held a z-scored value for CAMELS-US and P/PET for CAMELS-IND); doing it again would
+invert CAMELS-IND twice, so it was removed. Outputs are unchanged by the move.
 Groups (not mutually exclusive):
   snow        frac_snow >= 0.3 (archive attribute; CAMELS-IND ships none and is treated as 0)
   arid        PET/P >= 2 (UNEP semi-arid or drier); the within-sample upper tercile is reported as well
@@ -17,7 +18,7 @@ Groups (not mutually exclusive):
 Per group: n, median rho_1, TimesFM > persistence (%) by pooled quartile and overall, median paired dNSE,
 Spearman(rho_1, NSE_tfm), Spearman(rho_1, dNSE), and the win rate by rho_1 tercile WITHIN the group.
 
-Inputs : $RESULTS_DIR/stride1_per_basin.csv, basin_attributes.csv; $CAMELS_RAW_DIR/CAMELS/camels_clim.txt
+Inputs : $RESULTS_DIR/stride1_per_basin.csv, basin_attributes.csv
 Outputs: $RESULTS_DIR/REVIEW6_REGIMES.txt, review6_regimes.csv, table_review6_regimes.tex
 Usage  : python experiments/analysis/review6_regimes.py      (CPU, seconds)
 """
@@ -32,7 +33,6 @@ from scipy.stats import spearmanr
 
 HERE = Path(__file__).resolve().parent
 RES = HERE.parent / "results"
-US_CLIM = Path(os.environ.get("CAMELS_RAW_DIR", "")) / "CAMELS" / "camels_clim.txt"   # raw CAMELS-US climate attributes
 L = []
 
 
@@ -56,15 +56,10 @@ def main():
     say(f"Basins with every-day scores: {len(per)}; flow signatures joined: {df.bfi.notna().sum()}; archive attributes (aridity): {df.aridity.notna().sum()}")
     for ds, g in df.groupby("dataset"):
         say(f"  {ds:>10s}: n={len(g):4d}  bfi {g.bfi.notna().sum():4d}  aridity {g.aridity.notna().sum():4d}  frac_snow {g.frac_snow.notna().sum():4d}  regulation {g.regulation.notna().sum():4d}")
-    # aridity -> PET/P everywhere
-    us = pd.read_csv(US_CLIM, sep=";", dtype={"gauge_id": str})
-    us_ar = dict(zip(us.gauge_id.map(norm), us.aridity))
-    m_us = df.dataset == "CAMELS-US"
-    df.loc[m_us, "aridity"] = df.loc[m_us, "key"].map(us_ar)
+    # aridity is PET/P in every archive of basin_attributes.csv (since 2026-12-12); used as is
     m_in = df.dataset == "CAMELS-IND"
-    df.loc[m_in, "aridity"] = 1.0 / df.loc[m_in, "aridity"]
-    say("Aridity made PET/P: CAMELS-US replaced by raw camels_clim.txt (basin_attributes.csv holds a z-scored value); CAMELS-IND inverted "
-        f"(aridity_p_pet = P/PET). Per-archive median PET/P: " + ", ".join(f"{ds} {g.aridity.median():.2f}" for ds, g in df.groupby("dataset")))
+    say("Aridity is PET/P in every archive of basin_attributes.csv (CAMELS-US from raw camels_clim.txt, CAMELS-IND = 1/aridity_p_pet; "
+        f"converted in build_basin_attributes.py since 2026-12-12). Per-archive median PET/P: " + ", ".join(f"{ds} {g.aridity.median():.2f}" for ds, g in df.groupby("dataset")))
     df.loc[m_in & df.frac_snow.isna(), "frac_snow"] = 0.0
     df["dnse"] = df.tfm_s1 - df.pers_s1
     ter = df.aridity.quantile(2 / 3)

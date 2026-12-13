@@ -1,0 +1,32 @@
+Basins with every-day scores: 6569; flow signatures joined: 6569; archive attributes (aridity): 3602
+  CAMELS-AUS: n= 560  bfi  560  aridity  560  frac_snow  560  regulation  560
+   CAMELS-BR: n=3836  bfi 3836  aridity  893  frac_snow  888  regulation  893
+   CAMELS-CL: n= 394  bfi  394  aridity  394  frac_snow  394  regulation  394
+  CAMELS-IND: n= 228  bfi  228  aridity  228  frac_snow    0  regulation  200
+   CAMELS-US: n= 671  bfi  671  aridity  669  frac_snow  669  regulation    0
+    LamaH-CE: n= 880  bfi  880  aridity  858  frac_snow  858  regulation    0
+Aridity made PET/P: CAMELS-US replaced by raw camels_clim.txt (basin_attributes.csv holds a z-scored value); CAMELS-IND inverted (aridity_p_pet = P/PET). Per-archive median PET/P: CAMELS-AUS 1.36, CAMELS-BR 0.73, CAMELS-CL 0.96, CAMELS-IND 1.30, CAMELS-US 0.86, LamaH-CE 0.69
+
+=== Per group: n | median rho_1 | TimesFM > persistence (%) by pooled quartile Q1..Q4 and overall | median paired dNSE | Spearman(rho_1, NSE_tfm) | Spearman(rho_1, dNSE) | win rate by rho_1 tercile WITHIN the group (T1 flashiest) ===
+group                                                                n   rho1 |    Q1    Q2    Q3    Q4   All |    dNSE |  r(NSE) r(dNSE) |    T1    T2    T3
+snow (frac_snow >= 0.3)                                            326  0.954 | 100.0  73.1  77.5  23.4  48.5 | -0.0008 |  +0.936  -0.591 |  80.7  55.6   9.2
+                                                                              |    10    52    89   175   326   (n per pooled quartile)
+arid (PET/P >= 2)                                                  324  0.813 |  86.4  55.9  30.5  10.1  51.2 | +0.0016 |  +0.788  -0.626 |  88.0  50.0  15.7
+                                                                              |   118    68    59    79   324   (n per pooled quartile)
+arid, upper tercile (PET/P >= 1.09)                               1201  0.796 |  87.0  51.0  17.2   7.7  50.0 | -0.0001 |  +0.897  -0.644 |  90.3  48.5  11.0
+                                                                              |   453   290   238   220  1201   (n per pooled quartile)
+intermittent (zero-flow days > 5 %)                                823  0.728 |  87.8  50.9  15.4   6.7  59.2 | +0.0264 |  +0.868  -0.727 |  93.8  65.0  18.6
+                                                                              |   400   218   130    75   823   (n per pooled quartile)
+baseflow-dominated (BFI >= 0.6)                                   3743  0.915 |  96.8  69.4  35.4  10.8  42.0 | -0.0020 |  +0.958  -0.500 |  81.3  34.6  10.1
+                                                                              |   497   803  1104  1339  3743   (n per pooled quartile)
+regulated (upper quartile of archive index)                        513  0.878 |  85.8  50.8  19.6  10.6  40.4 | -0.0043 |  +0.878  -0.468 |  78.4  29.2  13.5
+                                                                              |   120   122   148   123   513   (n per pooled quartile)
+rain-dominated perennial unregulated (complement, with attributes)  1042  0.753 |  93.4  59.9  15.3   2.9  63.0 | +0.0266 |  +0.941  -0.797 |  95.7  74.4  18.7
+                                                                              |   454   337   183    68  1042   (n per pooled quartile)
+all basins                                                        6569  0.867 |  92.3  61.6  27.9  10.1  48.0 | -0.0009 |  +0.956  -0.592 |  88.4  43.4  12.1
+                                                                              |  1643  1642  1642  1642  6569   (n per pooled quartile)
+
+Archive composition of each group: snow: LamaH-CE 154, CAMELS-US 123, CAMELS-CL 49; arid: CAMELS-CL 124, CAMELS-AUS 101, CAMELS-US 55, CAMELS-IND 33, CAMELS-BR 11; arid, upper tercile: CAMELS-AUS 410, CAMELS-US 203, CAMELS-CL 177, CAMELS-IND 156, CAMELS-BR 141, LamaH-CE 114; intermittent: CAMELS-BR 298, CAMELS-AUS 273, CAMELS-IND 149, CAMELS-US 93, CAMELS-CL 6, LamaH-CE 4; baseflow-dominated: CAMELS-BR 2554, LamaH-CE 692, CAMELS-CL 273, CAMELS-US 166, CAMELS-AUS 48, CAMELS-IND 10; regulated: CAMELS-BR 224, CAMELS-AUS 140, CAMELS-CL 99, CAMELS-IND 50; rain-dominated perennial unregulated: CAMELS-US 349, CAMELS-BR 218, LamaH-CE 171, CAMELS-AUS 169, CAMELS-CL 75, CAMELS-IND 60
+
+KEY QUESTION: within every group the pooled-quartile win rate falls from Q1 to Q4 and the within-group tercile win rate falls from T1 to T3 if and only if all rows above are monotone; Spearman(rho_1, dNSE) negative in every group = the gradient holds inside each regime.
+Pooled-quartile win rate monotone decreasing in every group: False; within-group tercile monotone: True; Spearman(rho_1, dNSE) < 0 in every group: True (range -0.797 .. -0.468)

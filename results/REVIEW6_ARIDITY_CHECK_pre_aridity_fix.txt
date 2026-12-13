@@ -1,0 +1,21 @@
+Basins with an aridity attribute and a seventh-day TimesFM NSE: 3602; per archive CAMELS-BR 893, LamaH-CE 858, CAMELS-US 669, CAMELS-AUS 560, CAMELS-CL 394, CAMELS-IND 228
+Per-archive median PET/P after harmonisation: CAMELS-AUS 1.36, CAMELS-BR 0.73, CAMELS-CL 0.96, CAMELS-IND 1.30, CAMELS-US 0.86, LamaH-CE 0.69
+
+=== Spearman(mixed-scale column (as in basin_attributes.csv), .) ===
+  TimesFM NSE, seventh day         n= 3602  rho=-0.019  p=0.26
+  TimesFM NSE, every day           n= 3602  rho=-0.015  p=0.37
+  persistence NSE, seventh day     n= 3602  rho=+0.042  p=0.012
+  persistence NSE, every day       n= 3602  rho=+0.022  p=0.19
+  rho_1                            n= 3602  rho=+0.025  p=0.13
+  paired dNSE (TFM - pers), every day n= 3602  rho=-0.114  p=6.3e-12
+  per archive, Spearman with every-day TimesFM NSE: CAMELS-AUS -0.29, CAMELS-BR +0.09, CAMELS-CL -0.07, CAMELS-IND +0.32, CAMELS-US +0.03, LamaH-CE -0.12
+
+=== Spearman(PET/P on one scale, .) ===
+  TimesFM NSE, seventh day         n= 3602  rho=-0.086  p=2.6e-07
+  TimesFM NSE, every day           n= 3602  rho=-0.173  p=1.1e-25
+  persistence NSE, seventh day     n= 3602  rho=-0.064  p=0.00012
+  persistence NSE, every day       n= 3602  rho=-0.119  p=6.5e-13
+  rho_1                            n= 3602  rho=-0.111  p=2.2e-11
+  paired dNSE (TFM - pers), every day n= 3602  rho=-0.056  p=0.00083
+  per archive, Spearman with every-day TimesFM NSE: CAMELS-AUS -0.29, CAMELS-BR +0.09, CAMELS-CL -0.07, CAMELS-IND -0.32, CAMELS-US +0.03, LamaH-CE -0.12
+

@@ -21,6 +21,14 @@ Two tiers:
   regulation degree, forest fraction). Coverage is reported honestly per field;
   LamaH-CE ships no hydrological signatures, which is precisely why Tier 1 exists.
 
+  2026-12-12 -- `aridity` is PET/P in EVERY archive. Before this date the column mixed
+  three scales: CAMELS-US carried the z-scored value of attributes_camels_harmonized.csv
+  (median -0.25) and CAMELS-IND the archive's aridity_p_pet (= P/PET, inverted). CAMELS-US
+  now comes from the raw $CAMELS_RAW_DIR/CAMELS/camels_clim.txt `aridity` column (PET/P, median
+  0.86; joined on the 8-digit zero-padded gauge id) and CAMELS-IND is 1/aridity_p_pet.
+  BR, CL, AUS and LamaH-CE already shipped PET/P and are unchanged. Nothing else changed;
+  the previous table is kept as basin_attributes_pre_aridity_fix_2026-12-12.csv.
+
 Output: experiments/results/basin_attributes.csv
 """
 import os
@@ -190,11 +198,15 @@ def build_tier1() -> pd.DataFrame:
 # harmonized -> source column, per dataset
 def attrs_us() -> pd.DataFrame:
     df = pd.read_csv(Path(os.environ.get("CAMELS_DATA_DIR", "data/processed")) / "attributes" / "attributes_camels_harmonized.csv")
-    m = {"gauge_id": "gauge_id", "aridity": "aridity", "p_mean": "precipitation",
+    m = {"gauge_id": "gauge_id", "p_mean": "precipitation",
          "p_seasonality": "p_seasonality", "frac_snow": "snow_fraction",
          "area": "area", "elev_mean": "elevation", "slope_mean": "slope",
          "forest_frac": "forest_fraction"}
     out = pd.DataFrame({k: df[v] for k, v in m.items() if v in df.columns})
+    # 2026-12-12: the harmonized file's `aridity` is z-scored; take PET/P from the raw archive.
+    raw = pd.read_csv(str(Path(os.environ.get("CAMELS_RAW_DIR", "data/raw")) / "CAMELS/camels_clim.txt"), sep=";", dtype={"gauge_id": str})
+    petp = raw.set_index("gauge_id")["aridity"]
+    out["aridity"] = out["gauge_id"].astype(str).str.zfill(8).map(petp).to_numpy()
     out["regulation"] = np.nan          # CAMELS-US ships no regulation index
     return out
 
@@ -260,7 +272,9 @@ def attrs_ind() -> pd.DataFrame:
     cl, tp, an = rd("clim"), rd("topo"), rd("anth")
     df = cl.merge(tp, on="gauge_id", how="outer").merge(an, on="gauge_id", how="outer")
     return pd.DataFrame({
-        "gauge_id": df["gauge_id"], "aridity": df.get("aridity_p_pet"), "p_mean": df.get("p_mean"),
+        "gauge_id": df["gauge_id"],
+        "aridity": 1.0 / pd.to_numeric(df["aridity_p_pet"], errors="coerce"),   # 2026-12-12: P/PET -> PET/P
+        "p_mean": df.get("p_mean"),
         "p_seasonality": np.nan,               # IND has no directly comparable seasonality index
         "frac_snow": np.nan,                   # IND ships no snow fraction
         "area": df.get("cwc_area"), "elev_mean": df.get("elev_mean"),

@@ -29,9 +29,10 @@ from scipy import stats
 RES = Path(os.environ.get("RESULTS_DIR", "results"))
 FIG = Path(os.environ.get("FIGURES_DIR", "figures"))
 
+# Print layout: 7.0 in wide (0.98\textwidth of a 12 pt single-column article), every font >= 9 pt.
 plt.rcParams.update({
-    "font.size": 13, "axes.labelsize": 14, "axes.titlesize": 14.5,
-    "xtick.labelsize": 12, "ytick.labelsize": 12, "legend.fontsize": 11,
+    "font.size": 9.5, "axes.labelsize": 10, "axes.titlesize": 10.5,
+    "xtick.labelsize": 9.5, "ytick.labelsize": 9.5, "legend.fontsize": 9,
     "axes.spines.top": False, "axes.spines.right": False,
 })
 C_TFM, C_PERS, C_LSTM, C_NULL = "#0072B2", "#D55E00", "#009E73", "#BBBBBB"
@@ -95,8 +96,14 @@ v3 = pd.read_csv(RES / "rainfall_ceiling_v3_per_basin.csv").dropna(subset=["ac1"
 vq = v3.ac1.quantile([0.25, 0.5, 0.75]).values
 v3["q"] = pd.cut(v3.ac1, [-np.inf, *vq, np.inf], labels=Q4)
 
-fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.9))
+# Two rows: (a) and (c) side by side on top, (b) alone and full width below.
+fig = plt.figure(figsize=(7.0, 7.8), constrained_layout=True)
+gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.0])
+axes = [fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[1, :]), fig.add_subplot(gs[0, 1])]
 x = np.arange(4)
+# One-column legends stacked above each top-row panel (a 3.3-in panel cannot hold two 9-pt columns).
+LEG_ABOVE = dict(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=1, frameon=False,
+                 handlelength=1.6, borderaxespad=0.2, labelspacing=0.3, handletextpad=0.6)
 
 # (a) TimesFM error relative to the two linear references, rain vs dry days
 ax = axes[0]
@@ -108,21 +115,21 @@ wd = 0.2
 for i, (a, b, lab, c, h) in enumerate(series):
     vals = [(ref.loc[ref.q == q, a] / ref.loc[ref.q == q, b]).median() for q in Q4]
     bars = ax.bar(x + (i - 1.5) * wd, vals, wd, color=c, edgecolor="white", lw=0.5, hatch=h, label=lab)
-    ax.bar_label(bars, fmt="%.2f", fontsize=7.5, padding=1.5, rotation=90)
-ax.axhline(1, color="k", ls="--", lw=1.6)
+    ax.bar_label(bars, fmt="%.2f", fontsize=9, padding=1.5, rotation=90)
+ax.axhline(1, color="k", ls="--", lw=1.4)
 ax.set_xticks(x); ax.set_xticklabels(QL)
 ax.set_xlabel("Flow-memory quartile ($\\rho_1$)")
 ax.set_ylabel("TimesFM error / reference error\n(median of per-basin ratios)")
-ax.set_ylim(0, 1.6)
-ax.set_title("(a) TimesFM's gain is a dry-day gain", loc="left", fontweight="bold")
-ax.legend(loc="upper left", ncol=2, framealpha=0.95, fontsize=9.5, columnspacing=0.8, handlelength=1.4)
+ax.set_ylim(0, 1.45)
+ax.set_title("(a) TimesFM's gain is a dry-day gain", loc="left", fontweight="bold", pad=68)  # same pad as (c): titles align
+ax.legend(**LEG_ABOVE)
 
 # (b) rain/dry ratio vs rho1, TimesFM and persistence, log axis (nothing clipped)
 ax = axes[1]
 ref["ratio_tfm"] = ref.err_wet / ref.err_dry
 ref["ratio_pers"] = ref.err_wet_pers / ref.err_dry_pers
-ax.scatter(ref.ac1, ref.ratio_tfm, s=11, c=C_TFM, alpha=0.35, edgecolors="none", label="TimesFM")
-ax.scatter(ref.ac1, ref.ratio_pers, s=11, c=C_PERS, alpha=0.35, marker="^", edgecolors="none", label="persistence")
+ax.scatter(ref.ac1, ref.ratio_tfm, s=6, c=C_TFM, alpha=0.3, edgecolors="none", label="TimesFM")
+ax.scatter(ref.ac1, ref.ratio_pers, s=6, c=C_PERS, alpha=0.3, marker="^", edgecolors="none", label="persistence")
 bins = np.linspace(ref.ac1.min(), 1.0, 16)
 for col, c, lab in [("ratio_tfm", C_TFM, "TimesFM"), ("ratio_pers", C_PERS, "persistence")]:
     ctr, med = [], []
@@ -131,14 +138,15 @@ for col, c, lab in [("ratio_tfm", C_TFM, "TimesFM"), ("ratio_pers", C_PERS, "per
         if len(s) >= 15:
             ctr.append(0.5 * (bins[i] + bins[i + 1])); med.append(s[col].median())
     rho = stats.spearmanr(ref.ac1, ref[col]).statistic
-    ax.plot(ctr, med, color=c, lw=3, path_effects=None, label=f"{lab} median ($\\rho$ = {rho:+.2f})")
-ax.axhline(1, color="0.4", ls=":", lw=1.5)
+    ax.plot(ctr, med, color=c, lw=2.5, path_effects=None, label=f"{lab} median ($\\rho$ = {rho:+.2f})")
+ax.axhline(1, color="0.4", ls="--", lw=1.2)
 ax.set_yscale("log")
 ax.set_ylim(0.3, 200)   # 5 of 2,460 points above 200 are off-scale (stated in the caption)
 ax.set_xlabel("Lag-1 flow autocorrelation $\\rho_1$")
 ax.set_ylabel("Rain-day / dry-day error ratio")
-ax.set_title("(b) Every forecaster errs on rain days", loc="left", fontweight="bold")
-ax.legend(loc="lower left", framealpha=0.95, markerscale=1.6, fontsize=9.5)
+ax.set_title("(b) Every forecaster errs on rain days", loc="left", fontweight="bold", pad=32)
+ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, frameon=False, markerscale=2.2,
+          columnspacing=2.0, borderaxespad=0.2, labelspacing=0.3)
 
 # (c) the measured ceiling: TimesFM vs the LSTM ladder, median NSE by quartile
 ax = axes[2]
@@ -153,16 +161,15 @@ for i, (col, lab, c, h) in enumerate(ladder):
     if i in (0, 3):
         ax.bar_label(bars, fmt="%.2f", fontsize=9, padding=1.5, rotation=90, fontweight="bold")
 pers = [v3.loc[v3.q == q, "nse_pers"].median() for q in Q4]
-ax.plot(x, pers, "D", color=C_PERS, ms=6, label="persistence", zorder=5)
+ax.plot(x, pers, "D", color=C_PERS, ms=5.5, label="persistence", zorder=5)
 ax.axhline(0, color="k", lw=1.0)
 ax.set_xticks(x); ax.set_xticklabels(QL)
 ax.set_xlabel("Flow-memory quartile ($\\rho_1$)")
 ax.set_ylabel("Median NSE (every day scored)")
-ax.set_ylim(-0.1, 1.3)
-ax.set_title("(c) The perfect-precipitation experiment", loc="left", fontweight="bold")
-ax.legend(loc="upper left", ncol=2, framealpha=0.95, fontsize=8.5, handlelength=1.2, borderpad=0.4, labelspacing=0.3, columnspacing=0.8)
+ax.set_ylim(-0.1, 1.1)
+ax.set_title("(c) The perfect-precipitation experiment", loc="left", fontweight="bold", pad=68)
+ax.legend(**LEG_ABOVE)
 
-fig.tight_layout(pad=1.5)
 for ext in ("png", "pdf"):
     fig.savefig(FIG / f"figure_rainfall_ceiling.{ext}", dpi=300, bbox_inches="tight")
 print(f"\n[OK] wrote {FIG/'figure_rainfall_ceiling.png'}")

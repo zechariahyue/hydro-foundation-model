@@ -124,10 +124,12 @@ for i, (nm, v, c, h, src) in enumerate(bars):
         for xx_, l_, h_ in zip(xi, lo, hi):
             ax.hlines([l_, h_], xx_ - 0.03, xx_ + 0.03, color="k", lw=1.0, zorder=4)
         tops = [max(a, b) for a, b in zip(v, hi)]
-    if nm.startswith("PatchTST"):
-        continue
-    for j in range(4):   # value label just above the bar or its interval
-        ax.text(xi[j], tops[j] + (1.2 if h is None else 5.5), f"{v[j]:.0f}", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
+    if nm.startswith("PatchTST") or nm.startswith("TimesFM") and h is not None:
+        continue   # unlabelled: PatchTST, and the seventh-day TimesFM duplicates (values in Table 2)
+    for j in range(4):   # value label just above the bar or its interval; 16 pt on the 13-in canvas
+        # is >= 7 pt at 0.9\textwidth; rotated, and every other bar, so the labels never touch
+        ax.text(xi[j], tops[j] + 2.0, f"{v[j]:.0f}", ha="center", va="bottom", rotation=90,
+                fontsize=16, fontweight="bold", zorder=5)
 ax.axhline(50, color="k", ls="--", lw=1.8)
 ax.set_xticks(x)
 ax.set_xticklabels(labs)
@@ -191,7 +193,7 @@ bh = sorted(range(m), key=lambda i: pvs[i])
 crit = {i: pvs[i] > 0.05 * (rank + 1) / m for rank, i in enumerate(bh)}
 for i in order:
     if crit[i]:
-        ax.text(vals[i] + 0.01, names[i], "n.s.", va="center", fontsize=10.5, color="0.3")
+        ax.text(vals[i] + 0.01, names[i], "n.s.", va="center", fontsize=16, color="0.3")
 ax.set_xlabel("|Spearman $\\rho$| with TimesFM zero-shot NSE")
 ax.set_title("(d) Flow signatures vs static descriptors", loc="left", fontweight="bold")
 h = [plt.Rectangle((0, 0), 1, 1, color=C_TFM),

@@ -51,6 +51,9 @@ for d_ in (attr, ar):
     # LamaH-CE ids are "ID_<n>" in the result files but bare "<n>" in basin_attributes.csv
     la = d_.dataset == "LamaH-CE"
     d_.loc[la, "bid"] = d_.loc[la, "bid"].astype(str).str.replace("ID_", "", regex=False)
+    # CAMELS-AUS ids carry leading zeros in some files (003303A) and not in others (3303A); same fix as table1_extras.py
+    au = d_.dataset == "CAMELS-AUS"
+    d_.loc[au, "bid"] = d_.loc[au, "bid"].astype(str).str.lstrip("0")
 df = attr.merge(ar, on=["dataset", "bid"], how="inner")
 df = df.replace([np.inf, -np.inf], np.nan)
 have = [p for p in ORDERS if f"nse_ar{p}" in df]

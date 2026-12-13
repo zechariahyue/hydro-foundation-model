@@ -5,7 +5,7 @@ Basins with every-day scores: 6569; flow signatures joined: 6569; archive attrib
   CAMELS-IND: n= 228  bfi  228  aridity  228  frac_snow    0  regulation  200
    CAMELS-US: n= 671  bfi  671  aridity  669  frac_snow  669  regulation    0
     LamaH-CE: n= 880  bfi  880  aridity  858  frac_snow  858  regulation    0
-Aridity made PET/P: CAMELS-US replaced by raw camels_clim.txt (basin_attributes.csv holds a z-scored value); CAMELS-IND inverted (aridity_p_pet = P/PET). Per-archive median PET/P: CAMELS-AUS 1.36, CAMELS-BR 0.73, CAMELS-CL 0.96, CAMELS-IND 1.30, CAMELS-US 0.86, LamaH-CE 0.69
+Aridity is PET/P in every archive of basin_attributes.csv (CAMELS-US from raw camels_clim.txt, CAMELS-IND = 1/aridity_p_pet; converted in build_basin_attributes.py since 2026-12-12). Per-archive median PET/P: CAMELS-AUS 1.36, CAMELS-BR 0.73, CAMELS-CL 0.96, CAMELS-IND 1.30, CAMELS-US 0.86, LamaH-CE 0.69
 
 === Per group: n | median rho_1 | TimesFM > persistence (%) by pooled quartile Q1..Q4 and overall | median paired dNSE | Spearman(rho_1, NSE_tfm) | Spearman(rho_1, dNSE) | win rate by rho_1 tercile WITHIN the group (T1 flashiest) ===
 group                                                                n   rho1 |    Q1    Q2    Q3    Q4   All |    dNSE |  r(NSE) r(dNSE) |    T1    T2    T3

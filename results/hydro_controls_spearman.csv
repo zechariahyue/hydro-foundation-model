@@ -24,34 +24,34 @@ d_tfm_pers,TimesFM - persistence (FM value-add),elev_mean,Mean elevation,3602,-0
 d_lstm_tfm,LSTM - TimesFM (value of local training),q_skew,Flow skewness,5978,0.10776332620970352,6.56604565409857e-17,1.6272374012331237e-16
 d_lstm_tfm,LSTM - TimesFM (value of local training),ac1,Lag-1 flow autocorrelation,5978,-0.09775875764720741,3.590337270260798e-14,8.527051016869396e-14
 d_tfm_pers,TimesFM - persistence (FM value-add),p_mean,Mean precipitation,3602,-0.1238379160678792,8.752355697659773e-14,1.9955370990664284e-13
-d_tfm_pers,TimesFM - persistence (FM value-add),aridity,Aridity (PET/P),3602,-0.11794910929226324,1.2362918792121776e-12,2.7103321967343894e-12
-d_lstm_tfm,LSTM - TimesFM (value of local training),q95_q50,Q95/Q50 ratio,5971,0.09130562539689403,1.5641191004204883e-12,3.302029211998809e-12
-nse_timesfm,TimesFM zero-shot NSE,elev_mean,Mean elevation,3602,0.11520433312804124,4.0656546131693616e-12,8.276511176809058e-12
-d_tfm_pers,TimesFM - persistence (FM value-add),q_cv,Flow coefficient of variation,6569,0.08231544048044656,2.362089634359376e-11,4.6427279020167046e-11
-nse_timesfm,TimesFM zero-shot NSE,slope_mean,Mean slope,3602,0.10699579126001968,1.212262641590722e-10,2.3032990190223718e-10
-d_lstm_tfm,LSTM - TimesFM (value of local training),q_cv,Flow coefficient of variation,5978,0.07766508093444804,1.8245925560107799e-09,3.3548959900843375e-09
-nse_timesfm,TimesFM zero-shot NSE,p_mean,Mean precipitation,3602,0.09792875757786278,3.874184461776188e-09,6.900891072538835e-09
-d_tfm_pers,TimesFM - persistence (FM value-add),bfi,Baseflow index (Lyne-Hollick),6569,-0.06880119779388875,2.3797744685313063e-08,4.110519536554075e-08
+d_lstm_tfm,LSTM - TimesFM (value of local training),q95_q50,Q95/Q50 ratio,5971,0.09130562539689403,1.5641191004204883e-12,3.4290303355372246e-12
+nse_timesfm,TimesFM zero-shot NSE,elev_mean,Mean elevation,3602,0.11520433312804124,4.0656546131693616e-12,8.583048627801986e-12
+d_tfm_pers,TimesFM - persistence (FM value-add),q_cv,Flow coefficient of variation,6569,0.08231544048044656,2.362089634359376e-11,4.808539612803016e-11
+nse_timesfm,TimesFM zero-shot NSE,slope_mean,Mean slope,3602,0.10699579126001968,1.212262641590722e-10,2.3827231231265916e-10
+d_lstm_tfm,LSTM - TimesFM (value of local training),q_cv,Flow coefficient of variation,5978,0.07766508093444804,1.8245925560107799e-09,3.466725856420482e-09
+nse_timesfm,TimesFM zero-shot NSE,p_mean,Mean precipitation,3602,0.09792875757786278,3.874184461776188e-09,7.123500461975571e-09
+d_tfm_pers,TimesFM - persistence (FM value-add),bfi,Baseflow index (Lyne-Hollick),6569,-0.06880119779388875,2.3797744685313063e-08,4.2389732720713896e-08
+nse_timesfm,TimesFM zero-shot NSE,aridity,Aridity (PET/P),3602,-0.08564028912489599,2.639538199672777e-07,4.559202344889342e-07
 nse_timesfm,TimesFM zero-shot NSE,forest_frac,Forest fraction,2481,0.09290527335508175,3.564653384128554e-06,5.976036555744929e-06
 nse_timesfm,TimesFM zero-shot NSE,p_seasonality,Precipitation seasonality,3374,-0.07619175991849766,9.402070018284081e-06,1.5311942601205503e-05
 d_tfm_pers,TimesFM - persistence (FM value-add),forest_frac,Forest fraction,2481,0.0735801155710863,0.0002443359215706397,0.0003868652091535129
 d_lstm_tfm,LSTM - TimesFM (value of local training),p_mean,Mean precipitation,3579,0.060563231760910434,0.00028869086531623374,0.0004409056635355395
 d_tfm_pers,TimesFM - persistence (FM value-add),p_seasonality,Precipitation seasonality,3374,-0.062293854779807395,0.000293937109023693,0.0004409056635355395
-d_lstm_tfm,LSTM - TimesFM (value of local training),p_seasonality,Precipitation seasonality,3357,0.055243343295531086,0.0013646196050285278,0.0019944440381186174
-d_tfm_pers,TimesFM - persistence (FM value-add),fdc_slope,Flow-duration-curve slope,6561,0.038078220424200254,0.0020364327055814695,0.002901916605453594
-nse_timesfm,TimesFM zero-shot NSE,fdc_slope,Flow-duration-curve slope,6561,-0.036011843144188586,0.003530197150658369,0.0049078350631104155
-d_lstm_tfm,LSTM - TimesFM (value of local training),zero_q_frac,Zero-flow day fraction,5978,-0.03658453619542053,0.004669642344525345,0.006337371753284397
-d_tfm_pers,TimesFM - persistence (FM value-add),q95_q50,Q95/Q50 ratio,6561,0.0340069899296145,0.0058721185588281885,0.007783971112865273
-nse_timesfm,TimesFM zero-shot NSE,frac_snow,Snow fraction,3369,0.045715641887342506,0.007957216824449062,0.010308212704399923
-d_tfm_pers,TimesFM - persistence (FM value-add),regulation,Regulation / disturbance index,2047,-0.0547456331371594,0.01324011702153474,0.016770814893944004
-d_lstm_tfm,LSTM - TimesFM (value of local training),area,Catchment area,3579,0.036760795975532154,0.027865106492135947,0.03452850152286411
-d_tfm_pers,TimesFM - persistence (FM value-add),zero_q_frac,Zero-flow day fraction,6569,0.02376633896927282,0.054085370837336076,0.06559289654740759
-d_lstm_tfm,LSTM - TimesFM (value of local training),slope_mean,Mean slope,3579,0.029919580502813993,0.07350108498471879,0.08728253841935356
-nse_timesfm,TimesFM zero-shot NSE,regulation,Regulation / disturbance index,2047,-0.030594075238056104,0.16645948660906065,0.19363654564727464
-d_lstm_tfm,LSTM - TimesFM (value of local training),frac_snow,Snow fraction,3352,-0.02273680861467911,0.188153953809787,0.21449550734315717
-nse_timesfm,TimesFM zero-shot NSE,aridity,Aridity (PET/P),3602,-0.01858499139089022,0.26479970832906435,0.2959526151913072
+d_lstm_tfm,LSTM - TimesFM (value of local training),aridity,Aridity (PET/P),3579,-0.05362965050878473,0.001329340613135017,0.0019428824345819478
+d_lstm_tfm,LSTM - TimesFM (value of local training),p_seasonality,Precipitation seasonality,3357,0.055243343295531086,0.0013646196050285278,0.001944582937165652
+d_tfm_pers,TimesFM - persistence (FM value-add),fdc_slope,Flow-duration-curve slope,6561,0.038078220424200254,0.0020364327055814695,0.002831138151662043
+nse_timesfm,TimesFM zero-shot NSE,fdc_slope,Flow-duration-curve slope,6561,-0.036011843144188586,0.003530197150658369,0.0047909818473220725
+d_lstm_tfm,LSTM - TimesFM (value of local training),zero_q_frac,Zero-flow day fraction,5978,-0.03658453619542053,0.004669642344525345,0.006189991014835922
+d_tfm_pers,TimesFM - persistence (FM value-add),q95_q50,Q95/Q50 ratio,6561,0.0340069899296145,0.0058721185588281885,0.0076070626784819715
+nse_timesfm,TimesFM zero-shot NSE,frac_snow,Snow fraction,3369,0.045715641887342506,0.007957216824449062,0.010079141310968813
+d_tfm_pers,TimesFM - persistence (FM value-add),regulation,Regulation / disturbance index,2047,-0.0547456331371594,0.01324011702153474,0.01640623196146696
+d_lstm_tfm,LSTM - TimesFM (value of local training),area,Catchment area,3579,0.036760795975532154,0.027865106492135947,0.033793852554292535
+d_tfm_pers,TimesFM - persistence (FM value-add),zero_q_frac,Zero-flow day fraction,6569,0.02376633896927282,0.054085370837336076,0.06422637786933659
+d_lstm_tfm,LSTM - TimesFM (value of local training),slope_mean,Mean slope,3579,0.029919580502813993,0.07350108498471879,0.08550126212508104
+nse_timesfm,TimesFM zero-shot NSE,regulation,Regulation / disturbance index,2047,-0.030594075238056104,0.16645948660906065,0.18976381473432916
+d_lstm_tfm,LSTM - TimesFM (value of local training),frac_snow,Snow fraction,3352,-0.02273680861467911,0.188153953809787,0.21028971308152664
 d_lstm_tfm,LSTM - TimesFM (value of local training),regulation,Regulation / disturbance index,2033,-0.02269182734579908,0.30647350220136443,0.33594210818226483
-d_lstm_tfm,LSTM - TimesFM (value of local training),aridity,Aridity (PET/P),3579,-0.015410012992900842,0.3567201599929607,0.3836424362188445
+d_tfm_pers,TimesFM - persistence (FM value-add),aridity,Aridity (PET/P),3602,-0.012034657472895328,0.4702603856016804,0.5057517354584109
 d_lstm_tfm,LSTM - TimesFM (value of local training),elev_mean,Mean elevation,3579,0.011351723355515186,0.49720211831132216,0.5248244582175067
 d_tfm_pers,TimesFM - persistence (FM value-add),frac_snow,Snow fraction,3369,0.00926961971014111,0.5906811346817579,0.6121604486701854
 d_lstm_tfm,LSTM - TimesFM (value of local training),fdc_slope,Flow-duration-curve slope,5971,0.003231878424994591,0.8028326057686902,0.8049577316242114

@@ -49,7 +49,7 @@ TEST 2 -- is CAMELS-CL a genuine exception?
     attribute                             CL      others    Mann-Whitney p
     snow fraction                      0.012       0.013          2.71e-01
     mean elevation (m)              1063.256     394.419          4.62e-23
-    aridity index                      1.184       0.737          2.13e-07
+    aridity index                      1.184       0.921          1.87e-01
     precipitation seasonality         -0.993       0.258          5.01e-23
     baseflow index                     0.570       0.463          2.49e-06
     Richards-Baker flashiness          0.282       0.453          1.53e-18
