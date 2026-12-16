@@ -239,7 +239,7 @@ def main():
            r"benchmark (Q1 flashiest).}",
            r"\label{tab:rain_lstm_seeds}",
            r"\setlength{\tabcolsep}{4pt}",
-           r"\begin{tabular}{lrlllllr}", r"\toprule",
+           r"\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrlllllr}", r"\toprule",
            r"Quartile & $n$ & LSTM & +forcing($t-1$) & +forcing($t$) & $\Delta$ +forcing($t$) $-$ LSTM & "
            r"$\Delta$ +forcing($t$) $-$ +forcing($t-1$) & rain $>$ LSTM (\%) \\",
            r"\midrule"]
@@ -248,7 +248,7 @@ def main():
         tex.append(f"{b if b != 'ALL' else 'All'} & {len(g):,} & {rng_str('uni', b)} & {rng_str('lagged', b)} & "
                    f"{rng_str('sameday', b)} & {ci_str('sameday', 'uni', b)} & {ci_str('sameday', 'lagged', b)} & "
                    f"{win[('sameday', 'uni', 'pooled', b)]:.0f} / {win[('sameday', 'uni', 'ens', b)]:.0f} \\\\")
-    tex += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    tex += [r"\bottomrule", r"\end{tabular}\end{adjustbox}", r"\end{table}"]
     (RES / "table_review6_rain_lstm_seeds.tex").write_text("\n".join(tex) + "\n", encoding="utf-8")
     (RES / "REVIEW6_RAIN_LSTM_SEEDS.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"[OK] wrote {RES / 'REVIEW6_RAIN_LSTM_SEEDS.txt'}, review6_rain_lstm_seeds_per_basin.csv, "
