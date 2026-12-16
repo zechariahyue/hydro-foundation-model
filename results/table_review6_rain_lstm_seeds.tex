@@ -1,18 +1,18 @@
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Seed dependence of the perfect-precipitation experiment. Three global LSTMs per archive (discharge only; + forcings to $t-1$; + forcings including the forecast day's rainfall) were trained with seeds 42 and scored on the identical stride-1 days of the 1,230 CAMELS-US / CAMELS-AUS basins with daily precipitation. Medians are pooled over basin $\times$ seed rows, with the range of the per-seed medians in parentheses; $\Delta$NSE is the paired median difference with a basin-bootstrap 95\,\% interval ($B=2000$); the last column is the share of basins where the rainfall-informed LSTM beats the discharge-only LSTM (mean over seeds / seed-ensemble mean forecast). Quartiles are the pooled $\rho_1$ quartiles of the benchmark (Q1 flashiest).}
+\caption{Seed dependence of the perfect-precipitation experiment. Three global LSTMs per archive (discharge only; + forcings to $t-1$; + forcings including the forecast day's rainfall) were trained with seeds 42, 1, 2 and scored on the identical stride-1 days of the 1,230 CAMELS-US / CAMELS-AUS basins with daily precipitation. Medians are pooled over basin $\times$ seed rows, with the range of the per-seed medians in parentheses; $\Delta$NSE is the paired median difference with a basin-bootstrap 95\,\% interval ($B=2000$); the last column is the share of basins where the rainfall-informed LSTM beats the discharge-only LSTM (mean over seeds / seed-ensemble mean forecast). Quartiles are the pooled $\rho_1$ quartiles of the benchmark (Q1 flashiest).}
 \label{tab:rain_lstm_seeds}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrlllllr}
 \toprule
 Quartile & $n$ & LSTM & +forcing($t-1$) & +forcing($t$) & $\Delta$ +forcing($t$) $-$ LSTM & $\Delta$ +forcing($t$) $-$ +forcing($t-1$) & rain $>$ LSTM (\%) \\
 \midrule
-Q1 & 578 & 0.359 & 0.399 & 0.601 & +0.249 [+0.227, +0.262] & +0.183 [+0.168, +0.200] & 83 / 83 \\
-Q2 & 322 & 0.651 & 0.688 & 0.769 & +0.100 [+0.084, +0.116] & +0.055 [+0.044, +0.070] & 82 / 82 \\
-Q3 & 162 & 0.825 & 0.827 & 0.823 & -0.009 [-0.025, -0.000] & -0.010 [-0.021, +0.006] & 43 / 43 \\
-Q4 & 168 & 0.968 & 0.956 & 0.922 & -0.040 [-0.047, -0.024] & -0.018 [-0.022, -0.012] & 10 / 10 \\
-All & 1,230 & 0.580 & 0.617 & 0.727 & +0.100 [+0.083, +0.117] & +0.057 [+0.046, +0.071] & 67 / 67 \\
+Q1 & 578 & 0.362 (0.359--0.366) & 0.401 (0.399--0.404) & 0.615 (0.601--0.625) & +0.253 [+0.237, +0.272] & +0.200 [+0.185, +0.214] & 85 / 86 \\
+Q2 & 322 & 0.650 (0.649--0.651) & 0.687 (0.685--0.690) & 0.773 (0.769--0.780) & +0.112 [+0.099, +0.123] & +0.067 [+0.052, +0.084] & 81 / 84 \\
+Q3 & 162 & 0.823 (0.820--0.825) & 0.830 (0.823--0.836) & 0.826 (0.823--0.828) & -0.004 [-0.012, +0.010] & -0.006 [-0.017, +0.006] & 48 / 56 \\
+Q4 & 168 & 0.966 (0.964--0.968) & 0.959 (0.956--0.961) & 0.934 (0.922--0.940) & -0.023 [-0.034, -0.015] & -0.017 [-0.021, -0.013] & 13 / 18 \\
+All & 1,230 & 0.581 (0.580--0.581) & 0.618 (0.616--0.619) & 0.740 (0.727--0.746) & +0.110 [+0.093, +0.123] & +0.069 [+0.055, +0.085] & 69 / 72 \\
 \bottomrule
 \end{tabular}
 \end{table}

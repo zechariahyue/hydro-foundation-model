@@ -193,6 +193,7 @@ python analysis/gap_free_subset.py        # headline statistics on the 3,405 bas
 python analysis/review4_populations.py    # four-population robustness table, archive-weighted estimates, thresholded wins, complete-case AR(2) (CSV inputs only)
 python models/run_context_sweep.py        # TimesFM context 90/180/365/512 d on identical targets, all archives (GPU)
 python models/run_chronos_stride1_subset.py && python analysis/chronos_stride1_subset_check.py   # Chronos every day, 600-basin stratified subset (GPU, ~7 h)
+python analysis/chronos_stride1_subset_seed2_check.py   # compares the unseeded 2026-11-21 draw with an independent --seed 2 draw (chronos_stride1_subset_seed2.csv)
 python analysis/review4_recession_baseline.py   # exponential / nonlinear recession and hybrid references on identical every-day targets (CPU)
 python analysis/review5_recession_blend.py   # TimesFM averaged with persistence / recession references on the same targets (CPU)
 python models/run_timesfm_stride1_scaled.py  # TimesFM every day with a unit-free context normalisation (GPU, ~17 min)

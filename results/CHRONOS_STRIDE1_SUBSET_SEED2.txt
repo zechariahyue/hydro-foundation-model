@@ -1,0 +1,23 @@
+Subset basins in both draws: 600 ({'CAMELS-AUS': 100, 'CAMELS-BR': 100, 'CAMELS-CL': 100, 'CAMELS-IND': 100, 'CAMELS-US': 100, 'LamaH-CE': 100})
+Every-day Chronos NSE, draw 2 minus draw 1: median -0.0000, median |diff| 0.0066, 90th pct |diff| 0.0300, max |diff| 0.262; Spearman between draws 0.9966
+Seventh-day Chronos NSE, draw 2 minus draw 1: median |diff| 0.0101
+Ensemble = mean of the two draws' per-basin NSE is NOT a forecast ensemble; only per-draw rates are reported.
+
+unit               n |  Chr>pers every d1     d2 |  Chr>TFM every d1     d2 |  Chr>pers 7th d1     d2 | med Chr1 d1     d2
+CAMELS-US        100 |               76.0   79.0 |              56.0   64.0 |             83.0   80.0 |       0.528  0.547
+CAMELS-AUS       100 |               56.0   58.0 |              46.0   43.0 |             50.0   50.0 |       0.445  0.445
+CAMELS-IND       100 |               57.0   55.0 |              47.0   46.0 |             41.0   43.0 |       0.544  0.558
+CAMELS-CL        100 |               61.0   58.0 |              55.0   57.0 |             60.0   55.0 |       0.805  0.803
+LamaH-CE         100 |               70.0   71.0 |              40.0   39.0 |             52.0   53.0 |       0.677  0.671
+CAMELS-BR        100 |               68.0   71.0 |              62.0   65.0 |             73.0   67.0 |       0.776  0.777
+pooled Q1        184 |               85.3   87.5 |              44.0   44.6 |             64.1   65.2 |       0.296  0.294
+pooled Q2        170 |               51.8   55.3 |              34.1   37.6 |             51.8   50.0 |       0.586  0.583
+pooled Q3        143 |               49.0   46.2 |              53.8   55.9 |             54.5   53.1 |       0.809  0.809
+pooled Q4        103 |               70.9   68.9 |              87.4   85.4 |             72.8   65.0 |       0.959  0.960
+pooled all       600 |               64.7   65.3 |              51.0   52.3 |             59.8   58.0 |       0.619  0.627
+
+Spearman(rho1, every-day NSE_Chronos): draw 1 +0.928, draw 2 +0.930
+  Q1: median PSS Chronos vs persistence every day: draw 1 +0.170, draw 2 +0.171
+  Q2: median PSS Chronos vs persistence every day: draw 1 +0.005, draw 2 +0.012
+  Q3: median PSS Chronos vs persistence every day: draw 1 -0.006, draw 2 -0.020
+  Q4: median PSS Chronos vs persistence every day: draw 1 +0.082, draw 2 +0.071
